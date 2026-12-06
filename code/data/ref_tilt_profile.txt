@@ -1,0 +1,25 @@
+theta0 0.05    a 0.6  max Re on |d|L in [0.55, 0.95]: -0.0150   min Re on |d|L in [0, 0.45]: +0.0314
+theta0 0.05    a 0.9  max Re on |d|L in [0.55, 0.95]: -0.0227   min Re on |d|L in [0, 0.45]: +0.0477
+theta0 0.1     a 0.6  max Re on |d|L in [0.55, 0.95]: -0.0153   min Re on |d|L in [0, 0.45]: +0.0317
+theta0 0.1     a 0.9  max Re on |d|L in [0.55, 0.95]: -0.0230   min Re on |d|L in [0, 0.45]: +0.0480
+theta0 0.15    a 0.6  max Re on |d|L in [0.55, 0.95]: -0.0154   min Re on |d|L in [0, 0.45]: +0.0318
+theta0 0.15    a 0.9  max Re on |d|L in [0.55, 0.95]: -0.0231   min Re on |d|L in [0, 0.45]: +0.0481
+theta0 0.2     a 0.6  max Re on |d|L in [0.55, 0.95]: -0.0154   min Re on |d|L in [0, 0.45]: +0.0319
+theta0 0.2     a 0.9  max Re on |d|L in [0.55, 0.95]: -0.0232   min Re on |d|L in [0, 0.45]: +0.0481
+theta0 0.25    a 0.6  max Re on |d|L in [0.55, 0.95]: -0.0155   min Re on |d|L in [0, 0.45]: +0.0319
+theta0 0.25    a 0.9  max Re on |d|L in [0.55, 0.95]: -0.0232   min Re on |d|L in [0, 0.45]: +0.0482
+theta0 0.2718  a 0.6  max Re on |d|L in [0.55, 0.95]: -0.0161   min Re on |d|L in [0, 0.45]: +0.0326
+theta0 0.2718  a 0.9  max Re on |d|L in [0.55, 0.95]: -0.0239   min Re on |d|L in [0, 0.45]: +0.0489
+theta0 0.3141  a 0.6  max Re on |d|L in [0.55, 0.95]: -0.0156   min Re on |d|L in [0, 0.45]: +0.0321
+theta0 0.3141  a 0.9  max Re on |d|L in [0.55, 0.95]: -0.0235   min Re on |d|L in [0, 0.45]: +0.0484
+theta0 0.3333  a 0.6  max Re on |d|L in [0.55, 0.95]: -0.0161   min Re on |d|L in [0, 0.45]: +0.0326
+theta0 0.3333  a 0.9  max Re on |d|L in [0.55, 0.95]: -0.0239   min Re on |d|L in [0, 0.45]: +0.0489
+theta0 0.3819  a 0.6  max Re on |d|L in [0.55, 0.95]: -0.0158   min Re on |d|L in [0, 0.45]: +0.0322
+theta0 0.3819  a 0.9  max Re on |d|L in [0.55, 0.95]: -0.0236   min Re on |d|L in [0, 0.45]: +0.0485
+theta0 0.40926 a 0.6  max Re on |d|L in [0.55, 0.95]: -0.0160   min Re on |d|L in [0, 0.45]: +0.0325
+theta0 0.40926 a 0.9  max Re on |d|L in [0.55, 0.95]: -0.0238   min Re on |d|L in [0, 0.45]: +0.0487
+theta0 0.45    a 0.6  max Re on |d|L in [0.55, 0.95]: -0.0155   min Re on |d|L in [0, 0.45]: +0.0319
+theta0 0.45    a 0.9  max Re on |d|L in [0.55, 0.95]: -0.0232   min Re on |d|L in [0, 0.45]: +0.0482
+theta0 0.49    a 0.6  max Re on |d|L in [0.55, 0.95]: -0.0152   min Re on |d|L in [0, 0.45]: +0.0316
+theta0 0.49    a 0.9  max Re on |d|L in [0.55, 0.95]: -0.0228   min Re on |d|L in [0, 0.45]: +0.0477
+GATE: Re C < 0 at every offset 0.55/L to 0.95/L and > 0 within 0.45/L, for all 12 theta0 and both a: PASS

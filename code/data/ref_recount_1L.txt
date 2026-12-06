@@ -1,0 +1,294 @@
+====================================================================================================
+Section 4.1 and 4.3: tilt opposite zero
+====================================================================================================
+
+1a. Table 4, tilted opposite zero (L = 2000, 1/L = 5.0e-04); th* = arc_table refined value, strength/control from analysis.txt
+  t0.2718_a0.6_s-1_b1    level yes ratio 1.003  th*=0.271814338  th*-th0=+1.434e-05 (0.0287/L; 5-digit reading +1e-05)  strength 0.919  ctl max 0.029  [data/plant/noteplant/arc_table.txt:8; data/plant/noteplant/analysis.txt:4]
+  t0.2718_a0.6_s-1_b2    level yes ratio 1.005  th*=0.271805618  th*-th0=+5.618e-06 (0.0112/L; 5-digit reading +1e-05)  strength 0.910  ctl max 0.031  [data/plant/noteplant/arc_table.txt:9; data/plant/noteplant/analysis.txt:5]
+  t0.2718_a0.6_s-1_b3    level yes ratio 0.998  th*=0.271811606  th*-th0=+1.161e-05 (0.0232/L; 5-digit reading +1e-05)  strength 0.916  ctl max 0.028  [data/plant/noteplant/arc_table.txt:10; data/plant/noteplant/analysis.txt:6]
+  t0.2718_a0.9_s-1_b1    level yes ratio 1.003  th*=0.271811401  th*-th0=+1.140e-05 (0.0228/L; 5-digit reading +1e-05)  strength 0.925  ctl max 0.019  [data/plant/noteplant/arc_table.txt:11; data/plant/noteplant/analysis.txt:10]
+  t0.2718_a0.9_s-1_b2    level yes ratio 1.002  th*=0.271806608  th*-th0=+6.608e-06 (0.0132/L; 5-digit reading +1e-05)  strength 0.920  ctl max 0.023  [data/plant/noteplant/arc_table.txt:12; data/plant/noteplant/analysis.txt:11]
+  t0.2718_a0.9_s-1_b3    level yes ratio 0.998  th*=0.271806983  th*-th0=+6.983e-06 (0.0140/L; 5-digit reading +1e-05)  strength 0.951  ctl max 0.019  [data/plant/noteplant/arc_table.txt:13; data/plant/noteplant/analysis.txt:12]
+  t0.3819_a0.6_s-1_b1    level yes ratio 1.001  th*=0.381914028  th*-th0=+1.403e-05 (0.0281/L; 5-digit reading +1e-05)  strength 0.921  ctl max 0.028  [data/plant/noteplant/arc_table.txt:14; data/plant/noteplant/analysis.txt:16]
+  t0.3819_a0.6_s-1_b2    level yes ratio 0.996  th*=0.381907759  th*-th0=+7.759e-06 (0.0155/L; 5-digit reading +1e-05)  strength 0.922  ctl max 0.030  [data/plant/noteplant/arc_table.txt:15; data/plant/noteplant/analysis.txt:17]
+  t0.3819_a0.6_s-1_b3    level yes ratio 1.004  th*=0.381907686  th*-th0=+7.686e-06 (0.0154/L; 5-digit reading +1e-05)  strength 0.906  ctl max 0.028  [data/plant/noteplant/arc_table.txt:16; data/plant/noteplant/analysis.txt:18]
+  t0.3819_a0.9_s-1_b1    level yes ratio 1.001  th*=0.381902525  th*-th0=+2.525e-06 (0.0050/L; 5-digit reading +0e+00)  strength 0.934  ctl max 0.018  [data/plant/noteplant/arc_table.txt:17; data/plant/noteplant/analysis.txt:22]
+  t0.3819_a0.9_s-1_b2    level yes ratio 1.001  th*=0.381889279  th*-th0=-1.072e-05 (-0.0214/L; 5-digit reading -1e-05)  strength 0.973  ctl max 0.022  [data/plant/noteplant/arc_table.txt:18; data/plant/noteplant/analysis.txt:23]
+  t0.3819_a0.9_s-1_b3    level yes ratio 1.001  th*=0.381893864  th*-th0=-6.136e-06 (-0.0123/L; 5-digit reading -1e-05)  strength 0.925  ctl max 0.020  [data/plant/noteplant/arc_table.txt:19; data/plant/noteplant/analysis.txt:24]
+  largest |th*-th0| = 1.434e-05 = 0.0287/L
+  Table 4 OPP      takes theta0: old rule (1.5e-5) 12 of 12; under 1/L 12 of 12; nearest |th-th0| 0.00e+00 = 0.000/L; levelled (ratio>0.9) 12
+  Table 4 AT       takes theta0: old rule (1.5e-5) 0 of 12; under 1/L 0 of 12; nearest |th-th0| 3.86e-02 = 77.160/L; levelled (ratio>0.9) 4
+  Table 4 untilted takes theta0: old rule (1.5e-5) 0 of 3; under 1/L 0 of 3; nearest |th-th0| 1.76e-01 = 352.960/L; levelled (ratio>0.9) 1
+
+1b. Table 5 (dose), every sequence; takes = strength > 3 x ctlmax and |diff| within the window
+  L = 500, 1/L = 2.00e-03
+    a=0.00: takes old(3e-4) 0, under 1/L 0   (FLAT 3 of 3)
+    a=0.05: takes old(3e-4) 0, under 1/L 0   (FLAT 6 of 6)
+    a=0.10: takes old(3e-4) 0, under 1/L 0   (FLAT 6 of 6)
+    a=0.15: takes old(3e-4) 1, under 1/L 1   (FLAT 6 of 6)
+    a=0.20: takes old(3e-4) 1, under 1/L 1   (FLAT 6 of 6)
+    a=0.30: takes old(3e-4) 4, under 1/L 5   (FLAT 6 of 6)   <-- CHANGES
+    a=0.45: takes old(3e-4) 6, under 1/L 6   (FLAT 6 of 6)
+    takes under 1/L: 13; their median |diff| 1.41e-04; largest 5.82e-04 = 0.291/L; FLAT among them 13; CURVE among them: none
+    L = 500 takes: 3 within 0.0175/L; 10 at 0.0204/L to 0.2908/L
+    the levelled (FLAT) sequences at L=500: 39; each |diff| in units of 1/L, strength, control max:
+      L500_t0.2718_a0.00_b1      a=0.00 |diff|=2.701e-01 (135.050/L) str 0.928 ctlmax 0.024 strong elsewhere [data/plant/dose/res_a0_L500.jsonl:1]
+      L500_t0.2718_a0.00_b2      a=0.00 |diff|=2.187e-01 (109.334/L) str 0.855 ctlmax 0.027 strong elsewhere [data/plant/dose/res_a0_L500.jsonl:2]
+      L500_t0.2718_a0.00_b3      a=0.00 |diff|=2.542e-01 (127.113/L) str 0.872 ctlmax 0.023 strong elsewhere [data/plant/dose/res_a0_L500.jsonl:3]
+      L500_t0.2718_a0.05_b1      a=0.05 |diff|=1.079e-01 (53.932/L) str 0.911 ctlmax 0.025 strong elsewhere [data/plant/dose/res_L500.jsonl:1]
+      L500_t0.2718_a0.05_b2      a=0.05 |diff|=1.844e-01 (92.191/L) str 0.916 ctlmax 0.031 strong elsewhere [data/plant/dose/res_L500.jsonl:2]
+      L500_t0.2718_a0.05_b3      a=0.05 |diff|=2.702e-01 (135.084/L) str 0.887 ctlmax 0.022 strong elsewhere [data/plant/dose/res_L500.jsonl:3]
+      L500_t0.3819_a0.05_b1      a=0.05 |diff|=3.802e-01 (190.109/L) str 0.898 ctlmax 0.037 strong elsewhere [data/plant/dose/res_L500.jsonl:19]
+      L500_t0.3819_a0.05_b2      a=0.05 |diff|=1.085e-01 (54.254/L) str 0.761 ctlmax 0.032 strong elsewhere [data/plant/dose/res_L500.jsonl:20]
+      L500_t0.3819_a0.05_b3      a=0.05 |diff|=3.803e-01 (190.138/L) str 0.896 ctlmax 0.027 strong elsewhere [data/plant/dose/res_L500.jsonl:21]
+      L500_t0.2718_a0.10_b1      a=0.10 |diff|=2.702e-01 (135.116/L) str 0.901 ctlmax 0.046 strong elsewhere [data/plant/dose/res_L500.jsonl:4]
+      L500_t0.2718_a0.10_b2      a=0.10 |diff|=2.185e-01 (109.256/L) str 0.891 ctlmax 0.027 strong elsewhere [data/plant/dose/res_L500.jsonl:5]
+      L500_t0.2718_a0.10_b3      a=0.10 |diff|=2.701e-01 (135.074/L) str 0.901 ctlmax 0.022 strong elsewhere [data/plant/dose/res_L500.jsonl:6]
+      L500_t0.3819_a0.10_b1      a=0.10 |diff|=1.735e-01 (86.770/L) str 0.795 ctlmax 0.041 strong elsewhere [data/plant/dose/res_L500.jsonl:22]
+      L500_t0.3819_a0.10_b2      a=0.10 |diff|=3.316e-01 (165.820/L) str 0.846 ctlmax 0.035 strong elsewhere [data/plant/dose/res_L500.jsonl:23]
+      L500_t0.3819_a0.10_b3      a=0.10 |diff|=4.824e-02 (24.118/L) str 0.860 ctlmax 0.025 strong elsewhere [data/plant/dose/res_L500.jsonl:24]
+      L500_t0.2718_a0.15_b1      a=0.15 |diff|=2.681e-01 (134.048/L) str 0.884 ctlmax 0.029 strong elsewhere [data/plant/dose/res_L500.jsonl:7]
+      L500_t0.2718_a0.15_b2      a=0.15 |diff|=2.188e-01 (109.400/L) str 0.896 ctlmax 0.040 strong elsewhere [data/plant/dose/res_L500.jsonl:8]
+      L500_t0.2718_a0.15_b3      a=0.15 |diff|=1.760e-04 (0.088/L) str 0.879 ctlmax 0.022 TAKES(1/L) [data/plant/dose/res_L500.jsonl:9]
+      L500_t0.3819_a0.15_b1      a=0.15 |diff|=3.803e-01 (190.127/L) str 0.869 ctlmax 0.031 strong elsewhere [data/plant/dose/res_L500.jsonl:25]
+      L500_t0.3819_a0.15_b2      a=0.15 |diff|=2.701e-01 (135.053/L) str 0.894 ctlmax 0.045 strong elsewhere [data/plant/dose/res_L500.jsonl:26]
+      L500_t0.3819_a0.15_b3      a=0.15 |diff|=3.803e-01 (190.130/L) str 0.901 ctlmax 0.023 strong elsewhere [data/plant/dose/res_L500.jsonl:27]
+      L500_t0.2718_a0.20_b1      a=0.20 |diff|=2.701e-01 (135.053/L) str 0.906 ctlmax 0.025 strong elsewhere [data/plant/dose/res_L500.jsonl:10]
+      L500_t0.2718_a0.20_b2      a=0.20 |diff|=7.636e-02 (38.181/L) str 0.858 ctlmax 0.034 strong elsewhere [data/plant/dose/res_L500.jsonl:11]
+      L500_t0.2718_a0.20_b3      a=0.20 |diff|=2.543e-01 (127.134/L) str 0.863 ctlmax 0.024 strong elsewhere [data/plant/dose/res_L500.jsonl:12]
+      L500_t0.3819_a0.20_b1      a=0.20 |diff|=7.233e-06 (0.004/L) str 0.861 ctlmax 0.027 TAKES(1/L) [data/plant/dose/res_L500.jsonl:28]
+      L500_t0.3819_a0.20_b2      a=0.20 |diff|=2.273e-01 (113.632/L) str 0.832 ctlmax 0.024 strong elsewhere [data/plant/dose/res_L500.jsonl:29]
+      L500_t0.3819_a0.20_b3      a=0.20 |diff|=1.086e-01 (54.281/L) str 0.831 ctlmax 0.024 strong elsewhere [data/plant/dose/res_L500.jsonl:30]
+      L500_t0.2718_a0.30_b1      a=0.30 |diff|=5.815e-04 (0.291/L) str 0.899 ctlmax 0.024 TAKES(1/L) [data/plant/dose/res_L500.jsonl:13]
+      L500_t0.2718_a0.30_b2      a=0.30 |diff|=1.602e-05 (0.008/L) str 0.890 ctlmax 0.026 TAKES(1/L) [data/plant/dose/res_L500.jsonl:14]
+      L500_t0.2718_a0.30_b3      a=0.30 |diff|=2.702e-01 (135.077/L) str 0.839 ctlmax 0.022 strong elsewhere [data/plant/dose/res_L500.jsonl:15]
+      L500_t0.3819_a0.30_b1      a=0.30 |diff|=4.079e-05 (0.020/L) str 0.897 ctlmax 0.022 TAKES(1/L) [data/plant/dose/res_L500.jsonl:31]
+      L500_t0.3819_a0.30_b2      a=0.30 |diff|=2.099e-04 (0.105/L) str 0.908 ctlmax 0.036 TAKES(1/L) [data/plant/dose/res_L500.jsonl:32]
+      L500_t0.3819_a0.30_b3      a=0.30 |diff|=6.039e-05 (0.030/L) str 0.894 ctlmax 0.023 TAKES(1/L) [data/plant/dose/res_L500.jsonl:33]
+      L500_t0.2718_a0.45_b1      a=0.45 |diff|=1.757e-04 (0.088/L) str 0.885 ctlmax 0.022 TAKES(1/L) [data/plant/dose/res_L500.jsonl:16]
+      L500_t0.2718_a0.45_b2      a=0.45 |diff|=1.498e-04 (0.075/L) str 0.904 ctlmax 0.021 TAKES(1/L) [data/plant/dose/res_L500.jsonl:17]
+      L500_t0.2718_a0.45_b3      a=0.45 |diff|=6.212e-05 (0.031/L) str 0.896 ctlmax 0.019 TAKES(1/L) [data/plant/dose/res_L500.jsonl:18]
+      L500_t0.3819_a0.45_b1      a=0.45 |diff|=1.410e-04 (0.070/L) str 0.886 ctlmax 0.022 TAKES(1/L) [data/plant/dose/res_L500.jsonl:34]
+      L500_t0.3819_a0.45_b2      a=0.45 |diff|=1.851e-04 (0.093/L) str 0.910 ctlmax 0.022 TAKES(1/L) [data/plant/dose/res_L500.jsonl:35]
+      L500_t0.3819_a0.45_b3      a=0.45 |diff|=1.583e-05 (0.008/L) str 0.888 ctlmax 0.018 TAKES(1/L) [data/plant/dose/res_L500.jsonl:36]
+    strong, between 1/L and 3/L of theta0: none
+  L = 2000, 1/L = 5.00e-04
+    a=0.00: takes old(3e-4) 0, under 1/L 0   (FLAT 1 of 3)
+    a=0.05: takes old(3e-4) 0, under 1/L 0   (FLAT 5 of 6)
+    a=0.10: takes old(3e-4) 0, under 1/L 0   (FLAT 5 of 6)
+    a=0.15: takes old(3e-4) 1, under 1/L 1   (FLAT 3 of 6)
+    a=0.20: takes old(3e-4) 2, under 1/L 2   (FLAT 3 of 6)
+    a=0.30: takes old(3e-4) 6, under 1/L 6   (FLAT 6 of 6)
+    a=0.45: takes old(3e-4) 6, under 1/L 6   (FLAT 6 of 6)
+    takes under 1/L: 15; their median |diff| 1.30e-05; largest 3.36e-05 = 0.067/L; FLAT among them 15; CURVE among them: none
+    the levelled (FLAT) sequences at L=2000: 29; each |diff| in units of 1/L, strength, control max:
+      L2000_t0.2718_a0.00_b2     a=0.00 |diff|=2.705e-01 (540.948/L) str 0.339 ctlmax 0.053 strong elsewhere [data/plant/dose/res_a0_L2000.jsonl:2]
+      L2000_t0.2718_a0.05_b1     a=0.05 |diff|=2.705e-01 (540.947/L) str 0.320 ctlmax 0.063 strong elsewhere [data/plant/dose/res_L2000.jsonl:1]
+      L2000_t0.2718_a0.05_b2     a=0.05 |diff|=2.704e-01 (540.865/L) str 0.279 ctlmax 0.065 strong elsewhere [data/plant/dose/res_L2000.jsonl:2]
+      L2000_t0.3819_a0.05_b1     a=0.05 |diff|=3.806e-01 (761.212/L) str 0.361 ctlmax 0.055 strong elsewhere [data/plant/dose/res_L2000.jsonl:19]
+      L2000_t0.3819_a0.05_b2     a=0.05 |diff|=3.806e-01 (761.120/L) str 0.372 ctlmax 0.060 strong elsewhere [data/plant/dose/res_L2000.jsonl:20]
+      L2000_t0.3819_a0.05_b3     a=0.05 |diff|=3.806e-01 (761.215/L) str 0.380 ctlmax 0.057 strong elsewhere [data/plant/dose/res_L2000.jsonl:21]
+      L2000_t0.2718_a0.10_b2     a=0.10 |diff|=2.705e-01 (540.942/L) str 0.339 ctlmax 0.055 strong elsewhere [data/plant/dose/res_L2000.jsonl:5]
+      L2000_t0.2718_a0.10_b3     a=0.10 |diff|=1.842e-02 (36.832/L) str 0.863 ctlmax 0.067 strong elsewhere [data/plant/dose/res_L2000.jsonl:6]
+      L2000_t0.3819_a0.10_b1     a=0.10 |diff|=3.806e-01 (761.182/L) str 0.421 ctlmax 0.050 strong elsewhere [data/plant/dose/res_L2000.jsonl:22]
+      L2000_t0.3819_a0.10_b2     a=0.10 |diff|=3.806e-01 (761.141/L) str 0.279 ctlmax 0.068 strong elsewhere [data/plant/dose/res_L2000.jsonl:23]
+      L2000_t0.3819_a0.10_b3     a=0.10 |diff|=3.806e-01 (761.214/L) str 0.377 ctlmax 0.046 strong elsewhere [data/plant/dose/res_L2000.jsonl:24]
+      L2000_t0.2718_a0.15_b3     a=0.15 |diff|=2.705e-01 (540.946/L) str 0.399 ctlmax 0.046 strong elsewhere [data/plant/dose/res_L2000.jsonl:9]
+      L2000_t0.3819_a0.15_b1     a=0.15 |diff|=1.011e-06 (0.002/L) str 0.898 ctlmax 0.043 TAKES(1/L) [data/plant/dose/res_L2000.jsonl:25]
+      L2000_t0.3819_a0.15_b3     a=0.15 |diff|=3.800e-01 (760.084/L) str 0.613 ctlmax 0.053 strong elsewhere [data/plant/dose/res_L2000.jsonl:27]
+      L2000_t0.3819_a0.20_b1     a=0.20 |diff|=1.344e-05 (0.027/L) str 0.888 ctlmax 0.037 TAKES(1/L) [data/plant/dose/res_L2000.jsonl:28]
+      L2000_t0.3819_a0.20_b2     a=0.20 |diff|=3.061e-05 (0.061/L) str 0.861 ctlmax 0.045 TAKES(1/L) [data/plant/dose/res_L2000.jsonl:29]
+      L2000_t0.3819_a0.20_b3     a=0.20 |diff|=3.800e-01 (760.100/L) str 0.616 ctlmax 0.054 strong elsewhere [data/plant/dose/res_L2000.jsonl:30]
+      L2000_t0.2718_a0.30_b1     a=0.30 |diff|=4.984e-07 (0.001/L) str 0.890 ctlmax 0.038 TAKES(1/L) [data/plant/dose/res_L2000.jsonl:13]
+      L2000_t0.2718_a0.30_b2     a=0.30 |diff|=1.298e-05 (0.026/L) str 0.889 ctlmax 0.035 TAKES(1/L) [data/plant/dose/res_L2000.jsonl:14]
+      L2000_t0.2718_a0.30_b3     a=0.30 |diff|=7.033e-06 (0.014/L) str 0.894 ctlmax 0.040 TAKES(1/L) [data/plant/dose/res_L2000.jsonl:15]
+      L2000_t0.3819_a0.30_b1     a=0.30 |diff|=1.449e-05 (0.029/L) str 0.898 ctlmax 0.036 TAKES(1/L) [data/plant/dose/res_L2000.jsonl:31]
+      L2000_t0.3819_a0.30_b2     a=0.30 |diff|=8.760e-06 (0.018/L) str 0.887 ctlmax 0.038 TAKES(1/L) [data/plant/dose/res_L2000.jsonl:32]
+      L2000_t0.3819_a0.30_b3     a=0.30 |diff|=2.443e-07 (0.000/L) str 0.886 ctlmax 0.039 TAKES(1/L) [data/plant/dose/res_L2000.jsonl:33]
+      L2000_t0.2718_a0.45_b1     a=0.45 |diff|=1.882e-05 (0.038/L) str 0.893 ctlmax 0.033 TAKES(1/L) [data/plant/dose/res_L2000.jsonl:16]
+      L2000_t0.2718_a0.45_b2     a=0.45 |diff|=7.244e-06 (0.014/L) str 0.904 ctlmax 0.035 TAKES(1/L) [data/plant/dose/res_L2000.jsonl:17]
+      L2000_t0.2718_a0.45_b3     a=0.45 |diff|=1.771e-05 (0.035/L) str 0.898 ctlmax 0.034 TAKES(1/L) [data/plant/dose/res_L2000.jsonl:18]
+      L2000_t0.3819_a0.45_b1     a=0.45 |diff|=3.357e-05 (0.067/L) str 0.914 ctlmax 0.034 TAKES(1/L) [data/plant/dose/res_L2000.jsonl:34]
+      L2000_t0.3819_a0.45_b2     a=0.45 |diff|=4.124e-06 (0.008/L) str 0.905 ctlmax 0.034 TAKES(1/L) [data/plant/dose/res_L2000.jsonl:35]
+      L2000_t0.3819_a0.45_b3     a=0.45 |diff|=1.905e-05 (0.038/L) str 0.889 ctlmax 0.034 TAKES(1/L) [data/plant/dose/res_L2000.jsonl:36]
+    strong, between 1/L and 3/L of theta0: none
+  L = 8000, 1/L = 1.25e-04
+    a=0.00: takes old(3e-4) 0, under 1/L 0   (FLAT 0 of 3)
+    a=0.05: takes old(3e-4) 0, under 1/L 0   (FLAT 0 of 6)
+    a=0.10: takes old(3e-4) 0, under 1/L 0   (FLAT 0 of 6)
+    a=0.15: takes old(3e-4) 1, under 1/L 1   (FLAT 0 of 6)
+    a=0.20: takes old(3e-4) 6, under 1/L 6   (FLAT 5 of 6)
+    a=0.30: takes old(3e-4) 6, under 1/L 6   (FLAT 6 of 6)
+    a=0.45: takes old(3e-4) 6, under 1/L 6   (FLAT 6 of 6)
+    takes under 1/L: 19; their median |diff| 2.69e-06; largest 9.65e-06 = 0.077/L; FLAT among them 17; CURVE among them: L8000_t0.2718_a0.15_b1 str 0.507 [data/plant/dose/res_L8000.jsonl:5], L8000_t0.3819_a0.20_b1 str 0.576 [data/plant/dose/res_L8000.jsonl:27]
+    the levelled (FLAT) sequences at L=8000: 17; each |diff| in units of 1/L, strength, control max:
+      L8000_t0.2718_a0.20_b1     a=0.20 |diff|=8.548e-06 (0.068/L) str 0.896 ctlmax 0.030 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:8]
+      L8000_t0.2718_a0.20_b2     a=0.20 |diff|=1.674e-06 (0.013/L) str 0.897 ctlmax 0.040 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:13]
+      L8000_t0.2718_a0.20_b3     a=0.20 |diff|=2.397e-06 (0.019/L) str 0.898 ctlmax 0.035 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:11]
+      L8000_t0.3819_a0.20_b2     a=0.20 |diff|=1.549e-06 (0.012/L) str 0.896 ctlmax 0.028 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:29]
+      L8000_t0.3819_a0.20_b3     a=0.20 |diff|=5.108e-06 (0.041/L) str 0.890 ctlmax 0.027 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:31]
+      L8000_t0.2718_a0.30_b1     a=0.30 |diff|=1.015e-06 (0.008/L) str 0.895 ctlmax 0.024 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:12]
+      L8000_t0.2718_a0.30_b2     a=0.30 |diff|=1.136e-06 (0.009/L) str 0.892 ctlmax 0.027 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:15]
+      L8000_t0.2718_a0.30_b3     a=0.30 |diff|=7.029e-06 (0.056/L) str 0.895 ctlmax 0.025 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:14]
+      L8000_t0.3819_a0.30_b1     a=0.30 |diff|=6.075e-06 (0.049/L) str 0.897 ctlmax 0.025 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:30]
+      L8000_t0.3819_a0.30_b2     a=0.30 |diff|=7.812e-07 (0.006/L) str 0.893 ctlmax 0.026 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:32]
+      L8000_t0.3819_a0.30_b3     a=0.30 |diff|=6.939e-07 (0.006/L) str 0.894 ctlmax 0.025 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:34]
+      L8000_t0.2718_a0.45_b1     a=0.45 |diff|=4.323e-06 (0.035/L) str 0.916 ctlmax 0.022 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:16]
+      L8000_t0.2718_a0.45_b2     a=0.45 |diff|=8.269e-07 (0.007/L) str 0.902 ctlmax 0.024 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:17]
+      L8000_t0.2718_a0.45_b3     a=0.45 |diff|=4.951e-06 (0.040/L) str 0.909 ctlmax 0.022 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:19]
+      L8000_t0.3819_a0.45_b1     a=0.45 |diff|=2.694e-06 (0.022/L) str 0.905 ctlmax 0.023 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:33]
+      L8000_t0.3819_a0.45_b2     a=0.45 |diff|=1.331e-06 (0.011/L) str 0.906 ctlmax 0.023 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:35]
+      L8000_t0.3819_a0.45_b3     a=0.45 |diff|=4.543e-06 (0.036/L) str 0.908 ctlmax 0.022 TAKES(1/L) [data/plant/dose/res_L8000.jsonl:36]
+    strong, between 1/L and 3/L of theta0: none
+  sequences whose takes-verdict changes between 3e-4 and 1/L: L500_t0.2718_a0.30_b1 (|diff| 5.82e-04 = 0.291/L, str 0.899, ctlmax 0.024, FLAT) [data/plant/dose/res_L500.jsonl:13]
+
+1c. Section 4.3 (a), data/recfromsets/sets_read.json; L = 2000
+  seq OPP      takes: old(3.5e-5) 12 of 12; under 1/L 12 of 12; |th-th0| from 2.58e-06 (0.005/L) to 1.43e-05 (0.029/L)
+  seq AT       takes: old(3.5e-5) 0 of 12; under 1/L 0 of 12; |th-th0| from 3.86e-02 (77.155/L) to 3.81e-01 (762.950/L)
+  seq untilted takes: old(3.5e-5) 0 of 3; under 1/L 0 of 3; |th-th0| from 2.71e-01 (542.716/L) to 2.71e-01 (542.724/L)
+  rec OPP      takes: old(3.5e-5) 12 of 12; under 1/L 12 of 12; |th-th0| from 1.62e-06 (0.003/L) to 2.57e-05 (0.051/L)
+  rec AT       takes: old(3.5e-5) 0 of 12; under 1/L 0 of 12; |th-th0| from 2.72e-01 (543.592/L) to 3.82e-01 (763.792/L)
+  rec untilted takes: old(3.5e-5) 0 of 3; under 1/L 0 of 3; |th-th0| from 2.72e-01 (543.592/L) to 2.72e-01 (543.592/L)
+  opposite-zero entries (sequence | recursion):
+    [3] t0.2718_a0.6_s-1_b1  seq FLAT d21 8.873e-03 |th-th0| 1.43e-05 (0.0287/L) str 0.919 ctl 0.044 | rec FLAT d21 9.110e-03 |th-th0| 1.68e-05 (0.0337/L) str 0.901 ctl 0.038
+    [4] t0.2718_a0.6_s-1_b2  seq FLAT d21 9.775e-03 |th-th0| 5.64e-06 (0.0113/L) str 0.905 ctl 0.045 | rec FLAT d21 9.402e-03 |th-th0| 8.74e-06 (0.0175/L) str 0.883 ctl 0.039
+    [5] t0.2718_a0.6_s-1_b3  seq FLAT d21 9.979e-03 |th-th0| 1.16e-05 (0.0232/L) str 0.916 ctl 0.043 | rec FLAT d21 9.378e-03 |th-th0| 2.57e-05 (0.0513/L) str 0.900 ctl 0.038
+    [9] t0.2718_a0.9_s-1_b1  seq FLAT d21 2.146e-02 |th-th0| 1.14e-05 (0.0227/L) str 0.917 ctl 0.039 | rec FLAT d21 2.120e-02 |th-th0| 1.12e-05 (0.0225/L) str 0.944 ctl 0.039
+    [10] t0.2718_a0.9_s-1_b2  seq FLAT d21 1.723e-02 |th-th0| 6.60e-06 (0.0132/L) str 0.920 ctl 0.046 | rec FLAT d21 1.628e-02 |th-th0| 8.74e-06 (0.0175/L) str 0.926 ctl 0.039
+    [11] t0.2718_a0.9_s-1_b3  seq FLAT d21 2.221e-02 |th-th0| 6.96e-06 (0.0139/L) str 0.946 ctl 0.042 | rec FLAT d21 2.209e-02 |th-th0| 6.60e-06 (0.0132/L) str 0.951 ctl 0.039
+    [15] t0.3819_a0.6_s-1_b1  seq FLAT d21 9.767e-03 |th-th0| 1.40e-05 (0.0280/L) str 0.921 ctl 0.046 | rec FLAT d21 9.683e-03 |th-th0| 1.62e-06 (0.0032/L) str 0.923 ctl 0.039
+    [16] t0.3819_a0.6_s-1_b2  seq FLAT d21 9.052e-03 |th-th0| 7.70e-06 (0.0154/L) str 0.900 ctl 0.047 | rec FLAT d21 9.280e-03 |th-th0| 2.91e-06 (0.0058/L) str 0.898 ctl 0.038
+    [17] t0.3819_a0.6_s-1_b3  seq FLAT d21 9.388e-03 |th-th0| 7.70e-06 (0.0154/L) str 0.904 ctl 0.052 | rec FLAT d21 9.556e-03 |th-th0| 3.65e-06 (0.0073/L) str 0.898 ctl 0.038
+    [21] t0.3819_a0.9_s-1_b1  seq FLAT d21 2.542e-02 |th-th0| 2.58e-06 (0.0052/L) str 0.916 ctl 0.041 | rec FLAT d21 2.501e-02 |th-th0| 2.22e-06 (0.0044/L) str 0.951 ctl 0.040
+    [22] t0.3819_a0.9_s-1_b2  seq FLAT d21 1.946e-02 |th-th0| 1.08e-05 (0.0216/L) str 0.952 ctl 0.042 | rec FLAT d21 1.967e-02 |th-th0| 2.55e-06 (0.0051/L) str 0.961 ctl 0.039
+    [23] t0.3819_a0.9_s-1_b3  seq FLAT d21 1.964e-02 |th-th0| 6.13e-06 (0.0123/L) str 0.925 ctl 0.038 | rec FLAT d21 1.912e-02 |th-th0| 2.79e-06 (0.0056/L) str 0.951 ctl 0.038
+
+1e. Section 4.3 (c), weak tilts
+  L=500 a=0.15 (6 sets): seq takes 0 -> 1 under 1/L; rec takes 0 -> 0   <-- CHANGES; between 3.5e-5 and 3/L: seq L500_t0.2718_a0.15_b3 0.088/L [data/weaktilt/read_L500.json]
+  L=500 a=0.20 (6 sets): seq takes 1 -> 1 under 1/L; rec takes 0 -> 0; between 3.5e-5 and 3/L: none [data/weaktilt/read_L500.json]
+  L=500 a=0.30 (6 sets): seq takes 1 -> 5 under 1/L; rec takes 0 -> 0   <-- CHANGES; between 3.5e-5 and 3/L: seq L500_t0.2718_a0.30_b1 0.291/L, seq L500_t0.3819_a0.30_b1 0.020/L, seq L500_t0.3819_a0.30_b2 0.105/L, seq L500_t0.3819_a0.30_b3 0.030/L [data/weaktilt/read_L500.json]
+  L=500 a=0.45 (6 sets): seq takes 1 -> 6 under 1/L; rec takes 1 -> 3   <-- CHANGES; between 3.5e-5 and 3/L: seq L500_t0.2718_a0.45_b1 0.088/L, seq L500_t0.2718_a0.45_b2 0.075/L, seq L500_t0.2718_a0.45_b3 0.031/L, seq L500_t0.3819_a0.45_b1 0.070/L, rec L500_t0.3819_a0.45_b1 0.051/L, seq L500_t0.3819_a0.45_b2 0.093/L, rec L500_t0.3819_a0.45_b3 0.033/L [data/weaktilt/read_L500.json]
+  L=2000 a=0.15 (6 sets): seq takes 1 -> 1 under 1/L; rec takes 0 -> 0; between 3.5e-5 and 3/L: none [data/weaktilt/read_L2000.json]
+  L=2000 a=0.20 (6 sets): seq takes 2 -> 2 under 1/L; rec takes 0 -> 0; between 3.5e-5 and 3/L: none [data/weaktilt/read_L2000.json]
+  L=2000 a=0.30 (6 sets): seq takes 6 -> 6 under 1/L; rec takes 0 -> 0; between 3.5e-5 and 3/L: none [data/weaktilt/read_L2000.json]
+  L=2000 a=0.45 (6 sets): seq takes 6 -> 6 under 1/L; rec takes 6 -> 6; between 3.5e-5 and 3/L: none [data/weaktilt/read_L2000.json]
+  L=8000 a=0.20 (6 sets): seq takes 6 -> 6 under 1/L; rec takes 0 -> 0; between 3.5e-5 and 3/L: none [data/weaktilt/read_L8000.json]
+  L=8000 a=0.30 (4 sets): seq takes 4 -> 4 under 1/L; rec takes 4 -> 4; between 3.5e-5 and 3/L: none [data/weaktilt/read_L8000.json]
+
+1d. The forty-two of Section 4.1, tilted opposite zero (L = 2000): Table 4 (12, above) + the sweep (30):
+    t0.05_a0.6_s-1_b1    FLAT ratio 1.000 |diff| 2.600e-05 (0.0520/L) str 0.914 ctlmax 0.0274 [data/plant/sweep/res.jsonl:2]
+    t0.05_a0.6_s-1_b2    FLAT ratio 0.996 |diff| 1.315e-05 (0.0263/L) str 0.915 ctlmax 0.0287 [data/plant/sweep/res.jsonl:4]
+    t0.05_a0.6_s-1_b3    FLAT ratio 1.004 |diff| 4.744e-06 (0.0095/L) str 0.915 ctlmax 0.0290 [data/plant/sweep/res.jsonl:6]
+    t0.10_a0.6_s-1_b1    FLAT ratio 1.001 |diff| 1.396e-05 (0.0279/L) str 0.921 ctlmax 0.0302 [data/plant/sweep/res.jsonl:8]
+    t0.10_a0.6_s-1_b2    FLAT ratio 1.005 |diff| 2.688e-05 (0.0538/L) str 0.908 ctlmax 0.0328 [data/plant/sweep/res.jsonl:10]
+    t0.10_a0.6_s-1_b3    FLAT ratio 0.997 |diff| 4.507e-06 (0.0090/L) str 0.914 ctlmax 0.0298 [data/plant/sweep/res.jsonl:12]
+    t0.15_a0.6_s-1_b1    FLAT ratio 0.997 |diff| 1.264e-06 (0.0025/L) str 0.921 ctlmax 0.0287 [data/plant/sweep/res.jsonl:14]
+    t0.15_a0.6_s-1_b2    FLAT ratio 0.999 |diff| 2.543e-05 (0.0509/L) str 0.903 ctlmax 0.0291 [data/plant/sweep/res.jsonl:16]
+    t0.15_a0.6_s-1_b3    FLAT ratio 0.999 |diff| 1.148e-05 (0.0230/L) str 0.913 ctlmax 0.0292 [data/plant/sweep/res.jsonl:18]
+    t0.20_a0.6_s-1_b1    FLAT ratio 0.993 |diff| 1.490e-10 (0.0000/L) str 0.994 ctlmax 0.0286 [data/plant/sweep/res.jsonl:20]
+    t0.20_a0.6_s-1_b2    FLAT ratio 1.004 |diff| 2.401e-07 (0.0005/L) str 0.927 ctlmax 0.0294 [data/plant/sweep/res.jsonl:22]
+    t0.20_a0.6_s-1_b3    FLAT ratio 1.002 |diff| 1.490e-10 (0.0000/L) str 1.000 ctlmax 0.0285 [data/plant/sweep/res.jsonl:24]
+    t0.25_a0.6_s-1_b1    FLAT ratio 0.999 |diff| 0.000e+00 (0.0000/L) str 1.000 ctlmax 0.0269 [data/plant/sweep/res.jsonl:26]
+    t0.25_a0.6_s-1_b2    FLAT ratio 1.006 |diff| 0.000e+00 (0.0000/L) str 0.999 ctlmax 0.0273 [data/plant/sweep/res.jsonl:28]
+    t0.25_a0.6_s-1_b3    FLAT ratio 0.999 |diff| 0.000e+00 (0.0000/L) str 1.000 ctlmax 0.0260 [data/plant/sweep/res.jsonl:30]
+    t0.3141_a0.6_s-1_b1  FLAT ratio 1.000 |diff| 1.589e-06 (0.0032/L) str 0.923 ctlmax 0.0291 [data/plant/sweep/res.jsonl:32]
+    t0.3141_a0.6_s-1_b2  FLAT ratio 1.004 |diff| 1.282e-06 (0.0026/L) str 0.926 ctlmax 0.0280 [data/plant/sweep/res.jsonl:34]
+    t0.3141_a0.6_s-1_b3  FLAT ratio 1.006 |diff| 7.041e-06 (0.0141/L) str 0.920 ctlmax 0.0267 [data/plant/sweep/res.jsonl:36]
+    t0.3333_a0.6_s-1_b1  FLAT ratio 1.003 |diff| 3.333e-05 (0.0667/L) str 1.000 ctlmax 0.0260 [data/plant/sweep/res.jsonl:38]
+    t0.3333_a0.6_s-1_b2  FLAT ratio 0.999 |diff| 3.333e-05 (0.0667/L) str 1.000 ctlmax 0.0261 [data/plant/sweep/res.jsonl:40]
+    t0.3333_a0.6_s-1_b3  FLAT ratio 1.002 |diff| 3.333e-05 (0.0667/L) str 1.000 ctlmax 0.0250 [data/plant/sweep/res.jsonl:42]
+    t0.40926_a0.6_s-1_b1 FLAT ratio 0.999 |diff| 2.353e-05 (0.0471/L) str 0.906 ctlmax 0.0318 [data/plant/sweep/res.jsonl:44]
+    t0.40926_a0.6_s-1_b2 FLAT ratio 0.995 |diff| 8.075e-08 (0.0002/L) str 0.917 ctlmax 0.0282 [data/plant/sweep/res.jsonl:46]
+    t0.40926_a0.6_s-1_b3 FLAT ratio 1.008 |diff| 1.347e-05 (0.0269/L) str 0.909 ctlmax 0.0305 [data/plant/sweep/res.jsonl:48]
+    t0.45_a0.6_s-1_b1    FLAT ratio 0.997 |diff| 4.220e-06 (0.0084/L) str 0.909 ctlmax 0.0284 [data/plant/sweep/res.jsonl:50]
+    t0.45_a0.6_s-1_b2    FLAT ratio 1.002 |diff| 2.284e-05 (0.0457/L) str 0.908 ctlmax 0.0299 [data/plant/sweep/res.jsonl:52]
+    t0.45_a0.6_s-1_b3    FLAT ratio 0.999 |diff| 1.773e-07 (0.0004/L) str 0.919 ctlmax 0.0305 [data/plant/sweep/res.jsonl:54]
+    t0.49_a0.6_s-1_b1    FLAT ratio 1.001 |diff| 1.781e-06 (0.0036/L) str 0.932 ctlmax 0.0293 [data/plant/sweep/res.jsonl:56]
+    t0.49_a0.6_s-1_b2    FLAT ratio 1.000 |diff| 1.077e-05 (0.0215/L) str 0.909 ctlmax 0.0294 [data/plant/sweep/res.jsonl:58]
+    t0.49_a0.6_s-1_b3    FLAT ratio 1.003 |diff| 2.031e-06 (0.0041/L) str 0.904 ctlmax 0.0304 [data/plant/sweep/res.jsonl:60]
+  sweep OPP: FLAT 30 of 30; takes under 1/L 30 of 30; old 3.4e-5 30; largest |diff| 3.333e-05 = 0.0667/L
+  all 42 opposite zero: largest distance 3.333e-05 = 0.0667/L
+
+====================================================================================================
+Section 4.1: tilt towards zero: the forty-two (Table 4 s = +1, 12; the sweep s = +1, 30); L = 2000
+====================================================================================================
+  T4 t0.2718_a0.6_s1_b1   ratio 0.831 decr.    th 0.00130 |th-th0| 0.2705 (541.0/L) str 0.123 ctlmax 0.069  [data/plant/noteplant/analysis.txt:1]
+  T4 t0.2718_a0.6_s1_b2   ratio 0.909 LEVELLED th 0.00130 |th-th0| 0.2705 (541.0/L) str 0.234 ctlmax 0.063  [data/plant/noteplant/analysis.txt:2]
+  T4 t0.2718_a0.6_s1_b3   ratio 0.719 decr.    th 0.10103 |th-th0| 0.1708 (341.5/L) str 0.077 ctlmax 0.073  [data/plant/noteplant/analysis.txt:3]
+  T4 t0.2718_a0.9_s1_b1   ratio 0.730 decr.    th 0.46160 |th-th0| 0.1898 (379.6/L) str 0.073 ctlmax 0.074  [data/plant/noteplant/analysis.txt:7]
+  T4 t0.2718_a0.9_s1_b2   ratio 0.993 LEVELLED th 0.00134 |th-th0| 0.2705 (540.9/L) str 0.354 ctlmax 0.042  [data/plant/noteplant/analysis.txt:8]
+  T4 t0.2718_a0.9_s1_b3   ratio 0.728 decr.    th 0.23322 |th-th0| 0.0386 (77.2/L) str 0.071 ctlmax 0.084  [data/plant/noteplant/analysis.txt:9]
+  T4 t0.3819_a0.6_s1_b1   ratio 0.723 decr.    th 0.01124 |th-th0| 0.3707 (741.3/L) str 0.073 ctlmax 0.076  [data/plant/noteplant/analysis.txt:13]
+  T4 t0.3819_a0.6_s1_b2   ratio 1.009 LEVELLED th 0.00183 |th-th0| 0.3801 (760.1/L) str 0.635 ctlmax 0.049  [data/plant/noteplant/analysis.txt:14]
+  T4 t0.3819_a0.6_s1_b3   ratio 0.731 decr.    th 0.00187 |th-th0| 0.3800 (760.1/L) str 0.087 ctlmax 0.081  [data/plant/noteplant/analysis.txt:15]
+  T4 t0.3819_a0.9_s1_b1   ratio 1.003 LEVELLED th 0.00136 |th-th0| 0.3805 (761.1/L) str 0.427 ctlmax 0.049  [data/plant/noteplant/analysis.txt:19]
+  T4 t0.3819_a0.9_s1_b2   ratio 0.851 decr.    th 0.00134 |th-th0| 0.3806 (761.1/L) str 0.167 ctlmax 0.077  [data/plant/noteplant/analysis.txt:20]
+  T4 t0.3819_a0.9_s1_b3   ratio 0.726 decr.    th 0.17958 |th-th0| 0.2023 (404.6/L) str 0.073 ctlmax 0.075  [data/plant/noteplant/analysis.txt:21]
+  SW t0.05_a0.6_s1_b1     FLAT  ratio 0.979 th 0.0013396 |diff| 4.866e-02 (97.321/L) str 0.377 ctlmax 0.0624  [data/plant/sweep/res.jsonl:1]
+  SW t0.05_a0.6_s1_b2     FLAT  ratio 0.965 th 0.0496305 |diff| 3.695e-04 (0.739/L) str 0.755 ctlmax 0.0612 AT th0 (1/L) and strong [data/plant/sweep/res.jsonl:3]
+  SW t0.05_a0.6_s1_b3     CURVE ratio 0.720 th 0.1160454 |diff| 6.605e-02 (132.091/L) str 0.073 ctlmax 0.0739  [data/plant/sweep/res.jsonl:5]
+  SW t0.10_a0.6_s1_b1     FLAT  ratio 1.000 th 0.0013342 |diff| 9.867e-02 (197.332/L) str 0.357 ctlmax 0.0447  [data/plant/sweep/res.jsonl:7]
+  SW t0.10_a0.6_s1_b2     FLAT  ratio 0.989 th 0.0013622 |diff| 9.864e-02 (197.276/L) str 0.335 ctlmax 0.0655  [data/plant/sweep/res.jsonl:9]
+  SW t0.10_a0.6_s1_b3     CURVE ratio 0.725 th 0.4105572 |diff| 3.106e-01 (621.114/L) str 0.075 ctlmax 0.0745  [data/plant/sweep/res.jsonl:11]
+  SW t0.15_a0.6_s1_b1     FLAT  ratio 0.915 th 0.0013008 |diff| 1.487e-01 (297.398/L) str 0.258 ctlmax 0.0652  [data/plant/sweep/res.jsonl:13]
+  SW t0.15_a0.6_s1_b2     CURVE ratio 0.718 th 0.1897764 |diff| 3.978e-02 (79.553/L) str 0.075 ctlmax 0.0749  [data/plant/sweep/res.jsonl:15]
+  SW t0.15_a0.6_s1_b3     CURVE ratio 0.732 th 0.1504160 |diff| 4.160e-04 (0.832/L) str 0.182 ctlmax 0.0794 AT th0 (1/L) [data/plant/sweep/res.jsonl:17]
+  SW t0.20_a0.6_s1_b1     FLAT  ratio 0.999 th 0.0012911 |diff| 1.987e-01 (397.418/L) str 0.378 ctlmax 0.0480  [data/plant/sweep/res.jsonl:19]
+  SW t0.20_a0.6_s1_b2     CURVE ratio 0.720 th 0.1616657 |diff| 3.833e-02 (76.669/L) str 0.088 ctlmax 0.0754  [data/plant/sweep/res.jsonl:21]
+  SW t0.20_a0.6_s1_b3     FLAT  ratio 0.908 th 0.0018226 |diff| 1.982e-01 (396.355/L) str 0.497 ctlmax 0.0674  [data/plant/sweep/res.jsonl:23]
+  SW t0.25_a0.6_s1_b1     FLAT  ratio 0.999 th 0.0013083 |diff| 2.487e-01 (497.383/L) str 0.372 ctlmax 0.0493  [data/plant/sweep/res.jsonl:25]
+  SW t0.25_a0.6_s1_b2     FLAT  ratio 0.961 th 0.0012761 |diff| 2.487e-01 (497.448/L) str 0.289 ctlmax 0.0623  [data/plant/sweep/res.jsonl:27]
+  SW t0.25_a0.6_s1_b3     CURVE ratio 0.720 th 0.2638395 |diff| 1.384e-02 (27.679/L) str 0.073 ctlmax 0.0901  [data/plant/sweep/res.jsonl:29]
+  SW t0.3141_a0.6_s1_b1   FLAT  ratio 1.012 th 0.0013244 |diff| 3.128e-01 (625.551/L) str 0.394 ctlmax 0.0524  [data/plant/sweep/res.jsonl:31]
+  SW t0.3141_a0.6_s1_b2   CURVE ratio 0.773 th 0.2808420 |diff| 3.326e-02 (66.516/L) str 0.083 ctlmax 0.0759  [data/plant/sweep/res.jsonl:33]
+  SW t0.3141_a0.6_s1_b3   CURVE ratio 0.729 th 0.0049194 |diff| 3.092e-01 (618.361/L) str 0.075 ctlmax 0.0768  [data/plant/sweep/res.jsonl:35]
+  SW t0.3333_a0.6_s1_b1   CURVE ratio 0.724 th 0.2721370 |diff| 6.116e-02 (122.326/L) str 0.074 ctlmax 0.0786  [data/plant/sweep/res.jsonl:37]
+  SW t0.3333_a0.6_s1_b2   CURVE ratio 0.727 th 0.3801325 |diff| 4.683e-02 (93.665/L) str 0.082 ctlmax 0.0760  [data/plant/sweep/res.jsonl:39]
+  SW t0.3333_a0.6_s1_b3   FLAT  ratio 1.000 th 0.0013451 |diff| 3.320e-01 (663.910/L) str 0.370 ctlmax 0.0587  [data/plant/sweep/res.jsonl:41]
+  SW t0.40926_a0.6_s1_b1  CURVE ratio 0.728 th 0.4326829 |diff| 2.342e-02 (46.846/L) str 0.077 ctlmax 0.0756  [data/plant/sweep/res.jsonl:43]
+  SW t0.40926_a0.6_s1_b2  FLAT  ratio 1.009 th 0.0013647 |diff| 4.079e-01 (815.791/L) str 0.369 ctlmax 0.0473  [data/plant/sweep/res.jsonl:45]
+  SW t0.40926_a0.6_s1_b3  CURVE ratio 0.728 th 0.1906202 |diff| 2.186e-01 (437.280/L) str 0.076 ctlmax 0.0753  [data/plant/sweep/res.jsonl:47]
+  SW t0.45_a0.6_s1_b1     FLAT  ratio 1.031 th 0.0013013 |diff| 4.487e-01 (897.397/L) str 0.358 ctlmax 0.0555  [data/plant/sweep/res.jsonl:49]
+  SW t0.45_a0.6_s1_b2     FLAT  ratio 1.008 th 0.0013376 |diff| 4.487e-01 (897.325/L) str 0.376 ctlmax 0.0408  [data/plant/sweep/res.jsonl:51]
+  SW t0.45_a0.6_s1_b3     OTHER ratio 0.806 th 0.0013216 |diff| 4.487e-01 (897.357/L) str 0.128 ctlmax 0.0690  [data/plant/sweep/res.jsonl:53]
+  SW t0.49_a0.6_s1_b1     CURVE ratio 0.732 th 0.2150362 |diff| 2.750e-01 (549.928/L) str 0.077 ctlmax 0.0744  [data/plant/sweep/res.jsonl:55]
+  SW t0.49_a0.6_s1_b2     FLAT  ratio 1.015 th 0.0012726 |diff| 4.887e-01 (977.455/L) str 0.344 ctlmax 0.0507  [data/plant/sweep/res.jsonl:57]
+  SW t0.49_a0.6_s1_b3     CURVE ratio 0.724 th 0.2934251 |diff| 1.966e-01 (393.150/L) str 0.073 ctlmax 0.0780  [data/plant/sweep/res.jsonl:59]
+  levelled of the 42: 19 (Table 4: ratio > 0.9; sweep: class FLAT = ratio > 0.9 and off the curve)
+  sweep towards zero: within 3e-4: 0; within 1/L: 2 (and strong: 1); nearest 3.695e-04 = 0.739/L
+
+====================================================================================================
+Section 3: sequence / recursion by doubling, the six decreasing sequences (growth_a2/<name>.txt over model_<name>.txt)
+====================================================================================================
+  s0_p06b2  18:0.887 19:0.949 20:1.003 21:1.010 22:1.009  top j=22 (2^22, 2^23]; last step -0.001 -> flat (|step| <= 0.005); seq top j=25  [data/growth_a2/s0_p06b2.txt l.20-24; data/growth_a2/model_s0_p06b2.txt l.20-24]
+  s1_p06b2  18:0.939 19:0.990 20:1.008 21:1.007 22:1.010  top j=22 (2^22, 2^23]; last step +0.003 -> flat (|step| <= 0.005); seq top j=25  [data/growth_a2/s1_p06b2.txt l.20-24; data/growth_a2/model_s1_p06b2.txt l.20-24]
+  s1_p09b1  18:0.703 19:0.807 20:0.912 21:0.984 22:1.019  top j=22 (2^22, 2^23]; last step +0.035 -> RISING; seq top j=25  [data/growth_a2/s1_p09b1.txt l.20-24; data/growth_a2/model_s1_p09b1.txt l.20-24]
+  s1_p09b2  18:0.723 19:0.812 20:0.917 21:0.996 22:1.017  top j=22 (2^22, 2^23]; last step +0.021 -> RISING; seq top j=25  [data/growth_a2/s1_p09b2.txt l.20-24; data/growth_a2/model_s1_p09b2.txt l.20-24]
+  s2_p09b1  18:0.764 19:0.872 20:0.966 21:1.007 22:1.019  top j=22 (2^22, 2^23]; last step +0.012 -> RISING; seq top j=25  [data/growth_a2/s2_p09b1.txt l.20-24; data/growth_a2/model_s2_p09b1.txt l.20-24]
+  s2_p09b2  18:0.784 19:0.879 20:0.964 21:1.013 22:1.011  top j=22 (2^22, 2^23]; last step -0.002 -> flat (|step| <= 0.005); seq top j=25  [data/growth_a2/s2_p09b2.txt l.20-24; data/growth_a2/model_s2_p09b2.txt l.20-24]
+
+====================================================================================================
+Section 3, Table 3 by pair: follows / left (+1) / positive density (ref_grow_fates.txt)
+====================================================================================================
+  (500, 0.2) plateau/top22 plateau/top22 plateau/top22 [data/ref_grow_fates.txt:1]
+  (500, 0.3) plateau/top22 plateau/top22 plateau/top22 [data/ref_grow_fates.txt:2]
+  (500, 0.4) plateau/top22 plateau/top22 plateau/top22 [data/ref_grow_fates.txt:3]
+  (500, 0.5) plateau/top22 plateau/top23 plateau/top22 [data/ref_grow_fates.txt:4]
+  (500, 0.6) plateau/top23 plateau/top24 plateau/top23 [data/ref_grow_fates.txt:5]
+  (500, 0.75) plateau/top23 plateau/top23 plateau/top23 [data/ref_grow_fates.txt:6]
+  (500, 0.9) plateau/top24 plateau/top23 escaped@22/top25 [data/ref_grow_fates.txt:7]
+  (2000, 0.2) plateau/top24 plateau/top23 plateau/top23 [data/ref_grow_fates.txt:9]
+  (2000, 0.3) plateau/top23 plateau/top23 plateau/top24 [data/ref_grow_fates.txt:10]
+  (2000, 0.4) plateau/top24 plateau/top23 plateau/top24 [data/ref_grow_fates.txt:11]
+  (2000, 0.5) curve/top28 plateau/top25 curve/top28 [data/ref_grow_fates.txt:12]
+  (2000, 0.6) curve/top28 curve/top28 plateau/top24 [data/ref_grow_fates.txt:13]
+  (2000, 0.75) plateau/top25 curve/top28 curve/top28 [data/ref_grow_fates.txt:14]
+  (2000, 0.9) curve/top28 curve/top28 curve/top28 [data/ref_grow_fates.txt:15]
+  (8000, 0.2) plateau/top24 plateau/top24 curve/top28 [data/ref_grow_fates.txt:17]
+  (8000, 0.3) escaped@21/top25 escaped@22/top25 escaped@21/top25 [data/ref_grow_fates.txt:18]
+  (8000, 0.4) curve/top28 curve/top28 escaped@25/top27 [data/ref_grow_fates.txt:19]
+  (8000, 0.5) escaped@27/top28 curve/top28 curve/top28 [data/ref_grow_fates.txt:20]
+  (8000, 0.6) curve/top28 curve/top28 curve/top28 [data/ref_grow_fates.txt:21]
+  (8000, 0.75) curve/top28 curve/top28 curve/top28 [data/ref_grow_fates.txt:22]
+  (8000, 0.9) curve/top28 curve/top28 escaped@28/top28 [data/ref_grow_fates.txt:23]
+  (the per-set local exponents a_last3 are in ref_grow_table.txt: L8000 p0.4 b1 l.51, p0.5 b1 l.54, p0.9 b3 l.65)

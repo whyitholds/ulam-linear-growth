@@ -1,0 +1,6 @@
+s0_p09b1: nbasis 1802, late members to 2^22: 8280; least period on (2^21, 2^22]: P = 4050; periodic from n0 + 1 = 2022 (last break at m = 2021: A(m) = 0, A(m+P) = 1); 8 members per period, density 8/4050 = 1.975309e-03; shift checks on (n0, N]: forward True, backward True
+   RED (member 2099863 removed): last break moves to 2099863 (was 2021) -> RED fires
+   residues (m - n0 - 1) mod P of one period: [1978, 1995, 2012, 2036, 3991, 4015, 4032, 4049]
+s0_p09b2: nbasis 1787, late members to 2^22: 8177; least period on (2^21, 2^22]: P = 2561; periodic from n0 + 1 = 25309 (last break at m = 25308: A(m) = 0, A(m+P) = 1); 5 members per period, density 5/2561 = 1.952362e-03; shift checks on (n0, N]: forward True, backward True
+   RED (member 2100423 removed): last break moves to 2100423 (was 25308) -> RED fires
+   residues (m - n0 - 1) mod P of one period: [704, 1150, 1409, 1855, 2560]

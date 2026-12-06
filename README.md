@@ -1,8 +1,8 @@
 # The summand torus and two growth regimes of Ulam-type sequences
 
-Andrei Shostka, 4 December 2026.
+Andrei Shostka, 4 December 2026; second version, 6 December 2026.
 
-- `growth.pdf`: the note, 19 pages. `growth.tex` and the five figure files beside it are its source. The comments of the working source are removed; the PDF built from either source is the same byte for byte.
+- `growth.pdf`: the note, 20 pages. `growth.tex` and the five figure files beside it are its source. The comments of the working source are removed; the PDF built from either source is the same byte for byte.
 - `code/`: the programs behind the computations, tables and figures of the note, the stored outputs from which its numbers are read, and the commands that reproduce them. `code/run_reduced.sh` reproduces from scratch at least one row of every computed table and figure and compares each result with the stored output; `code/run_full.sh` runs the full computations, which take hours. `code/README.md` maps each statement of the note to its program, command and stored output, with the measured times.
 - `supplement/`: the computer-assisted proof of the expansion of Wunderlich's 1971 random model from the start p(1) = p(2) = 1 (Section 3 of the note). Nothing in the note depends on it. Its README says what is computed, what is assumed and how it was read. The folder also holds `note_supplement.pdf`, with its source `note_supplement.tex` and its one figure: the parts moved out of the note to shorten it, verbatim — Section S1 (the run cut, a run that does not begin at 1, and the proof of Proposition A.2), Section S2 (the closure of the model) and Section S3 (the tilt at ten further frequencies).
 - `interactive/index.html`: an interactive page that draws a sequence of Ulam's rule from an initial set of your choice on the circle at a frequency of your choice, with the phase of each term. It runs in a browser and needs no installation.
@@ -22,6 +22,24 @@ Then, on 4 December 2026:
 - The supplement's proof was read a second time, blind, by a fresh model reader given a copy with one planted error in the stability step: the reader marked exactly that inequality false from the copy alone and found every other of the proof's eighteen steps holding; it also listed three points of the certificate programs' audit, which `supplement/README.md` records. The general argument to every order is a sketch and was not checked.
 - The programs: `code/run_reduced.sh` and `code/run_full.sh` were run whole, from an empty folder, on the released code (their results and times are in `code/README.md`).
 - On 5 December the frozen draft was read cold by an outside model reader (OpenAI's GPT-6) given a copy with one planted error, which it found. It marked 44 of the 78 statements it read; direct tests found 31 of the marks real and 13 not. A check of every number against the reference files of this repository changed three places more, and a reader of one proposition one. All were corrected by exact replacement (36 in the note, 7 in the supplement), and five printed reference lines were added to the programs' outputs. The corrected text was checked by a claims run: of 59 changed numbers 58 were the same, one was rounded outward and none differed; 23 bounds could be computed and all held. On 6 December the changed sentences were read blind against the package by a fresh model reader given a copy with one planted error. This first read was set aside: its package still carried the note's source, so the planted error could be found by comparing files. The three points it raised were corrected; one was a figure rounded twice, so the 152 printed numbers whose reference line is itself rounded were recomputed from the raw counts: 147 were the same, that figure and one bound were corrected, the two figures of one summary were given to the digits of the list beside them, and one bound that the stored precision could not decide was confirmed by an exact count from a stored list (three more printed lines give those counts); one further sentence was restricted to the doubling on which it had been read. A second fresh reader, given no source, then found a new planted error from the raw counts and one false clause beside it (on the gaps in the proved case of Section 6); in remarks of its own it named two sentences on prior work that said slightly more than their sources. These three were corrected by exact replacement and were not read blind again.
+- On 6 December a second version was made, after two more checks.
+  - **A cold read of the public text.** A fresh model reader (Claude Fable) read the first version. Its copy held one planted error, and it found that error. Its other findings are corrected in the second version:
+    - A sequence now takes a frequency when its strongest frequency lies within 1/L of it. The measured distances are given.
+    - Under this rule the tilt towards zero is followed by that frequency in one of forty-two sequences, not in none.
+    - The range of the comparison with the recursion, two counts and the status of three periodic sequences are now exact.
+    - The lemma that turns the certificates into a proof is printed (Lemma A.3).
+    - Section 6 cites Finch's theorem on sequences with finitely many even terms.
+  - **New programs.** Four programs were added to the package, with their reference outputs. They are steps 12 to 15 of `code/run_reduced.sh`.
+  - **Checks of the changes.** A claims run checked every changed sentence against the package. Then a fresh model reader read the changed text blind. Its copy held one planted error, and it found that error.
+  - **Changes made after that read.** A claims pass checked them against the outputs of the package. They were not read blind again.
+    - The median distance from θ0 at L = 500 in Section 4.2 is now 1.4·10⁻⁴. It was 1.0·10⁻⁴.
+    - The last step of the six ratios to the recursion is given in full: four rise and two fall.
+    - One sentence on the search from 2^-18 is restricted to the tables where it was checked.
+    - One distance to other frequencies now names the window in which it was read.
+    - The choice of the five pairs in Section 5 is now described from Table 3 itself.
+    - Table 8 now names the folder that holds the proof of the expansion.
+    - Section 4.1 had a sentence and a row of Table 8, written for this version, that counted the sign of the initial set's coefficient at the frequency each levelled sequence took. Both were removed before release. The same sign appears at those frequencies for the plain interval from 1 to 2000, and for most sequences that do not level off.
+    - A sentence on the profile of the tilt itself was added in their place.
 
 ## Reproducing the PDF
 
@@ -29,9 +47,9 @@ Then, on 4 December 2026:
 
 run in this folder with Tectonic 0.17.0 reproduces `growth.pdf` byte for byte, and the same command with `note_supplement.tex`, run in `supplement/`, reproduces `note_supplement.pdf`.
 
-sha256 of the released files:
+sha256 of the released files of the second version (the first version, of 4 December, is the commit e4a098c of this repository):
 
-    06c120c9d70ea3a92cb09b9920cebebe480c5562ee3bfb6b4f6d86d4f066fc98  growth.tex
-    38763e6cb59610d5c15507168abb38ce9d909cc1cabe29f177712f85e236f55a  growth.pdf
-    2a108b55f523978fefad58382ce9775e74c6c617c060c89c49d1a1c5e5512a39  supplement/note_supplement.tex
-    1b0202c6949d48ed58b66d5d830a42057c845deab07e850b2d95495ef4f5339b  supplement/note_supplement.pdf
+    d56dde8774f332c46eba390dec3ba0d28d8c27264c48d45be318b59d8e13e8e7  growth.tex
+    e6237b6a1817286475b74ba2827d574de945318158723c742fa693fcffe1f93a  growth.pdf
+    008b8dc5db56cd751d909c5cf9fc2db9415f1c3cc0109e43e7dd87423701b8d1  supplement/note_supplement.tex
+    300eb6cd908f848aa206c6bef61802e3a45123bb50b765a48a3d16398590f09f  supplement/note_supplement.pdf

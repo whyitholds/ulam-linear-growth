@@ -620,4 +620,37 @@ rm -f work/*.p
 say "STAGE rline (11d) PASSED      ($(( $(date +%s) - t0 )) s)"
 cd "$W"
 
+say "== 12. Section 3: the two sequences under the rule none (s0_p09b1, s0_p09b2) rerun by grow2 to 2^22 and their period read; RED: one stored octave count changed, one dumped term removed"
+[ -x ./grow2 ] || cc -O2 -o grow2 "$S/grow2.c" -lm
+rm -rf period_none period_red_oct period_red_term; mkdir -p period_red_oct
+python3 "$S/period_none.py" ./grow2 "$DR/growth_a2" period_none > period_none.out
+same period_none.out "$DR/ref_period_none.txt" "" "period_none.py (P = 4050 from 2022 and P = 2561 from 25309, up to 2^22; the gates and the RED inside)"
+for t in s0_p09b1 s0_p09b2; do sed 's/^oct 10 \([0-9]*\)$/oct 10 9\1/' "$DR/growth_a2/$t.txt" > period_red_oct/$t.txt; done
+if python3 "$S/period_none.py" ./grow2 period_red_oct period_none > period_red_oct.out 2>&1; then say "RED   period_none.py with one stored octave count changed DID NOT FIRE"; exit 4; else grep -q "octave count differs" period_red_oct.out && say "RED   period_none.py with one stored octave count changed stopped at its assert, as it must" || { say "FAIL  period_none.py stopped for another reason"; exit 1; }; fi
+cp -R period_none period_red_term; nb=$(wc -c < period_none/s0_p09b1_ce22.u32); dd if=period_none/s0_p09b1_ce22.u32 of=period_red_term/t.u32 bs=4 count=$((nb / 4 - 1)) 2> /dev/null; mv period_red_term/t.u32 period_red_term/s0_p09b1_ce22.u32
+if python3 "$S/period_none.py" ./grow2 "$DR/growth_a2" period_red_term > period_red_term.out 2>&1; then say "RED   period_none.py with one dumped term removed DID NOT FIRE"; exit 4; else say "RED   period_none.py with one dumped term removed stopped at its assert, as it must"; fi
+say "== 13. Section 4.1: the coefficient of each tilted set's initial set at the frequency its sequence takes (84 sets); gate: the coefficient at theta0 against the stored bre / bmod; RED: one stored bre changed"
+python3 "$S/tilt_coeff.py" tilt_coeff.tsv > tilt_coeff.out
+same tilt_coeff.tsv "$DR/ref_tilt_coeff.tsv" "" "tilt_coeff.py (84 sets; the gate inside)"
+rm -rf tilt_red; mkdir -p tilt_red/plant; cp -R "$DR/plant/sweep" "$DR/plant/noteplant" tilt_red/plant/
+sed '1s/"bre": *\(-\{0,1\}[0-9]\)/"bre": 9\1/' "$DR/plant/sweep/res.jsonl" > tilt_red/plant/sweep/res.jsonl
+cmp -s tilt_red/plant/sweep/res.jsonl "$DR/plant/sweep/res.jsonl" && { say "FAIL  the RED input was not changed"; exit 1; }
+if DR=$W/tilt_red python3 "$S/tilt_coeff.py" tilt_red.tsv > tilt_red.out 2>&1; then say "RED   tilt_coeff.py with one stored bre changed DID NOT FIRE"; exit 4; else grep -q "gate: coefficient at theta0" tilt_red.out && say "RED   tilt_coeff.py with one stored bre changed stopped at its gate, as it must" || { say "FAIL  tilt_coeff.py stopped for another reason"; exit 1; }; fi
+
+say "== 14. Section 4.1: the tilt's own profile (exact sums over a grid of offsets, 12 theta0, a = 0.6 and 0.9); RED: the sign of the tilt flipped"
+python3 "$S/tilt_profile.py" > tilt_profile.out
+same tilt_profile.out "$DR/ref_tilt_profile.txt" "" "tilt_profile.py (the gate inside: PASS)"
+if python3 "$S/tilt_profile.py" RED > tilt_profile_red.out 2>&1; then say "RED   tilt_profile.py with the sign of the tilt flipped DID NOT FIRE"; exit 4; else grep -q "FAIL" tilt_profile_red.out && say "RED   tilt_profile.py with the sign of the tilt flipped exited non-zero and printed FAIL, as it must" || { say "FAIL  tilt_profile.py stopped for another reason"; exit 1; }; fi
+
+say "== 15. Sections 3 and 4: the recount under the note's one definition (strongest frequency of the last doubling within 1/L of theta0, strength above 3 x the largest control) from the stored outputs; RED: one stored distance altered"
+python3 "$S/recount_1L.py" > recount_1L.out
+same recount_1L.out "$DR/ref_recount_1L.txt" "" "recount_1L.py (Table 4, the forty-two, Table 5, Section 4.3, the six ratios)"
+rm -rf recount_red; mkdir recount_red; cp -R "$DR" recount_red/data
+sed '1s/"diff": *\(-\{0,1\}\)\([0-9]\)/"diff": \19\2/' "$DR/plant/dose/res_L500.jsonl" > recount_red/data/plant/dose/res_L500.jsonl
+cmp -s recount_red/data/plant/dose/res_L500.jsonl "$DR/plant/dose/res_L500.jsonl" && { say "FAIL  the RED input was not changed"; exit 1; }
+DR=$W/recount_red/data python3 "$S/recount_1L.py" > recount_1L_red.out
+differs recount_1L_red.out "$DR/ref_recount_1L.txt" "recount_1L.py with one stored distance altered"
+
+cd "$W"
+
 say "REDUCED RUN PASSED. The 779 offset starts, Table 7 (offset_analyse) and the whole random-start sweep: run_full.sh"
