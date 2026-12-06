@@ -1,0 +1,1 @@
+w_L8000_p0.75_b1_cut j=29 K=54134 | band max A=0.0153 z=3.56 @1/theta=10745.9 | global max A=0.0193 z=4.50 @theta=0.334902

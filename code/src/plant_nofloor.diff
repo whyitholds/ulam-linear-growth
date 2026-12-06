@@ -1,0 +1,51 @@
+--- a/src/plant_analyze.py
++++ b/src/plant_analyze_nf.py
+@@ -8,7 +8,7 @@
+     ind=np.zeros(n); ind[x-lo]=1
+     F=np.fft.rfft(ind,sz); fr=np.arange(len(F))/sz
+     # |sum e^{2pi i th m}| with m offset lo: modulus invariant
+-    mag=np.abs(F); ok=(fr>=1e-3)&(fr<=0.5); idx=np.argmax(np.where(ok,mag,0))
++    mag=np.abs(F); ok=(fr>=2**-18)&(fr<=0.5); idx=np.argmax(np.where(ok,mag,0))
+     th=fr[idx]
+     from_ = np.linspace(th-1.5/sz,th+1.5/sz,401)
+     v=[abs(np.exp(2j*np.pi*t*x).sum()) for t in from_]
+--- a/src/plant_dose_an.py
++++ b/src/plant_dose_an_nf.py
+@@ -11,7 +11,7 @@
+     lo=int(x.min()); n=int(x.max()-lo+1); sz=1<<int(np.ceil(np.log2(n*pad)))
+     ind=np.zeros(n,dtype=np.float32); ind[x-lo]=1
+     mag=np.abs(sf.rfft(ind,sz,workers=1)); del ind
+-    fr=np.arange(len(mag))/sz; mag[fr<1e-3]=0; mag[fr>0.5]=0
++    fr=np.arange(len(mag))/sz; mag[fr<2**-18]=0; mag[fr>0.5]=0
+     th=fr[int(np.argmax(mag))]; del mag
+     g=np.linspace(th-1.5/sz,th+1.5/sz,401); v=np.empty(401)
+     for i,t in enumerate(g): v[i]=abs(np.exp(2j*np.pi*((t*x)%1.0)).sum())
+--- a/src/plant_sweep_an.py
++++ b/src/plant_sweep_an_nf.py
+@@ -6,7 +6,7 @@
+     lo=int(x.min()); n=int(x.max()-lo+1); sz=1<<int(np.ceil(np.log2(n*pad)))
+     ind=np.zeros(n,dtype=np.float32); ind[x-lo]=1
+     mag=np.abs(sf.rfft(ind,sz,workers=1)); del ind
+-    fr=np.arange(len(mag))/sz; mag[fr<1e-3]=0; mag[fr>0.5]=0
++    fr=np.arange(len(mag))/sz; mag[fr<2**-18]=0; mag[fr>0.5]=0
+     th=fr[int(np.argmax(mag))]; del mag
+     g=np.linspace(th-1.5/sz,th+1.5/sz,401); v=np.empty(401)
+     for i,t in enumerate(g): v[i]=abs(np.exp(2j*np.pi*((t*x)%1.0)).sum())
+--- a/src/mech_analyze.py
++++ b/src/mech_analyze_nf.py
+@@ -122,13 +122,13 @@
+     pos = mem[(mem > n0) & (mem <= 2*n0)] - n0 - 1
+     thin = fate == 'THIN'
+     seq = Seq(pos, N, thin)
+-    bands = [(1e-3, 0.5), (1e-5, 1e-3)]
++    bands = [(1e-3, 0.5), (1e-5, 1e-3), (2**-18, 1e-3)]
+     sp = spectrum(seq, bands)
+     rng = np.random.default_rng(12345 + __import__("zlib").crc32(name.encode()) % 1000)
+     ctl = controls(seq, bands, rng)
+     mn = most_neg(B)
+     rec = dict(name=name, p=p, b=b, k=k, fate=fate, E=E, A3top=top, gate=gate, cnt=seq.cnt, nB=len(B), nRaw=len(R), dupuncut=(len(B) == len(R) and k > 0), mneg=mn)
+-    for tag, (th, S), cs in zip(['hi', 'lo'], sp, ctl):
++    for tag, (th, S), cs in zip(['hi', 'lo', 'lo18'], sp, ctl):
+         rec[tag] = dict(th=th, S=S, ctl_mean=float(np.mean(cs)), ctl_max=float(np.max(cs)), match=match(th, k),
+                         cut=bhat(B, th), unc=bhat(R, th))
+     return rec

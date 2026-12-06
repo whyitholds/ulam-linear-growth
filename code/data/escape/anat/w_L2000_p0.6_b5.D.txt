@@ -1,0 +1,1 @@
+w_L2000_p0.6_b5 j=24 K=42440 d=2.530e-03 | basis_parent 0.483 a/n 0.011 b/n 0.989 bad 0 | r_nonmem mean 82.31 var 11566.99 P(r=1)~1.48e-34 | TOP 0.8630 @theta 0.0004532933 (1/theta 2206.08)  SHUF 0.0207 @0.305387  ratio 41.74

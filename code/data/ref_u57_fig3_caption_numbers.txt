@@ -1,0 +1,9 @@
+Generator: ugen (the package generator), seeds 5, 7; n > 7 admitted iff exactly one representation as a sum of two distinct earlier terms; to 2^21 = 2097152; 227875 terms.
+FFT recount of every integer n = 8..2097152 (representations of n as a sum of two distinct terms; term <=> exactly 1): failures = 0 (max FFT rounding error 2.91e-11).
+RED (the recount must fail on planted errors): one term deleted (8999) -> failures 4; one non-term added (10) -> failures 97876.
+Density by doubling, terms in (2^j, 2^(j+1)] for j = 13..20: 13: 884 (0.1079 per integer of 2^j), 14: 1790 (0.1093 per integer of 2^j), 15: 3569 (0.1089 per integer of 2^j), 16: 7114 (0.1086 per integer of 2^j), 17: 14201 (0.1083 per integer of 2^j), 18: 28498 (0.1087 per integer of 2^j), 19: 56753 (0.1082 per integer of 2^j), 20: 114147 (0.1089 per integer of 2^j)
+Ratios of successive octaves: 2.0249, 1.9939, 1.9933, 1.9962, 2.0068, 1.9915, 2.0113; terms up to 2^13: 919, up to 2^21: 227875, ratio 247.9597.
+Reader (terms above 1000, count 227745, theta in [1e-3, 1/2], zero-padded to 2^24 = 8x the data, top refined by golden section on direct sums): theta = 0.48999118 (full double np.float64(0.4899911788440553)), |sum|/count = 0.87602; next-highest FFT line away from it: theta 0.02001762, 0.56580; median over the grid 0.00135.
+Terms above 1000 whose phase lies in the middle third (1/3, 2/3): 227626 of 227745 = 0.99948; outside: 119.
+Phases of 5, 7, 12 at theta: 0.449956, 0.429938, 0.879894.
+Plotted: 20000 terms m in (2^19, 2^21] (seeded subsample of 170900), each at the phases of its unique pair m = p + q, p < q: both summands in the arc (middle third) 0; one outside 19990; both outside 10; the sum m itself in the middle third: 19995.

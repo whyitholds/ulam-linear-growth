@@ -1,0 +1,4 @@
+w_L8000_p0.5_b5 j=25 K=12678 d=3.778e-04 | basis_parent 0.197 a/n 0.175 b/n 0.825 bad 0 | r_nonmem mean 10.04 var 9.42 P(r=1)~4.36e-04 | TOP 0.1536 @theta 0.000110  SHUF 0.0376 @0.042496  ratio 4.09
+w_L8000_p0.5_b5 j=26 K=18452 d=2.750e-04 | basis_parent 0.137 a/n 0.175 b/n 0.825 bad 0 | r_nonmem mean 10.63 var 10.87 P(r=1)~2.57e-04 | TOP 0.2607 @theta 0.000110  SHUF 0.0315 @0.100205  ratio 8.28
+w_L8000_p0.5_b5 j=27 K=27828 d=2.073e-04 | basis_parent 0.094 a/n 0.181 b/n 0.819 bad 0 | r_nonmem mean 11.33 var 12.56 P(r=1)~1.36e-04 | TOP 0.5169 @theta 0.000110  SHUF 0.0249 @0.160238  ratio 20.73
+w_L8000_p0.5_b5 j=29 K=101552 d=1.892e-04 | basis_parent 0.058 a/n 0.083 b/n 0.917 bad 0 | r_nonmem mean 21.16 var 168.32 P(r=1)~1.37e-08 | TOP 0.8451 @theta 0.000110  SHUF 0.0149 @0.491618  ratio 56.81

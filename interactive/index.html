@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ulam-type sequences on a torus: initial set, frequency, phase</title>
+<style>
+html,body{margin:0;height:100%;background:#fbfbf8;font-family:-apple-system,Helvetica,Arial,sans-serif;color:#222;overflow:hidden;-webkit-user-select:none;user-select:none}
+#c{position:absolute;left:0;top:0;touch-action:none}
+#top{position:absolute;left:0;right:0;top:0;padding:6px 8px;background:rgba(255,255,255,.94);border-bottom:1px solid #ccc;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;z-index:3}
+select,input,button{font-size:15px;padding:5px 7px;border:1px solid #888;border-radius:7px;background:#fff;color:#111}
+input[type=number]{width:64px}
+button.on{background:#222;color:#fff}
+#panel{position:absolute;left:0;top:48px;width:min(430px,100%);max-height:calc(100% - 110px);overflow:auto;background:rgba(255,255,255,.96);border:1px solid #ccc;border-radius:0 0 10px 0;padding:8px 12px 12px;font-size:14px;line-height:1.35;z-index:2;display:none;box-sizing:border-box}
+#panel.open{display:block}
+.row{margin:7px 0}.row input[type=range]{width:100%}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle}
+#info{position:absolute;left:0;right:0;bottom:0;padding:7px 10px;background:rgba(255,255,255,.94);border-top:1px solid #ccc;font-size:14px;z-index:3;min-height:20px}
+#sel{font-weight:600}
+small{color:#555}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="top">
+<button id="menu">☰</button>
+<select id="preset"></select>
+<span id="custom" style="display:none">initial set <input id="ia" type="number" min="1" value="1"> , <input id="ib" type="number" min="2" value="2"></span>
+<button id="go">Build</button>
+<button id="reset">Reset view</button>
+<button id="auto">Rotate</button>
+</div>
+<div id="panel">
+<div class="row"><b>How to read.</b> The integers run along the axis in order of size, from left to right. The angle about the axis is the phase of the integer at the frequency θ; the view looks at phase 1/2 from above. The radius grows linearly with the integer, so the view is a cone and a fixed phase is a straight line on it.</div>
+<div class="row"><span class="dot" style="background:#d62728"></span>term (exactly one representation)<br>
+<span class="dot" style="background:#ff8c1a"></span>exactly two representations — not a term<br>
+<span class="dot" style="background:#3b7dd8"></span>no representation — not a term<br>
+<span class="dot" style="background:#8f98a3"></span>three or more representations (larger dot — more)<br>
+<span style="color:#1a7f37">green curves</span> — the ends of the arc (1/3, 2/3); <span style="color:#444">dark</span> — phase 0; in the two-frequency mode <span style="color:#7a3fb0">purple</span> — the ends of the arc at the second frequency<br><b>Chords of the representations:</b> <span style="color:#d62728">red</span> — one summand in the arc, the other outside (a strip); <span style="color:#7a1fa2">purple</span> — both summands in the arc (the patch); <span style="color:#1565c0">blue</span> — both summands outside the arc</div>
+<div class="row">Integers up to: <b id="vN"></b><input id="sN" type="range" min="200" max="12000" step="100" value="2000"></div>
+<div class="row">Period 1/θ: <b id="vX"></b><br><input id="sX" type="range" min="0.0005" max="0.5" step="0.0001" value="0.4093">
+<button id="xm2">−−</button><button id="xm">−</button><button id="xp">+</button><button id="xp2">++</button>
+<button id="l1">frequency 1</button><button id="l2">frequency 2</button><button id="sweep">sweep θ</button><button id="unw">glide to frequency 1</button><button id="ka">θ = k/a</button><br>
+<small>Move θ: the terms gather in the middle third of the phases, round phase 1/2, only near their own frequency. θ = k/a: the nearest fraction with denominator a, the first initial term.</small></div>
+<div class="row">Show integers up to: <b id="vT"></b><input id="sT" type="range" min="10" max="2000" step="1" value="2000"> <button id="grow">grow</button></div>
+<div class="row">Integers per turn round the hole, M: <input id="iM" type="number" min="0" step="any" placeholder="none" style="width:90px"> <b id="vL"></b><br>
+<span id="states"></span><br><small id="mLine"></small><br>
+<small>Turns round the hole are a second modulus M that you choose: the angle round the hole is n modulo M. For an eventually periodic sequence M = P, the fundamental difference, makes the picture repeat exactly. For the sequences of the menu with one frequency, no M that we tried makes it stand still: at a near-period it turns slowly, and at other M the terms spread round the hole (computed, in this page).</small></div>
+<div class="row">Dot size: <input id="sP" type="range" min="0.4" max="3" step="0.1" value="1"></div>
+<div class="row"><label><input type="checkbox" id="showAll" checked> integers that are not terms</label><br>
+<label id="springL"><input type="checkbox" id="spring"> unroll into a spring (raise along the axis in proportion to the integer)<br></label>
+<label><input type="checkbox" id="even"> parity view: a circle of length 2 across the tube — even integers at phase 0 (at the hole, when wound), odd ones at phase 1/2 (outside); all points then lie in one plane.</label><br>
+<label><input type="checkbox" id="mirror" checked> <b>representations</b>: on touch — all representations of the integer as chords on its cross-section of the tube</label><br>
+<label><input type="checkbox" id="tree" checked> on touch — the whole ancestry of the term, down to the initial terms</label><br>
+<label id="twoL"><input type="checkbox" id="two"> <b>two-frequency torus</b>: round the hole, the phase at the SECOND frequency (for initial sets with two frequencies)</label></div>
+<div class="row"><small>Finger or mouse: rotate. Two fingers or wheel: zoom. Touch a dot: see the integer and its summands.</small></div>
+</div>
+<div id="info"><span id="sel">Touch a dot</span><br><span id="stat"></span></div>
+<script>
+'use strict';
+const G_CL='the classical sequence',
+G_PER='eventually periodic — proved in print: [SS] Schmerl–Spiegel for (2, v), v odd; [CF] Cassaigne–Finch for (4, v), v ≡ 1 (mod 4)',
+G_ONE='one frequency — computed',G_TWO='two frequencies — computed (the note, section "Two frequencies")',
+G_RUN='an initial run — proved in the note (Proposition "equality")',G_ANY='any initial set';
+const PRESETS=[ // [label,a,b,N,flag,group]; flag 'R': the initial set is the run a, a+1, …, b
+['{1, 2} — the classical sequence',1,2,2000,'',G_CL],
+['(2, 5) — eventually periodic (proved in print)',2,5,3000,'',G_PER],['(2, 7) — eventually periodic (proved in print)',2,7,3000,'',G_PER],
+['(4, 5) — eventually periodic (proved in print)',4,5,3000,'',G_PER],['(4, 9) — eventually periodic (proved in print)',4,9,3000,'',G_PER],
+['(1, 3) — one frequency (computed)',1,3,3000,'',G_ONE],['(2, 3) — one frequency (computed)',2,3,3000,'',G_ONE],
+['(5, 7) — one frequency (computed)',5,7,3000,'',G_ONE],['(7, 15) — one frequency (computed)',7,15,4000,'',G_ONE],
+['(9, 17) — two frequencies (computed)',9,17,6000,'',G_TWO],['(13, 17) — two frequencies (computed)',13,17,7000,'',G_TWO],['(15, 19) — two frequencies (computed)',15,19,8000,'',G_TWO],
+['{1, …, 6} — an initial run (proved in the note)',1,6,2000,'R',G_RUN],['{1, …, 8} — an initial run (proved in the note)',1,8,2000,'R',G_RUN],
+['custom initial set…',0,0,2000,'',G_ANY]];
+const $=id=>document.getElementById(id);
+const cv=$('c'),ctx=cv.getContext('2d');
+let S={a:1,b:2,run:false,N:2000,x:0.409258580317,lines:[],M:[],cnt:null,par:null,isM:null,per:null};
+let growing=false,unwind=false,perTurn=0,camKind='',STATES=[],panX=0; // perTurn = M, the integers per turn round the hole; 0 = straight
+let yaw=0.6,pitch=1.05,zoom=1,auto=false,sweep=false,sweepT=0,proj=[],selN=0,DPR=Math.min(window.devicePixelRatio||1,2);
+function generate(a,b,N,struck,run){
+  const cnt=new Int32Array(N+1),par=new Int32Array(N+1),isM=new Uint8Array(N+1),M=[];
+  function add(n){for(let i=0;i<M.length;i++){const s=n+M[i];if(s<=N){cnt[s]++;par[s]+=M[i]}}M.push(n);isM[n]=1}
+  if(a>=b||a<1)return null;
+  if(run){for(let n=a;n<=b&&n<=N;n++)add(n)}else{if(a<=N)add(a);if(b<=N)add(b)}
+  for(let n=b+1;n<=N;n++)if(cnt[n]===1&&!struck.has(n))add(n);
+  return {M,cnt,par,isM}}
+function meanCos(M,x,from){let s=0,c=0;for(let i=from;i<M.length;i++){s+=Math.cos(6.283185307179586*x*M[i]);c++}return c?s/c:0}
+function fftRe(ind,P){ // real part of the discrete Fourier sum of a 0/1 sequence, length P a power of two
+  const re=new Float64Array(P),im=new Float64Array(P);for(let i=0;i<ind.length;i++)re[i]=ind[i];
+  for(let i=1,j=0;i<P;i++){let bit=P>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){const t=re[i];re[i]=re[j];re[j]=t}}
+  for(let len=2;len<=P;len<<=1){const ang=-6.283185307179586/len,wr=Math.cos(ang),wi=Math.sin(ang);
+    for(let i=0;i<P;i+=len){let cr=1,ci=0;for(let k=0;k<len/2;k++){const ur=re[i+k],ui=im[i+k],xr=re[i+k+len/2]*cr-im[i+k+len/2]*ci,xi=re[i+k+len/2]*ci+im[i+k+len/2]*cr;
+        re[i+k]=ur+xr;im[i+k]=ui+xi;re[i+k+len/2]=ur-xr;im[i+k+len/2]=ui-xi;const nr=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=nr}}}
+  return re}
+function findLines(M,N){
+  const from=Math.min(2,Math.max(0,M.length-3));let P=1;while(P<8*N)P<<=1;
+  const ind=new Uint8Array(N+1);for(let i=from;i<M.length;i++)ind[M[i]]=1;
+  const re=fftRe(ind,P),cntM=M.length-from,K=P/2,step=1/P;let best=1,bi=1;
+  for(let i=1;i<=K;i++){const v=re[i]/cntM;if(v<best){best=v;bi=i}}
+  function refine(i){let lo=(i-1)*step,hi=(i+1)*step;for(let k=0;k<34;k++){const m1=lo+(hi-lo)/3,m2=hi-(hi-lo)/3;if(meanCos(M,m1,from)<meanCos(M,m2,from))hi=m2;else lo=m1}return Math.min(0.5,(lo+hi)/2)}
+  const x1=refine(bi),out=[[x1,meanCos(M,x1,from)]];
+  function fold(y){y=y-Math.floor(y);return Math.min(y,1-y)}
+  let b2=1,i2=-1;
+  for(let i=2;i<=K-1;i++){const v=re[i]/cntM;if(v<re[i-1]/cntM&&v<=re[i+1]/cntM&&v<b2){const x=i*step;let harm=false;
+      for(let k=1;k<=6;k++)if(Math.abs(x-fold(k*x1))<3/N)harm=true;
+      if(!harm){b2=v;i2=i}}}
+  if(i2>0&&b2<0.45*best&&b2<-0.15){const x2=refine(i2);out.push([x2,meanCos(M,x2,from)])}
+  return out}
+function build(){
+  const g=generate(S.a,S.b,S.N,new Set(),S.run);if(!g){$('stat').textContent='The first element of the initial set must be smaller than the second.';return}
+  LC.clear();S.M=g.M;S.cnt=g.cnt;S.par=g.par;S.isM=g.isM;$('sT').max=S.N;$('sT').value=S.N;$('vT').textContent=S.N;
+  S.lines=findLines(S.M,S.N);S.per=findPeriod(S.isM,S.N);
+  $('l2').style.display=S.lines.length>1?'':'none';$('twoL').style.display=S.lines.length>1?'':'none';if(S.lines.length<2)$('two').checked=false;
+  states();setX(S.lines[0][0]);selN=0;$('sel').textContent='Touch a dot';stat();draw()}
+function stat(){const born=S.M.length;let t='Initial set '+(S.run?'{'+S.a+', …, '+S.b+'}':S.a+', '+S.b)+': up to '+S.N+' there are '+born+' terms. ';
+  t+=S.lines.map((l,i)=>'Frequency '+(i+1)+': period 1/θ = '+(1/l[0]).toFixed(4)+' (minus the mean of cos 2πθm over the terms after the first two: '+(-l[1]).toFixed(2)+')').join('; ');
+  if(S.lines.length&&S.a>2){const x=S.lines[0][0],k=Math.round(x*S.a),d=x-k/S.a;if(Math.abs(d)>1e-9&&Math.abs(d*S.a*S.b)<0.5)t+='. δ = (θ − k/a)·a·b = '+(d*S.a*S.b).toFixed(3)+' (the δ of Table 7 of the note), with k/a = '+k+'/'+S.a}
+  if(S.per)t+='. P = '+S.per[0]+' (what Finch calls the fundamental difference; equivalently, for all large n, n and n + P are both terms or both not); exact test of the page: this holds for every n from '+S.per[1]+' to '+(S.N-S.per[0]);
+  $('stat').textContent=t}
+function findPeriod(isM,N){ // the least P <= N/4 such that n and n + P are both terms or both not for every n from N/2 to N - P; with the least n0 from which this holds
+  const lo=Math.ceil(N/2);
+  for(let P=1;4*P<=N;P++){let ok=true;for(let n=lo;n+P<=N;n++)if(isM[n]!==isM[n+P]){ok=false;break}
+    if(ok){let n0=lo;while(n0>1&&isM[n0-1]===isM[n0-1+P])n0--;return [P,n0]}}
+  return null}
+function convergents(x,qmax){ // the convergents p/q of the continued fraction of x, 0 < x < 1, with q <= qmax
+  const out=[];let p0=0,q0=1,p1=1,q1=0,y=x;
+  for(let k=0;k<64;k++){const a=Math.floor(y),p=a*p1+p0,q=a*q1+q0;if(q>qmax)break;out.push([p,q]);p0=p1;q0=q1;p1=p;q1=q;const f=y-a;if(f<1e-12)break;y=1/f}
+  return out}
+function states(){ // the winding states the page can compute for this initial set: [button, M, line]
+  const B=[['straight',0,()=>'Straight: no turns round the hole; the axis is n.']];
+  if(S.per){const P=S.per[0],n0=S.per[1];B.push(['fundamental difference P = '+P,P,()=>P+' integers per turn: every turn repeats the one before. P = '+P+' (what Finch calls the fundamental difference; equivalently, for all large n, n and n + P are both terms or both not); exact test of the page: this holds for every n from '+n0+' to N − '+P+'.'])}
+  for(const c of convergents(S.lines[0][0],S.N/8)){const p=c[0],q=c[1];if(q<2)continue;
+    B.push(['near-period q = '+q,q,()=>{const e=Math.abs(q*S.x-p);return e<1e-9?q+' integers per turn: |'+q+'θ − '+p+'| < 10⁻⁹ at this θ, below the precision of the fit; the picture does not turn over the integers shown.':q+' integers per turn: the picture turns once in 1/|'+q+'θ − '+p+'| = '+(1/e).toFixed(1)+' turns round the hole ('+(q/e).toFixed(0)+' integers).'}])}
+  if(S.lines.length>1){const t2=S.lines[1][0];B.push(['second frequency',1/t2,()=>'M = 1/θ₂ = '+(1/t2).toFixed(4)+' integers per turn, θ₂ = '+t2.toFixed(6)+' (the second frequency the page fits): round the hole is the phase at θ₂; the terms fill a fixed region.'])}
+  B.push(['one per turn (M = 1)',1,()=>'One integer per turn: every integer at the same angle round the hole; what is left is the circle of the frequency alone, the picture of Steinerberger\'s 2017 paper.']);
+  const box=$('states');box.textContent='';STATES=B.map(s=>{const el=document.createElement('button');el.textContent=s[0];el.onclick=()=>setM(s[1]);box.appendChild(el);return {name:s[0],M:s[1],line:s[2],el}});showM()}
+function setM(m){perTurn=m>0&&isFinite(m)?m:0;$('iM').value=perTurn?String(+perTurn.toFixed(6)):'';showM();draw()}
+function showM(){$('vL').textContent=perTurn?'N/M = '+(S.N/perTurn).toFixed(1)+' turns':'(straight)';let st=null;
+  for(const s of STATES){const on=Math.abs(s.M-perTurn)<1e-9;s.el.className=on?'on':'';if(on&&!st)st=s}
+  $('mLine').textContent=st?st.line():(+perTurn.toFixed(6))+' integers per turn.';$('springL').style.display=perTurn?'':'none'}
+function setX(x){S.x=Math.max(0.0005,Math.min(0.5,x));$('sX').value=S.x;$('vX').textContent=(1/S.x).toFixed(5).replace('.','.')+'  (frequency θ, turns per unit: '+S.x.toFixed(6).replace('.','.')+')';$('even').checked=Math.abs(S.x-0.5)<1e-9;showM()}
+function tube(n){return 0.07+0.55*Math.pow(n/S.N,0.7)}
+function other(){if(S.lines.length<2)return 0;return Math.abs(S.x-S.lines[0][0])<=Math.abs(S.x-S.lines[1][0])?S.lines[1][0]:S.lines[0][0]}
+function two(){return $('two').checked&&S.lines.length>1}
+function pos2(tp,th,n){const r=0.30+0.16*(n/S.N),psi=6.283185307*tp,phi=6.283185307*th,rho=1+r*(1-Math.cos(psi));return [rho*Math.cos(phi),rho*Math.sin(phi),r*Math.sin(psi)]}
+function cone(n){return 0.07+0.55*n/S.N} // the straight view's radius: linear in n, with the end radii of tube(n)
+function posS(n,t){const r=cone(n),psi=6.283185307*t;return [3.1*(n/S.N)-1.55,-r*Math.cos(psi),-r*Math.sin(psi)]} // straight: the axis is n; the angle about it is the phase
+function posW(n,t,u){const phi=6.283185307*u,r=tube(n),psi=6.283185307*t; // wound: u = the fraction of a turn round the hole
+  const rho=1+r*(1-Math.cos(psi));let z=r*Math.sin(psi);if($('spring').checked)z+=1.7*(n/S.N)-0.85;
+  return [rho*Math.cos(phi),rho*Math.sin(phi),z]}
+function pos(n,t){if(two())return pos2(t,(n*other())%1,n);if(!perTurn)return posS(n,t);return posW(n,t,(n%perTurn)/perTurn)}
+function camFor(){return two()?'two':!perTurn?'straight':perTurn===1?'plane':'torus'}
+function resetCam(){camKind=camFor();panX=0;if(camKind==='two'||camKind==='torus'){yaw=0.6;pitch=1.05;zoom=camKind==='two'?1:0.75}
+  else if(camKind==='plane'){yaw=0;pitch=1.5708;zoom=1.8;panX=-1.62} // M = 1: the one cross-section lies 1 to 2.24 from the hole's centre; it is centred on the screen
+  else{yaw=0;pitch=1.5708+0.4363;zoom=1}} // straight: the camera looks at phase 1/2 from 25° above the plane of the axis and phase 1/2
+function rot(p){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const x=p[0]*cy-p[1]*sy,y=p[0]*sy+p[1]*cy;return [x,y*cp-p[2]*sp,y*sp+p[2]*cp]}
+function scr(q){const s=Math.min(cv.width,cv.height)*0.30*zoom,d=6,f=d/(d-q[2]);return [cv.width*0.5+(q[0]*f+panX)*s,cv.height*0.52-q[1]*s*f,q[2],f]}
+function kind(n){if(S.isM[n])return 'm';const r=S.cnt[n];return r===0?'z':r===2?'t':'g'}
+const COL={m:'#d62728',t:'#ff8c1a',z:'#3b7dd8',g:'#8f98a3'};
+function isInit(n){return S.run?n>=S.a&&n<=S.b:n===S.a||n===S.b}
+function label(n){const r=S.cnt[n],t=((n*S.x)%1).toFixed(3).replace('.','.');
+  if(S.isM[n]){if(isInit(n))return n+' — initial term; phase '+t;const p=S.par[n];if(S.run)return n+' — a term, the sum '+p+' + '+(n-p)+'; phase '+t;const lc=leaves(n);return n+' — a term, the sum '+p+' + '+(n-p)+'; built from '+lc[0]+' copies of '+S.a+' and '+lc[1]+' copies of '+S.b+'; phase '+t}
+  return n+' — not a term: '+r+' representations; phase '+t}
+const LC=new Map();function leaves(n){if(n===S.a)return [1,0];if(n===S.b)return [0,1];if(LC.has(n))return LC.get(n);const p=S.par[n],x=leaves(p),y=leaves(n-p),r=[x[0]+y[0],x[1]+y[1]];LC.set(n,r);return r}
+function draw(){if(!S.cnt)return;if(camFor()!==camKind)resetCam();const all=$('showAll').checked,ps=+$('sP').value,T=+$('sT').value;
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+  function line(t,col,wd){ctx.strokeStyle=col;ctx.lineWidth=wd*DPR; // the integers' places at phase t: straight, a line along the cone; wound, see below
+    function path(f,k){ctx.beginPath();for(let i=0;i<=k;i++){const s=scr(rot(f(i/k)));if(i===0)ctx.moveTo(s[0],s[1]);else ctx.lineTo(s[0],s[1])}ctx.stroke()}
+    const m=perTurn,L=m?S.N/m:0;
+    if(L<=2){path(v=>pos(1+(S.N-1)*v,t),300);return} // straight, or up to 2 turns: the whole line
+    if(m===Math.round(m)&&m<=40){for(let c=0;c<m;c++)path(v=>posW(1+(S.N-1)*v,t,c/m),60);return} // integer M <= 40: one line at each of the M angles
+    path(v=>{const n=S.N-m+m*v;return posW(n,t,(n%m)/m)},120)} // otherwise: the last turn only
+  if(two()){const nm=S.N;function curve(fn,col,wd){ctx.beginPath();for(let i=0;i<=200;i++){const s=scr(rot(fn(i/200)));if(i===0)ctx.moveTo(s[0],s[1]);else ctx.lineTo(s[0],s[1])}ctx.strokeStyle=col;ctx.lineWidth=wd*DPR;ctx.stroke()}
+    curve(u=>pos2(0,u,nm),'#444',1.6);curve(u=>pos2(1/3,u,nm),'#1a7f37',1.2);curve(u=>pos2(2/3,u,nm),'#1a7f37',1.2);
+    curve(u=>pos2(u,1/3,nm),'#7a3fb0',1.2);curve(u=>pos2(u,2/3,nm),'#7a3fb0',1.2);curve(u=>pos2(u,0,nm),'#999',0.8);}
+  else{line(0,'#444',1.6);line(1/3,'#1a7f37',1.1);line(2/3,'#1a7f37',1.1);line(0.5,'#c8c8c8',0.7);}
+  const items=[];
+  for(let n=1;n<=S.N&&n<=T;n++){const k=kind(n);if(!all&&k!=='m')continue;
+    const s=scr(rot(pos(n,(n*S.x)%1)));
+    const size=(k==='m'?3.2:k==='t'?2.8:k==='z'?1.7:1.0+0.45*Math.log10(1+S.cnt[n]))*ps;
+    items.push([s[2],s[0],s[1],Math.max(0.7,size*s[3]*DPR*Math.sqrt(zoom)),k,n])}
+  items.sort((p,q)=>p[0]-q[0]);proj=items;
+  let last='';
+  for(const it of items){const k=it[4];if(k!==last){ctx.fillStyle=COL[k];ctx.globalAlpha=k==='g'?0.5:0.95;last=k}
+    ctx.beginPath();ctx.arc(it[1],it[2],it[3],0,6.2832);ctx.fill()}
+  ctx.globalAlpha=1;ctx.fillStyle='#111';ctx.font=(13*DPR)+'px -apple-system,Helvetica,Arial';
+  if(two()){const s0=scr(rot(pos2(0,0,S.N)));ctx.fillText('phase 0 at both frequencies',s0[0]+8*DPR,s0[1]);const s2=scr(rot(pos2(0.5,0.5,S.N)));ctx.fillText('in the arc at both frequencies',s2[0]+8*DPR,s2[1])}
+  else{const s0=scr(rot(pos(1,0)));ctx.fillText('start: 1',s0[0]+8*DPR,s0[1]);
+  const s1=scr(rot(pos(S.N,0)));ctx.fillText('end: '+S.N,s1[0]+8*DPR,s1[1]+(Math.hypot(s1[0]-s0[0],s1[1]-s0[1])<20*DPR?16*DPR:0));}
+  if(selN&&$('mirror').checked&&!two()){const n=selN;ctx.beginPath();for(let i=0;i<=72;i++){const q=scr(rot(pos(n,i/72)));if(i===0)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1])}ctx.strokeStyle='#111';ctx.lineWidth=1.2*DPR;ctx.stroke();
+    ctx.beginPath();for(let i=0;i<=24;i++){const q=scr(rot(pos(n,1/3+i/72)));if(i===0)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1])}ctx.strokeStyle='#1a7f37';ctx.lineWidth=3.2*DPR;ctx.stroke();
+    let mix=0,like=0,out=0,drawn=0;const M=S.M;for(let i=0;i<M.length;i++){const p=M[i];if(2*p>=n)break;const q=n-p;if(!S.isM[q])continue;const tp=(p*S.x)%1,tq=(q*S.x)%1,ip=tp>1/3&&tp<2/3,iq=tq>1/3&&tq<2/3;
+      let col;if(ip&&iq){like++;col='#7a1fa2'}else if(ip||iq){mix++;col='#d62728'}else{out++;col='#1565c0'}
+      if(drawn<400){const A=scr(rot(pos(n,tp))),B=scr(rot(pos(n,tq)));ctx.strokeStyle=col;ctx.globalAlpha=0.8;ctx.lineWidth=1.3*DPR;ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke();ctx.globalAlpha=1;drawn++}}
+    $('sel').textContent=label(n)+' · representations: one summand in the arc, one outside — '+mix+'; both in the arc — '+like+'; both outside the arc — '+out+(drawn<mix+like+out?' (drawn: '+drawn+')':'')}
+  if(selN){const s=scr(rot(pos(selN,(selN*S.x)%1)));ctx.strokeStyle='#111';ctx.lineWidth=2*DPR;ctx.beginPath();ctx.arc(s[0],s[1],9*DPR,0,6.2832);ctx.stroke();
+    if(S.isM[selN]&&!isInit(selN)){let edges=0;const deep=$('tree').checked;const seen=new Set();
+      (function walk(n,d){if(isInit(n)||!S.isM[n]||edges>600||seen.has(n))return;seen.add(n);const p=S.par[n],sn=scr(rot(pos(n,(n*S.x)%1)));
+        for(const q of [p,n-p]){const t=scr(rot(pos(q,(q*S.x)%1)));ctx.strokeStyle=d===0?'#d62728':'rgba(214,39,40,0.45)';ctx.lineWidth=(d===0?1.6:0.9)*DPR;ctx.beginPath();ctx.moveTo(sn[0],sn[1]);ctx.lineTo(t[0],t[1]);ctx.stroke();edges++;
+          if(d===0){ctx.beginPath();ctx.arc(t[0],t[1],6*DPR,0,6.2832);ctx.stroke()}if(deep)walk(q,d+1)}})(selN,0)}}}
+function pick(cx,cy){let best=null,bd=1e18;const mx=cx*DPR,my=cy*DPR;
+  for(const it of proj){const d=(it[1]-mx)*(it[1]-mx)+(it[2]-my)*(it[2]-my);if(d<bd-1||(Math.abs(d-bd)<=1&&best&&it[0]>best[0])){bd=d;best=it}}
+  if(best&&bd<(16*DPR)*(16*DPR)){selN=best[5];$('sel').textContent=label(selN)}else{selN=0;$('sel').textContent='Touch a dot'}draw()}
+function resize(){DPR=Math.min(window.devicePixelRatio||1,2);cv.width=innerWidth*DPR;cv.height=innerHeight*DPR;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';draw()}
+// pointer and touch
+let drag=null,moved=false,pinch=null;
+cv.addEventListener('mousedown',e=>{drag=[e.clientX,e.clientY,yaw,pitch];moved=false});
+addEventListener('mouseup',e=>{if(drag&&!moved)pick(e.clientX,e.clientY);drag=null});
+addEventListener('mousemove',e=>{if(!drag)return;if(Math.abs(e.clientX-drag[0])+Math.abs(e.clientY-drag[1])>4)moved=true;yaw=drag[2]+(e.clientX-drag[0])*0.008;pitch=Math.max(0,Math.min(3.1416,drag[3]+(e.clientY-drag[1])*0.008));draw()});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(0.3,Math.min(20,zoom*Math.exp(-e.deltaY*0.0015)));draw()},{passive:false});
+function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)}
+cv.addEventListener('touchstart',e=>{e.preventDefault();if(e.touches.length===1){drag=[e.touches[0].clientX,e.touches[0].clientY,yaw,pitch];moved=false;pinch=null}else if(e.touches.length===2){pinch=[dist(e.touches),zoom];drag=null}},{passive:false});
+cv.addEventListener('touchmove',e=>{e.preventDefault();if(pinch&&e.touches.length===2){zoom=Math.max(0.3,Math.min(20,pinch[1]*dist(e.touches)/pinch[0]));draw()}else if(drag&&e.touches.length===1){const t=e.touches[0];if(Math.abs(t.clientX-drag[0])+Math.abs(t.clientY-drag[1])>6)moved=true;yaw=drag[2]+(t.clientX-drag[0])*0.008;pitch=Math.max(0,Math.min(3.1416,drag[3]+(t.clientY-drag[1])*0.008));draw()}},{passive:false});
+cv.addEventListener('touchend',e=>{e.preventDefault();if(drag&&!moved&&e.changedTouches.length)pick(e.changedTouches[0].clientX,e.changedTouches[0].clientY);if(e.touches.length===0){drag=null;pinch=null}},{passive:false});
+
+// controls
+{let grp='',og=null;PRESETS.forEach((p,i)=>{if(p[5]!==grp){grp=p[5];og=document.createElement('optgroup');og.label=grp;$('preset').appendChild(og)}const o=document.createElement('option');o.value=i;o.textContent=p[0];og.appendChild(o)})}
+function applyPreset(){const p=PRESETS[+$('preset').value];if(p[1]===0){$('custom').style.display='';return}
+  S.run=p[4]==='R';
+  $('custom').style.display='none';S.a=p[1];S.b=p[2];S.N=p[3];$('sN').value=S.N;$('vN').textContent=S.N;perTurn=0;$('iM').value='';build()}
+$('preset').onchange=applyPreset;
+$('go').onclick=()=>{const p=PRESETS[+$('preset').value];if(p[1]===0){S.run=false;S.a=parseInt($('ia').value)||1;S.b=parseInt($('ib').value)||2;perTurn=0;$('iM').value=''}
+  S.N=+$('sN').value;build()};
+$('menu').onclick=()=>$('panel').classList.toggle('open');
+$('reset').onclick=()=>{resetCam();draw()};
+$('auto').onclick=()=>{auto=!auto;$('auto').className=auto?'on':'';if(auto)tick()};
+$('ka').onclick=()=>{if(S.lines.length){const k=Math.max(1,Math.round(S.lines[0][0]*S.a));setX(k/S.a);draw()}};
+$('unw').onclick=()=>{if(S.lines.length){unwind=true;tick()}};
+$('sweep').onclick=()=>{sweep=!sweep;$('sweep').className=sweep?'on':'';sweepT=0;if(sweep)tick()};
+$('sN').oninput=()=>{$('vN').textContent=$('sN').value};$('sN').onchange=()=>{S.N=+$('sN').value;build()};
+$('sX').oninput=()=>{setX(+$('sX').value);draw()};
+function nudge(d){setX(S.x+d);draw()}
+$('xm').onclick=()=>nudge(-0.00002);$('xp').onclick=()=>nudge(0.00002);$('xm2').onclick=()=>nudge(-0.0005);$('xp2').onclick=()=>nudge(0.0005);
+$('l1').onclick=()=>{setX(S.lines[0][0]);draw()};$('l2').onclick=()=>{if(S.lines[1]){setX(S.lines[1][0]);draw()}};
+$('iM').oninput=()=>{const v=parseFloat($('iM').value);perTurn=v>0&&isFinite(v)?v:0;showM();draw()};
+$('mirror').onchange=draw;
+$('sT').oninput=()=>{$('vT').textContent=$('sT').value;draw()};$('tree').onchange=draw;
+$('grow').onclick=()=>{growing=!growing;$('grow').className=growing?'on':'';if(growing){if(+$('sT').value>=S.N)$('sT').value=10;tick()}};
+$('sP').oninput=draw;$('showAll').onchange=draw;$('spring').onchange=draw;$('two').onchange=draw;
+$('even').onchange=()=>{setX($('even').checked?0.5:S.lines[0][0]);draw()};
+let ticking=false;
+function tick(){if(ticking)return;ticking=true;(function f(){if(!auto&&!sweep&&!growing&&!unwind){ticking=false;return}
+  if(unwind){const t=S.lines[0][0],d=t-S.x;if(Math.abs(d)<3e-7){setX(t);unwind=false}else setX(S.x+d*0.045)}
+  if(growing){let t=+$('sT').value;t=Math.min(S.N,Math.ceil(t*1.012)+1);$('sT').value=t;$('vT').textContent=t;if(t>=S.N){growing=false;$('grow').className=''}}
+  if(auto)yaw+=0.006;
+  if(sweep&&S.lines.length){sweepT+=0.02;setX(S.lines[0][0]+0.004*Math.sin(sweepT))}
+  draw();requestAnimationFrame(f)})()}
+addEventListener('resize',resize);
+$('vN').textContent='2000';
+resize();applyPreset();
+if(innerWidth>900)$('panel').classList.add('open');
+</script></body></html>

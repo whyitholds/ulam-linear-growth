@@ -1,0 +1,44 @@
+=== READER CHECKS (member <=> exactly one pair for n in (b, 3000]; exact-Fraction places at 5 top members)
+U(9,17) first [9, 17, 26, 35, 43, 44, 53, 60] rule violations 0; max |place - exact| 1.03e-10 at n [1000030, 4003639, 5502134, 7001047, 9999988]
+U(13,17) first [13, 17, 30, 43, 47, 56, 64, 69] rule violations 0; max |place - exact| 1.43e-10 at n [1000008, 3996964, 5500076, 6992774, 9999939]
+U(15,19) first [15, 19, 34, 49, 53, 64, 72, 79] rule violations 0; max |place - exact| 2.58e-10 at n [1000043, 4009288, 5505304, 6995106, 10000000]
+U(7,15) first [7, 15, 22, 29, 36, 37, 43, 50] rule violations 0; max |place - exact| 1.65e-10 at n [1000003, 4004937, 5502608, 7004291, 9999993]
+U(7,17) first [7, 17, 24, 31, 38, 41, 45, 52] rule violations 0; max |place - exact| 1.32e-10 at n [1000002, 3999464, 5499143, 6999930, 9999980]
+U(7,19) first [7, 19, 26, 33, 40, 45, 47, 54] rule violations 0; max |place - exact| 2.62e-10 at n [1000020, 4001811, 5496844, 7000076, 9999984]
+
+=== PART 2 (a)(b)(c)(e) TWO-LINE STARTS, members in [1e6, 1e7]
+U(9,17) members 356394: share S<0.30 0.86641  S<1/3 0.99278  S<0.36 0.99999; S>=1/3: 2572; max S 0.36228 at n = 9741247 (u -0.0143, v -0.3480)
+   quantiles .99/.999/.9999 of S: [0.3308 0.3451 0.3543]; max |u| 0.3140, max |v| 0.3517
+   the S>=1/3 members: |v|>|u| (line-b corner side) 1.000; odd 0.510; in [1e6,3.16e6) 0.239 (all members there 0.240); S-1/3 median 0.0048
+   by height: share S<1/3 on [1e6, 10^6.5) 0.99282, on [10^6.5, 1e7] 0.99277
+   refit line (knob 2): share S<1/3 0.99276, max S 0.36202
+   own rhombus (the family of rhombi): best t 0.47 (h_a 0.3145, h_b 0.3546) share inside 0.99867; the square t = 0.5 is the S<1/3 share above
+   (c) ARM 100 random line pairs (seed 20261203): share S<1/3 mean 0.22229 sd 0.00063 min 0.22101 max 0.22395
+   (c') ARM 20 permutations of ring-2 places among members (seed 20261204; keeps both one-ring profiles): share S<1/3 mean 0.78120 min 0.78044 max 0.78188
+   (e) member density in [1e6,1e7] 0.03960 (2/9 = 0.22222, 1/3); odd members 0.49971; density among odd integers 0.03958
+       integers with S<1/3: all 0.22222, odd 0.22223, even 0.22222; members / (integers with S<1/3) 0.17691; members / (odd integers with S<1/3) 0.17678
+U(13,17) members 315435: share S<0.30 0.89342  S<1/3 0.99619  S<0.36 1.00000; S>=1/3: 1201; max S 0.35955 at n = 1100215 (u +0.0599, v +0.2996)
+   quantiles .99/.999/.9999 of S: [0.3272 0.3407 0.3503]; max |u| 0.3312, max |v| 0.3384
+   the S>=1/3 members: |v|>|u| (line-b corner side) 0.582; odd 0.489; in [1e6,3.16e6) 0.262 (all members there 0.241); S-1/3 median 0.0037
+   by height: share S<1/3 on [1e6, 10^6.5) 0.99585, on [10^6.5, 1e7] 0.99630
+   refit line (knob 2): share S<1/3 0.99620, max S 0.35958
+   own rhombus (the family of rhombi): best t 0.5 (h_a 0.3333, h_b 0.3333) share inside 0.99619; the square t = 0.5 is the S<1/3 share above
+   (c) ARM 100 random line pairs (seed 20261203): share S<1/3 mean 0.22225 sd 0.00066 min 0.22068 max 0.22374
+   (c') ARM 20 permutations of ring-2 places among members (seed 20261204; keeps both one-ring profiles): share S<1/3 mean 0.76874 min 0.76798 max 0.76999
+   (e) member density in [1e6,1e7] 0.03505 (2/9 = 0.22222, 1/3); odd members 0.50018; density among odd integers 0.03506
+       integers with S<1/3: all 0.22222, odd 0.22222, even 0.22222; members / (integers with S<1/3) 0.15712; members / (odd integers with S<1/3) 0.15718
+U(15,19) members 307503: share S<0.30 0.88995  S<1/3 0.99712  S<0.36 1.00000; S>=1/3: 887; max S 0.35393 at n = 3708943 (u +0.0067, v -0.3472)
+   quantiles .99/.999/.9999 of S: [0.3263 0.3378 0.3451]; max |u| 0.3260, max |v| 0.3472
+   the S>=1/3 members: |v|>|u| (line-b corner side) 0.946; odd 0.492; in [1e6,3.16e6) 0.276 (all members there 0.240); S-1/3 median 0.0031
+   by height: share S<1/3 on [1e6, 10^6.5) 0.99667, on [10^6.5, 1e7] 0.99725
+   refit line (knob 2): share S<1/3 0.99713, max S 0.35379
+   own rhombus (the family of rhombi): best t 0.48 (h_a 0.3205, h_b 0.3472) share inside 0.99878; the square t = 0.5 is the S<1/3 share above
+   (c) ARM 100 random line pairs (seed 20261203): share S<1/3 mean 0.22218 sd 0.00062 min 0.22088 max 0.22362
+   (c') ARM 20 permutations of ring-2 places among members (seed 20261204; keeps both one-ring profiles): share S<1/3 mean 0.78719 min 0.78609 max 0.78826
+   (e) member density in [1e6,1e7] 0.03417 (2/9 = 0.22222, 1/3); odd members 0.50076; density among odd integers 0.03422
+       integers with S<1/3: all 0.22222, odd 0.22223, even 0.22221; members / (integers with S<1/3) 0.15331; members / (odd integers with S<1/3) 0.15354
+
+=== PART 2 (d) KNOWN ANSWER — one-line starts and their arms: share |x - 1/2| < 1/6 (the middle third)
+U(7,15) members 942724: share |x-1/2|<1/6 0.99971 (outside 273); max |x-1/2| 0.17149; refit line 0.99971; ARM 100 random lines mean 0.33332 min 0.33235 max 0.33454; density 0.10475
+U(7,17) members 941783: share |x-1/2|<1/6 0.99986 (outside 135); max |x-1/2| 0.17034; refit line 0.99986; ARM 100 random lines mean 0.33330 min 0.33224 max 0.33467; density 0.10464
+U(7,19) members 934487: share |x-1/2|<1/6 0.99974 (outside 239); max |x-1/2| 0.17574; refit line 0.99971; ARM 100 random lines mean 0.33331 min 0.33250 max 0.33439; density 0.10383

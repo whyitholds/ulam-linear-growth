@@ -1,0 +1,25 @@
+(a) the six decreasing sequences against the recursion from the same initial set: sequence / recursion, terms on (2^j, 2^(j+1)]
+  s0_p06b2  11:0.977 12:0.833 13:0.776 14:0.735 15:0.774 16:0.798 17:0.845 18:0.887 19:0.949 20:1.003 21:1.010 22:1.009   within 2 per cent from 2^20 on
+  s1_p06b2  11:0.940 12:0.841 13:0.716 14:0.820 15:0.799 16:0.822 17:0.878 18:0.939 19:0.990 20:1.008 21:1.007 22:1.010   within 2 per cent from 2^19 on
+  s1_p09b1  11:0.885 12:0.607 13:0.509 14:0.570 15:0.582 16:0.621 17:0.643 18:0.703 19:0.807 20:0.912 21:0.984 22:1.019   within 2 per cent from 2^21 on
+  s1_p09b2  11:0.739 12:0.536 13:0.504 14:0.625 15:0.586 16:0.626 17:0.651 18:0.723 19:0.812 20:0.917 21:0.996 22:1.017   within 2 per cent from 2^21 on
+  s2_p09b1  11:0.605 12:0.675 13:0.568 14:0.652 15:0.624 16:0.660 17:0.690 18:0.764 19:0.872 20:0.966 21:1.007 22:1.019   within 2 per cent from 2^21 on
+  s2_p09b2  11:0.730 12:0.560 13:0.585 14:0.634 15:0.627 16:0.673 17:0.707 18:0.784 19:0.879 20:0.964 21:1.013 22:1.011   within 2 per cent from 2^21 on
+  from there on, all six: 0.984 .. 1.019
+  below 2^18 (j <= 17, from the first doubling above L): 0.504 .. 0.977; on j = 14 .. 17 only: 0.570 .. 0.878
+(b) the strongest frequency of (2^23, 2^24] (grow_fourier.py) and the arm of the same count drawn uniformly
+  positive density, thick initial sets, rules exactly 1 .. 4: s1_p06b1 0.8924 at 0.0004365 (1/theta = 1.145 L); s1_p03b2 0.9057 at 0.0004406 (1/theta = 1.135 L); s2_p06b1 0.8770 at 0.0004324 (1/theta = 1.156 L); s2_p06b2 0.9128 at 0.0004557 (1/theta = 1.097 L); s3_p06b1 0.8923 at 0.0004339 (1/theta = 1.152 L); s3_p06b2 0.8983 at 0.0004520 (1/theta = 1.106 L); s3_p09b1 0.8928 at 0.0004508 (1/theta = 1.109 L); s4_p06b1 0.8866 at 0.0004373 (1/theta = 1.143 L); s4_p06b2 0.8956 at 0.0004550 (1/theta = 1.099 L); s4_p09b1 0.8694 at 0.0024250 (1/theta = 0.206 L); s4_p09b2 0.8494 at 0.0009311 (1/theta = 0.537 L)
+    strength 0.8494 .. 0.9128; the uniform arm 0.0419 .. 0.0483; terms in the window 11943 .. 82012
+    1/theta in units of L: 0.206 .. 1.156
+  positive density, thick initial set, the rule none: s0_p06b1 0.7297 at 0.0004218 (1/theta = 1.185 L)
+    strength 0.7297 .. 0.7297; the uniform arm 0.0508 .. 0.0508; terms in the window 6422 .. 6422
+    1/theta in units of L: 1.185 .. 1.185
+  small initial sets under the rules exactly s, s = 2, 3, 4: {1..4} (s = 2), {1..6} (s = 3), {1..12} and {1..16} (s = 4): s2_k4 0.7793 at 0.2866288; s3_k6 0.8602 at 0.4477581; s4_k12 0.8663 at 0.4697144; s4_k16 0.7835 at 0.0566465
+    strength 0.7793 .. 0.8663; the uniform arm 0.0394 .. 0.0421; terms in the window 94110 .. 134201
+  eventually periodic, thick initial sets ([1, 2000] under exactly 1; two under none): s1_a2000 0.9999 at 0.0029985; s0_p09b1 0.9969 at 0.0004938; s0_p09b2 0.9998 at 0.3475205
+    strength 0.9969 .. 0.9999; the uniform arm 0.0451 .. 0.0459; terms in the window 8384 .. 16572
+  the six decreasing sequences: s0_p06b2 0.0579 at 0.4672787; s1_p06b2 0.0552 at 0.0544277; s1_p09b1 0.0623 at 0.0014302; s1_p09b2 0.0522 at 0.2140508; s2_p09b1 0.0757 at 0.0004506; s2_p09b2 0.0521 at 0.0003764
+    strength 0.0521 .. 0.0757; the uniform arm 0.0488 .. 0.0585; terms in the window 5439 .. 6736
+(c) the share of the terms of the top doubling whose every representation has both summands above L (rep line, allLL)
+  five decreasing, rules exactly 1 and 2: s1_p06b2 0.940 on (2^25, 2^26], s1_p09b1 0.863 on (2^25, 2^26], s1_p09b2 0.883 on (2^25, 2^26], s2_p09b1 0.793 on (2^25, 2^26], s2_p09b2 0.803 on (2^25, 2^26]; range 0.793 .. 0.940
+  two with positive density: s1_p03b2 0.137 on (2^23, 2^24], s1_p06b1 0.217 on (2^25, 2^26]; range 0.137 .. 0.217

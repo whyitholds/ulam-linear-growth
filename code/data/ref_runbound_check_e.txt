@@ -1,0 +1,26 @@
+1. periodic brute force (period <= 16) vs the Karp table:
+   s=1 r=3: periodic best 1/2, Karp 1/2, conj (s+1)/(r+2s-1) = 1/2  agree
+   s=1 r=5: periodic best 1/3, Karp 1/3, conj (s+1)/(r+2s-1) = 1/3  agree
+   s=2 r=2: periodic best 3/5, Karp 3/5, conj (s+1)/(r+2s-1) = 3/5  agree
+   s=2 r=3: periodic best 1/2, Karp 1/2, conj (s+1)/(r+2s-1) = 1/2  agree
+   s=2 r=4: periodic best 3/7, Karp 3/7, conj (s+1)/(r+2s-1) = 3/7  agree
+   s=3 r=2: periodic best 3/5, Karp 3/5, conj (s+1)/(r+2s-1) = 4/7  agree
+   s=3 r=3: periodic best 1/2, Karp 1/2, conj (s+1)/(r+2s-1) = 1/2  agree
+   s=3 r=4: periodic best 4/9, Karp 4/9, conj (s+1)/(r+2s-1) = 4/9  agree
+   s=4 r=3: periodic best 1/2, Karp 1/2, conj (s+1)/(r+2s-1) = 1/2  agree
+   s=2 r=6: periodic best 1/3, Karp 1/3, conj (s+1)/(r+2s-1) = 1/3  agree
+   s=4 r=2: periodic best 2/3, Karp 2/3, conj (s+1)/(r+2s-1) = 5/9  agree
+   s=5 r=2: periodic best 7/11, Karp 7/11, conj (s+1)/(r+2s-1) = 6/11  agree
+2. local count W_T at T = r + 2s - 1 (nothing outside):
+   s=1 r=3 T=4: W_T = 2  (s+1 = 2)
+   s=1 r=6 T=7: W_T = 2  (s+1 = 2)
+   s=2 r=3 T=6: W_T = 4  (s+1 = 3)
+   s=2 r=4 T=7: W_T = 4  (s+1 = 3)
+   s=3 r=3 T=8: W_T = 5  (s+1 = 4)
+   s=3 r=4 T=9: W_T = 5  (s+1 = 4)
+   s=2 r=6 T=9: W_T = 4  (s+1 = 3)
+3. the construction {0..s} + (r+2s-1)Z:
+   admissible for every s <= 11, r <= 24: True
+4. Ulam worlds holding a run (s, r>=3): max over windows of length T=1500 above 2(s+r) of count - (s+1)T/(r+2s-1):
+   largest excess (-4.714285714285714, 2, 25, [44, 46], 156); excess > 0 in 0 of 60
+   proved bound (s+1)/(s+r) exceeded by count - (s+1)T/(s+r) > s+1: 0

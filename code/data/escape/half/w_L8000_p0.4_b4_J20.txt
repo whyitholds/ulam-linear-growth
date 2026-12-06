@@ -1,0 +1,36 @@
+half 32 65536 92682 59 2.173441e-03
+half 33 92682 131072 80 2.083871e-03
+half 34 131072 185364 117 2.155022e-03
+half 35 185364 262144 168 2.188064e-03
+half 36 262144 370728 220 2.026089e-03
+half 37 370728 524288 296 1.927580e-03
+half 38 524288 741455 417 1.920179e-03
+half 39 741455 1048576 555 1.807107e-03
+half 40 1048576 1482910 757 1.742897e-03
+half 41 1482910 2097152 990 1.611744e-03
+half 42 2097152 2965821 1338 1.540288e-03
+half 43 2965821 4194304 1840 1.497782e-03
+half 44 4194304 5931642 2606 1.499996e-03
+half 45 5931642 8388608 3712 1.510806e-03
+half 46 8388608 11863283 5305 1.526761e-03
+half 47 11863283 16777216 7517 1.529732e-03
+half 48 16777216 23726566 10591 1.524027e-03
+half 49 23726566 33554432 15012 1.527493e-03
+half 50 33554432 47453133 21325 1.534316e-03
+half 51 47453133 67108864 30108 1.531767e-03
+half 52 67108864 94906266 42708 1.536403e-03
+half 53 94906266 134217728 60364 1.535532e-03
+oct 14 K 30 born_small 30 distinct_a_leL 30 distinct_a_L2L 0 early_set 3199
+oct 15 K 75 born_small 74 distinct_a_leL 72 distinct_a_L2L 0 early_set 3199
+oct 16 K 139 born_small 135 distinct_a_leL 135 distinct_a_L2L 0 early_set 3199
+oct 17 K 285 born_small 268 distinct_a_leL 258 distinct_a_L2L 0 early_set 3199
+oct 18 K 516 born_small 477 distinct_a_leL 456 distinct_a_L2L 0 early_set 3199
+oct 19 K 972 born_small 845 distinct_a_leL 750 distinct_a_L2L 0 early_set 3199
+oct 20 K 1747 born_small 1346 distinct_a_leL 1056 distinct_a_L2L 1 early_set 3199
+oct 21 K 3178 born_small 2034 distinct_a_leL 1237 distinct_a_L2L 1 early_set 3199
+oct 22 K 6318 born_small 3855 distinct_a_leL 1351 distinct_a_L2L 4 early_set 3199
+oct 23 K 12822 born_small 7784 distinct_a_leL 1468 distinct_a_L2L 1 early_set 3199
+oct 24 K 25603 born_small 15523 distinct_a_leL 1618 distinct_a_L2L 5 early_set 3199
+oct 25 K 51433 born_small 31243 distinct_a_leL 1712 distinct_a_L2L 6 early_set 3199
+oct 26 K 103072 born_small 62249 distinct_a_leL 1784 distinct_a_L2L 6 early_set 3199
+union J 20 before(J-4..J-3) distinct 376 (+0 in (L,2L)) stretch(J-2..J+2) distinct 2442 (+5)

@@ -1,0 +1,157 @@
+\documentclass{amsart}
+
+
+\usepackage[margin=1in,marginparwidth=0.8in,marginparsep=0.08in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{question}{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+
+\title[Supplement]{Supplement to ``The summand torus and two growth regimes\\ of Ulam-type sequences''}
+\author{Andrei Shostka}
+
+
+\date{5 December 2026}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\makeatletter
+\newlabel{eq:wrec}{{1.1}{}}
+\newlabel{lem:arc}{{2.2}{}}
+\newlabel{prop:equality}{{A.2}{}}
+\newlabel{prop:run}{{A.1}{}}
+\newlabel{sec:code}{{10}{}}
+\newlabel{sec:planted}{{4}{}}
+\newlabel{sec:regimes}{{3}{}}
+\newlabel{sec:runs}{{A}{}}
+\newlabel{tab:closure}{{2}{}}
+\newlabel{tab:dose}{{5}{}}
+\makeatother
+\begin{document}
+\maketitle
+
+This supplement holds text moved verbatim from the note, to shorten it: Section~S1 from its Appendix~\ref{sec:runs} and from the appendix that proved Proposition~\ref{prop:equality}, Section~S2 from its Section~\ref{sec:regimes}, and Section~S3 from its Section~\ref{sec:planted}. References to sections, tables, figures, equations and propositions without the prefix S are to the note; the numbers in the moved text were checked in the note before it was moved.
+
+\section{Runs in the initial set: the run cut, a run elsewhere, and the proof of Proposition~\ref{prop:equality}}\label{S:runs}
+
+A \emph{run} is a set $\{s,s+1,\dots,s+r-1\}$ of consecutive integers contained in a sequence; the \emph{run cut} at length $k$ of an initial set removes the $(k+1)$-th, $2(k+1)$-th, \dots\ element of each maximal run, so that no run is longer than $k$. We cut ten fresh thick random initial sets on $[1,2000]$, five at $p=0.9$ and five at $p=0.6$, at $k=3,4,5,6,8,12,20$ (Table~\ref{tab:cut}). Cutting the runs changes how often a sequence keeps a positive density: from $k=3$ to $k=20$ the number never rises ($7$, $6$, $6$, $4$, $2$, $2$ and $0$ of ten in Table~\ref{tab:cut}); the uncut sets give $1$ of ten. It does not decide it: seven of the ten keep a positive density when cut at $k=3$, one when uncut, and three still decrease at $k=3$ (computed). Of the decreasing ones, the twenty-one computed to $2^{28}$ lie on the curve of Section~\ref{sec:regimes} on $(2^{27},2^{28}]$ ($1.953$ to $1.964\cdot10^{-4}$), all but one, which is rising above it there ($2.16\cdot10^{-4}$). In a second experiment three thick initial sets whose sequences follow the curve were cut at $k=3$: two of the cut sets still follow it, to $2^{30}$, and the third keeps a positive density from about $2^{21}$, at a frequency near $1/4$ that the cut itself puts into the initial set (dropping every fourth element of long runs leaves a pattern of three in, one out). Together, the cut at $k=3$ gives a positive density in eight of thirteen.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rccc}
+\toprule
+cut $k$ & $p=0.9$ & $p=0.6$ & all ten: positive density\\
+\midrule
+uncut & $1/0/4$ & $0/1/4$ & $1$ ($+1$)\\
+$3$ & $4/0/1$ & $3/0/2$ & $7$\\
+$4$ & $2/0/3$ & $4/1/0$ & $6$ ($+1$)\\
+$5$ & $3/0/2$ & $3/1/1$ & $6$ ($+1$)\\
+$6$ & $1/1/3$ & $3/0/2$ & $4$ ($+1$)\\
+$8$ & $1/0/4$ & $1/1/3$ & $2$ ($+1$)\\
+$12$ & $1/1/3$ & $1/0/4$ & $2$ ($+1$)\\
+$20$ & $0/0/5$ & $0/1/4$ & $0$ ($+1$)\\
+\bottomrule
+\end{tabular}
+\caption{Ten thick random initial sets on $[1,2000]$ with their runs cut to length at most $k$; for each $p$, the numbers that keep a positive density, that level off or leave the curve at the largest height computed, and that decrease. Positive density: the local exponent of the count of terms within $0.05$ of $1$ over the last two doublings computed ($2^{24}$ to $2^{26}$); levelling off or leaving the curve: a local exponent of at least $0.8$ on the last doubling, without positive density in this sense; decreasing: a local exponent below $0.8$ on the last doubling; the decreasing sequences were computed to $2^{26}$ to $2^{28}$. In the last column `$(+1)$' counts the sequence that levels off or leaves the curve. The longest uncut runs are $51$ to $77$ at $p=0.9$ and $11$ to $18$ at $p=0.6$. Three of the sequences counted as decreasing were rising above the curve at the largest height computed (local exponent $0.64$ to $0.69$ on the last doubling).}\label{tab:cut}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_run_cut.png}
+\caption{Density by doubling of the sequences from two of the ten initial sets of Table~\ref{tab:cut}, (a) at $p=0.9$ and (b) at $p=0.6$, uncut and with their runs cut to length at most $k=3$, $5$, $8$ and $12$; dashed, the initial set $[1,2000]$ itself. In (a) three of the cut sequences keep a positive density from the start and a fourth leaves the curve near $2^{24}$ and levels off; in (b) one cut sequence leaves the curve near $2^{24}$ and levels off, and the others decrease with the uncut one.}\label{fig:runcut}
+\end{figure}
+
+The second statement of Proposition~\ref{prop:run} is the case $t=1$ of Proposition~\ref{prop:offset} below.
+
+\begin{proposition}[a run elsewhere]\label{prop:offset}
+Let $A=U(B)$ and let $t,t+1,\dots,t+r-1$ all belong to $A$, with $t,r\ge1$. Then every set of $t+r$ consecutive integers greater than $\max(\max B,t+r-1)$ contains at most $t+1$ elements of $A$, so the upper Banach density of $A$ is at most $(t+1)/(t+r)$.
+\end{proposition}
+
+\begin{proof}
+Let $n\in A$, $n>\max B$. If two elements $m<m'$ of $A$, both greater than $t+r-1$, lay in $[n-t-r+1,\,n-t]$, then $n-m$ and $n-m'$ would be distinct elements of the run, smaller than $m$ and $m'$, and $n=(n-m)+m=(n-m')+m'$ would be two representations, as $m\ne n-m'$. Let $I=[y,y+t+r-1]$ with $y>\max(\max B,t+r-1)$, and let $n$ be the largest element of $A$ in $I$. Then $[y,n-t]\subseteq[n-t-r+1,n-t]$ holds at most one element of $A$, and $[n-t+1,n]$ has $t$ integers. The density follows as before.
+\end{proof}
+
+For $t\ge2$ the bound $2/(r+1)$ does not carry over, as far as we computed: the initial set $\{2,\dots,10\}$ gives, from some point on up to the height computed, exactly three terms in every $13$ consecutive integers, a density $3/13>1/5$, and $\{2,\dots,15\}$ and $\{2,\dots,21\}$ give $1/6>2/15$ and $1/8>2/21$; for $m=4,\dots,8$ the set $\{m,\dots,9m-3\}$ gives in the same sense $m+1$ terms in every $11m-4$, a density $(m+1)/(11m-4)>1/11$ although $r=8m-2$ grows. These are observations, not proved here. For sets that satisfy only the condition in the proof above, the largest density is at least $(t+1)/(r+2t-1)$, by the periodic set $\{0,1,\dots,t\}+(r+2t-1)\Z$, and in our computations ($t+r\le13$) it equals that value for $r\ge3$; for $r=2$ it equals it at $t=2$ and exceeds it at every $t$ from $3$ to $11$ computed ($3/5$ against $4/7$ at $t=3$, $2/3$ against $5/9$ at $t=4$); in every computed case with $t,r\ge2$ it is below $(t+1)/(t+r)$. We have not proved an upper bound below $(t+1)/(t+r)$.
+
+\emph{Runs act early.} Call an integer excluded through a run when it has two representations whose summands from the initial set lie in one maximal run, as in the proof of Proposition~\ref{prop:run}. Counted among $20\,000$ integers drawn at random from each doubling, in the forty-five decreasing sequences of Table~\ref{tab:cut} such integers are at most $0.12$ per cent of the non-terms of the largest doubling computed, while in the five uncut initial sets with $p=0.9$ they are a share of $0.48$ to $0.91$ of the non-terms on $(2^{12},2^{13}]$ and of $0.00$ to $0.60$ on the next doubling (computed). At height nearly every non-term of these sequences has two or more representations, and almost none of them through one run.
+
+\emph{Where the frequency of a cut sequence sits.} Of the $32$ sequences from cut initial sets ($k\ge3$) in Table~\ref{tab:cut} that keep a positive density or level off (the table's thirty-third, at $k=20$, is left out: that cut leaves its initial set unchanged, so it is the uncut sequence), one settles at a frequency within $1/L$ of a fraction $m/(k+1)$, which is where the cut of the full block $[1,2000]$ settles at each of its seven cuts. When the strongest frequency is sought in $[10^{-3},\frac12]$, it lies within $10$ per cent of a multiple $J/(1.13\,L)$, $J\le5$, of the initial block's own long wavelength (taken as $1.13\,L$ for all) in $25$ of the $32$; sought in $[10^{-5},10^{-3}]$, in $31$ (30 when the band starts at $2^{-18}$); the uncut sequences with positive density settle there too. The real part of the initial set's Fourier coefficient at the settled frequency is negative in all $32$, for the cut set and for the uncut set alike, so the sign of the coefficient there is not what the cut changes (computed). Why cutting the runs raises the odds of a positive density is not understood.
+
+\subsection{Proof of Proposition~\ref{prop:equality}}\label{app:equality}
+
+Let $A=U(\{1,\dots,L\})$ with $L\ge6$, and call the terms greater than $L$ \emph{late}. For an integer $n>L$, the number $r(n)$ of its representations is the sum of three counts: the pairs of two elements of $\{1,\dots,L\}$, which number $L+1-\lceil(n+1)/2\rceil$ for $L<n\le2L-1$ and none for $n\ge2L$; the pairs of an element of $\{1,\dots,L\}$ and a late term, one for each late term in $[n-L,\,n-1]$; and the pairs of two late terms.
+
+\emph{The first terms.} For $L<n\le2L-3$ the first count is at least $2$, so there is no late term below $2L-2$. The integer $2L-2$ has one representation, $(L-2)+L$, and is a term; $2L-1$ has two, $(L-1)+L$ and $1+(2L-2)$; $2L$ has one, $2+(2L-2)$, and is a term. For $n\ge2L$ the first count is zero, and a pair of two late terms has sum at least $4L-2$. Let $W(n)$ be the number of late terms in $[n-L,\,n-1]$.
+\begin{itemize}
+\item For $2L+1\le n\le3L-2$, $W(n)\ge2$ ($2L-2$ and $2L$); $W(3L-1)=1$ ($2L$), so $3L-1$ is a term; $W(3L)=2$; $W(3L+1)=1$ ($3L-1$), so $3L+1$ is a term.
+\item For $3L+2\le n\le4L-1$, $W(n)\ge2$ ($3L-1$ and $3L+1$). $W(4L)=1$ ($3L+1$), and $4L$ is not a sum of two late terms, since $4L-(2L-2)=2L+2$ is not a term ($2L<2L+2<3L-1$); so $4L$ is a term. $W(4L+1)=2$. $W(4L+2)=1$ ($4L$), and $4L+2-(2L-2)=2L+4$ and $4L+2-2L=2L+2$ are not terms ($2L+4<3L-1$ as $L\ge6$); so $4L+2$ is a term.
+\item For $4L+3\le n\le5L$, $W(n)\ge2$ ($4L$ and $4L+2$). $W(5L+1)=1$, but $5L+1=2L+(3L+1)$ is also a sum of two late terms, so $r(5L+1)=2$. $W(5L+2)=1$ ($4L+2$), and $5L+2$ is not a sum of two late terms: the smaller one would be $2L-2$ or $2L$, and $3L+4$, $3L+2$ are not terms ($3L+1<3L+2<3L+4<4L$ as $L\ge5$); so $5L+2$ is a term. $W(5L+3)=1$ ($5L+2$), and $3L+5$, $3L+3$ are not terms ($3L+5<4L$ as $L\ge6$), while $3L-1>(5L+3)/2$; so $5L+3$ is a term.
+\end{itemize}
+With $M=L+1$ these terms are $2M-4$, $2M-2$, $3M-4$, $3M-2$, $4M-4$, $4M-2$, $5M-3$, $5M-2$; all are $\equiv-4$, $-3$ or $-2\pmod M$, and $5M-3$, $5M-2$ are the only terms in $[4M-1,\,5M-2]$.
+
+\emph{The induction.} Suppose that for some $k\ge5$ the late terms up to $kM-2$ are those listed, all $\equiv-4,-3$ or $-2\pmod M$, and that $kM-3$, $kM-2$ are the only ones in $[(k-1)M-1,\,kM-2]$. For $kM-1\le n\le(k+1)M-4$ the interval $[n-L,\,n-1]$ contains both $kM-3$ and $kM-2$, so $n$ has two representations and is not a term, as in the proof of Proposition~\ref{prop:run}. The integer $(k+1)M-3$ has exactly one late term at distance at most $L$ below it, namely $kM-2$, and $(k+1)M-2$ has exactly one, $(k+1)M-3$; each such term gives one representation with an element of $\{1,\dots,L\}$. Neither is a sum of two late terms, since such a sum is $\equiv-8,\dots,-4\pmod M$, and none of these is $\equiv-3$ or $-2$ when $M\ge7$. So both are terms, and the hypothesis holds for $k+1$. \qed
+
+The list is also checked against the sequence computed from the definition for $L=6,\dots,40$ (Section~\ref{sec:code}).
+
+\section{A closure of the model}\label{S:closure}
+
+\emph{A closure of the model.} In a mean-field form the model admits a heuristic closure with no fitted constant. Assume, as Wunderlich did, that the events $k\in A$ are independent with probability $d(k)$; then the number of representations of $n$ is approximately Poisson with mean $\lambda(n)=\sum_{k<n/2}d(k)d(n-k)$, and $d=\lambda e^{-\lambda}$, which is \eqref{eq:wrec}. For $d(x)$ close to $g/\sqrt x$, with $g$ a constant, the sum is $\frac12\int_0^n d(k)d(n-k)\,dk=\frac{\pi}{2}g^2=\frac{\pi}{2}n\,d(n)^2$, the constant being $\frac12B(\frac12,\frac12)$; so
+\[
+\lambda=\tfrac12\ln\bigl(\tfrac{\pi}{2}\,\lambda n\bigr),\qquad d=\lambda e^{-\lambda}=\sqrt{\lambda\big/\bigl(\tfrac{\pi}{2}n\bigr)}.
+\]
+This is a heuristic closure of the 1971 model, not a theorem; it rests on independence and on replacing $d$ by $g/\sqrt x$ locally. Wunderlich's recursion contains it; what the closure adds is its solution in closed form. Agreement in the density by doubling tests the model only through the probability that an integer has exactly one representation: the mean number of representations is fixed by the density itself. It makes two separate claims, both heuristic.
+
+(a) \emph{The density.} With $\pi/2$ the closure predicts the density $2.8$ to $4.2$ per cent below the computed one at every doubling from $2^{20}$ to $2^{30}$. Putting back the slowly varying factor that the constant $\pi/2$ drops gives an effective constant, computed from the closure's own self-consistent profile (the profile iterated with its own effective constant): $0.913$ times $\pi/2$ at $2^{20}$ and $0.936$ times at $2^{28}$. With it the closure agrees with the recursion \eqref{eq:wrec} started from $p(1)=p(2)=1$ to within $0.055$ per cent on the doublings from $2^{17}$ to $2^{25}$, and with the computed sequence of Table~\ref{tab:closure} to within one per cent from $2^{21}$ to $2^{30}$ (ratios $0.997$ to $1.008$).
+
+(b) \emph{The count.} The closure's count of terms up to $N$ is asymptotically $(2/\sqrt\pi)\sqrt{N\ln N}$, a limiting form approached slowly: the recursion's own count, started from $p(1)=p(2)=1$, over $\sqrt{N\ln N}$ is $1.193$ at $N=2^{25}$. The scale $\sqrt{N\ln N}$ itself is in print for other sum-free objects: with high probability the sum-free process run on $\Z_{2n}$ ``produces a set of size at least'' $\frac16n^{1/2}\log^{1/2}n$ \cite[Theorem~1.3]{Be}, %
+and {\L}uczak and Schoen prove that if no element of a set $A\subseteq\N$ is a sum of two or more distinct elements of $A$, then ``for each $n_0$ there exists $n\ge n_0$ such that'' $A(n)\le403\sqrt{n\log n}$ \cite[Theorem~3]{LS}. %
+What this note adds is the rate and the expansion of this recursion, as a heuristic. A formal expansion of the model to the next order, for the recursion started from $p(1)=p(2)=1$, with $X=\ln N$,
+\[
+A_N=\frac{2}{\sqrt\pi}\sqrt{NX}\Bigl(1+\frac{\ln X+\ln\pi-2}{2X}\Bigr),
+\]
+reproduces the recursion's count to within $0.06$ per cent at $N=2^{20}$, $2^{24}$ and $2^{25}$, where the main term alone is $6.0$, $5.5$ and $5.4$ per cent low; at $2^{30}$ it gives $1.1875\sqrt{N\ln N}$, about $5$ per cent above the limit $2/\sqrt\pi\approx1.128$. This expansion is not proved here; it was checked numerically against the recursion. A computer-assisted proof of this expansion, for the recursion \eqref{eq:wrec} from $p(1)=p(2)=1$, is in the supplement: it was produced by OpenAI's GPT-6 and read blind twice by Claude model readers, each in a copy with a planted error that the reader found. The note does not depend on it.
+
+At $n=10^7$ the closure with $\pi/2$ gives $\lambda\approx9.41$ and $d=\lambda e^{-\lambda}\approx7.7\cdot10^{-4}$ (the slowly varying factor raises this by about $4$ per cent), about a hundred times sparser than $U(1,2)$, whose density is near $0.073979$ \cite[Table~1]{GM}: that is the size of the question.
+
+The computer-assisted proof named above is the file \texttt{model\_expansion\_proof.md} beside this one, with its programs in \texttt{programs/}.
+
+\section{The tilt at ten further frequencies}\label{S:freq}
+
+The same experiment at ten further frequencies, $\theta_0\in\{0.05,\allowbreak\,0.10,\allowbreak\,0.15,\allowbreak\,0.20,\allowbreak\,0.25,\allowbreak\,0.3141,\allowbreak\,0.3333,\allowbreak\,0.40926,\allowbreak\,0.45,\allowbreak\,0.49\}$ ($L=2000$, $p=0.5$, $a=0.6$, the same three draws, both signs, to $2^{22}$), gave the same outcome at each. All thirty sequences from initial sets tilted opposite zero keep a positive density (by the rule of Table~\ref{tab:dose}), and the strongest frequency of each is within $3.4\cdot10^{-5}$ of $\theta_0$ (within $10^{-5}$ for seventeen), with strength $0.90$ to $1.00$ against at most $0.033$ for controls ($0.051$ when the search starts at $2^{-18}$); at $\theta_0=0.3333$ the three sequences settle at $1/3$. Of the thirty tilted towards zero, none has its strongest frequency within $3\cdot10^{-4}$ of $\theta_0$: fourteen follow the decreasing curve, one decreases off it, and fifteen keep a positive density at other frequencies. None of the sixty sequences is eventually periodic with period up to $65\,536$, although every $\theta_0$ is a decimal fraction and six of them have denominator at most $20$ ($\frac1{20}$, $\frac1{10}$, $\frac3{20}$, $\frac15$, $\frac14$, $\frac9{20}$). This is one size, one strength and one height.
+
+At the strongest frequency of each of the twelve sequences that take $\theta_0$, $98.7$ to $100$ per cent of the late terms (those of the last doubling) have their phase in the arc of length one third centred at the centre of their phases; in eleven of the twelve, $88.0$ to $99.7$ per cent lie in the middle third and the centre is at $0.455$ to $0.606$; in one, the arc between the $0.5$ and $99.5$ per cent quantiles has width $0.178$, runs from $0.624$ to $0.802$ about the centre $0.698$ of the phases, and reaches beyond the middle third (share $0.214$), which Lemma~\ref{lem:arc} allows. The other sign shows no such concentration ($0.37$ to $0.72$ in that arc), nor does the untilted control ($0.38$ to $0.53$) or the controls ($0.34$ to $0.38$). Read at the $0.5$ and $99.5$ per cent quantiles of the phases about their centre in the last doubling, the twelve have the centre of their phases at distance $\|c\|=0.30$ to $0.50$ from zero and arcs of width $0.178$ to $0.322$; in the last doubling the arc between the $0.5$ and $99.5$ per cent quantiles, taken about its own midpoint, satisfies the condition of Lemma~\ref{lem:arc} in nine of the twelve sequences and exceeds it by at most $0.013$ in width in the other three; in the doubling before, in seven.
+
+{\small
+\begin{thebibliography}{99}
+\bibitem{Be}
+P.~Bennett, \emph{The sum-free process}, arXiv:1502.01644, version~2 (2019).
+\bibitem{GM}
+P.~Gibbs and J.~McCranie, \emph{The Ulam numbers up to one trillion}, viXra:1711.0134, version~2 (2017).
+\bibitem{LS}
+T.~{\L}uczak and T.~Schoen, \emph{On the maximal density of sum-free sets}, Acta Arith. \textbf{95} (2000), 225--229.
+\end{thebibliography}
+}
+\end{document}

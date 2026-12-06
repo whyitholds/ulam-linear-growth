@@ -1,0 +1,29 @@
+the curve U_j: factor U_(j+1)/U_j for j = 19 .. 28: 19:0.7653 20:0.7366 21:0.7297 22:0.7237 23:0.7157 24:0.7197 25:0.7167 26:0.7176 27:0.7176 28:0.7162
+the curve on the doublings it is printed for, (2^22, 2^23] to (2^29, 2^30]: factors 0.7157 .. 0.7237
+t_p06                      joins 2^19 top 2^29  factors from joining: 0.7423 0.7281 0.7264 0.7214 0.7168 0.7231 0.7150 0.7173 0.7182 0.7165   min 0.7150 max 0.7423  last 0.7165
+w_L2000_p0.5_b1            joins 2^20 top 2^28  factors from joining: 0.7121 0.7287 0.7175 0.7209 0.7183 0.7190 0.7173 0.7176   min 0.7121 max 0.7287  last 0.7176
+w_L2000_p0.5_b3            joins 2^20 top 2^28  factors from joining: 0.7254 0.7198 0.7195 0.7192 0.7195 0.7169 0.7185 0.7180   min 0.7169 max 0.7254  last 0.7180
+w_L2000_p0.6_b2            joins 2^19 top 2^28  factors from joining: 0.7515 0.7281 0.7259 0.7234 0.7126 0.7228 0.7139 0.7212 0.7182   min 0.7126 max 0.7515  last 0.7182
+w_L2000_p0.6_b3            joins 2^19 top 2^28  factors from joining: 0.7465 0.7336 0.7245 0.7192 0.7164 0.7211 0.7164 0.7196 0.7172   min 0.7164 max 0.7465  last 0.7172
+w_L2000_p0.75_b2           joins 2^19 top 2^28  factors from joining: 0.7837 0.7449 0.7281 0.7265 0.7166 0.7184 0.7171 0.7171 0.7181   min 0.7166 max 0.7837  last 0.7181
+w_L2000_p0.75_b3           joins 2^20 top 2^28  factors from joining: 0.7483 0.7269 0.7285 0.7176 0.7170 0.7166 0.7173 0.7186   min 0.7166 max 0.7483  last 0.7186
+w_L2000_p0.9_b1            joins 2^21 top 2^28  factors from joining: 0.7534 0.7234 0.7190 0.7173 0.7176 0.7147 0.7175   min 0.7147 max 0.7534  last 0.7175
+w_L2000_p0.9_b2            joins 2^21 top 2^28  factors from joining: 0.7429 0.7252 0.7167 0.7206 0.7146 0.7169 0.7156   min 0.7146 max 0.7429  last 0.7156
+w_L2000_p0.9_b3            joins 2^21 top 2^28  factors from joining: 0.7468 0.7267 0.7189 0.7168 0.7174 0.7151 0.7173   min 0.7151 max 0.7468  last 0.7173
+w_L8000_p0.2_b3            joins 2^19 top 2^28  factors from joining: 0.7517 0.7315 0.7278 0.7196 0.7226 0.7178 0.7165 0.7191 0.7179   min 0.7165 max 0.7517  last 0.7179
+w_L8000_p0.4_b2            joins 2^22 top 2^28  factors from joining: 0.7389 0.7239 0.7216 0.7210 0.7158 0.7194   min 0.7158 max 0.7389  last 0.7194
+w_L8000_p0.4_b3            joins 2^22 top 2^28  factors from joining: 0.7393 0.7250 0.7187 0.7227 0.7172 0.7166   min 0.7166 max 0.7393  last 0.7166
+w_L8000_p0.5_b2            joins 2^23 top 2^28  factors from joining: 0.7316 0.7238 0.7216 0.7172 0.7182   min 0.7172 max 0.7316  last 0.7182
+w_L8000_p0.5_b3            joins 2^23 top 2^28  factors from joining: 0.7300 0.7239 0.7208 0.7173 0.7173   min 0.7173 max 0.7300  last 0.7173
+w_L8000_p0.6_b1            joins 2^24 top 2^28  factors from joining: 0.7290 0.7227 0.7182 0.7182   min 0.7182 max 0.7290  last 0.7182
+w_L8000_p0.6_b2            joins 2^24 top 2^28  factors from joining: 0.7301 0.7218 0.7188 0.7192   min 0.7188 max 0.7301  last 0.7192
+w_L8000_p0.6_b3            joins 2^24 top 2^28  factors from joining: 0.7260 0.7243 0.7179 0.7176   min 0.7176 max 0.7260  last 0.7176
+w_L8000_p0.75_b1           joins 2^24 top 2^28  factors from joining: 0.7429 0.7253 0.7217 0.7191   min 0.7191 max 0.7429  last 0.7191
+w_L8000_p0.75_b2           joins 2^24 top 2^28  factors from joining: 0.7400 0.7246 0.7239 0.7161   min 0.7161 max 0.7400  last 0.7161
+w_L8000_p0.75_b3           joins 2^24 top 2^28  factors from joining: 0.7429 0.7241 0.7232 0.7167   min 0.7167 max 0.7429  last 0.7167
+w_L8000_p0.9_b1            joins 2^25 top 2^28  factors from joining: 0.7428 0.7248 0.7187   min 0.7187 max 0.7428  last 0.7187
+w_L8000_p0.9_b2            joins 2^25 top 2^28  factors from joining: 0.7431 0.7245 0.7190   min 0.7190 max 0.7431  last 0.7190
+sequences following the curve at their top: 23
+their factor on the last doubling computed: 0.7156 .. 0.7194
+their factors on every doubling from joining the curve: 0.7121 .. 0.7837
+the same without the first doubling after joining: 0.7126 .. 0.7449

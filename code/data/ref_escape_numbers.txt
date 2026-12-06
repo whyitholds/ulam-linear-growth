@@ -1,0 +1,58 @@
+(a) 30 sets; never joined the track (departure at the first doubling read, 2^19): 2 w_L2000_p0.6_b5 w_L2000_p0.6_b6
+    of the other 28, left the track: 8; of these never within 3 per cent of U: 2 (w_L8000_p0.4_b4 w_L8000_p0.5_b7)
+    departures / on the track entering, pooled over (L, p): 2^20: 1/28  2^21: 0/27  2^22: 0/27  2^23: 1/27  2^24: 3/26  2^25: 0/23  2^26: 0/23  2^27: 3/23  2^28: 0/20  2^29: 0/20
+    on the track entering 2^24: 26; still on it at 2^30: 20
+    tolerance 0.05 against 0.03: departures 8 against 8, never joined 2; the largest shift of a departure 1 doubling(s); pooled departures per doubling at 0.05: 2^20: 0/28  2^21: 1/28  2^22: 0/27  2^23: 0/27  2^24: 3/27  2^25: 1/24  2^26: 0/23  2^27: 2/23  2^28: 1/21  2^29: 0/20
+(b) the line: 1/theta* in units of L
+    w_L2000_p0.9_b4    1.052 L
+    w_L8000_p0.4_b1    1.133 L
+    w_L8000_p0.4_b4    1.139 L
+    w_L8000_p0.5_b1    1.125 L
+    w_L8000_p0.5_b4    1.117 L
+    w_L8000_p0.5_b5    1.140 L
+    w_L8000_p0.5_b7    1.132 L
+    w_L8000_p0.9_b3    1.071 L
+    w_L2000_p0.6_b5    1.103 L (never joined)
+    w_L2000_p0.6_b6    1.124 L (never joined)
+    range 1.052 .. 1.1395 L
+(c) the strength A of that line by doubling (onset.py; z = A sqrt(K), a random set gives z of order 1 to 2.5 in this search)
+    sibling L2000_p0.9_b1    of L2000_p0.9_b4    A on 2^17 .. 2^21: 0.198 0.155 0.082 0.046 0.066; A <= 0.03 from 2^24 on, z <= 3 from 2^22 on
+    L2000_p0.9_b4    J=24  min over 2^17 .. J 0.110 at 2^20 (4 before J)  J-2 0.231  J-1 0.431  J 0.764  top (2^27) 0.913
+    sibling L8000_p0.4_b2    of L8000_p0.4_b1    A on 2^17 .. 2^21: 0.120 0.063 0.129 0.057 0.046; A <= 0.03 from 2^23 on, z <= 3 from 2^20 on
+    L8000_p0.4_b1    J=24  min over 2^17 .. J 0.120 at 2^21 (3 before J)  J-2 0.203  J-1 0.251  J 0.496  top (2^29) 0.910
+    sibling L8000_p0.4_b2    of L8000_p0.4_b4    A on 2^17 .. 2^21: 0.118 0.063 0.130 0.058 0.053; A <= 0.03 from 2^25 on, z <= 3 from 2^20 on
+    L8000_p0.4_b4    J=20  min over 2^17 .. J 0.201 at 2^18 (2 before J)  J-2 0.201  J-1 0.276  J 0.520  top (2^26) 0.901
+    sibling L8000_p0.5_b2    of L8000_p0.5_b1    A on 2^17 .. 2^21: 0.302 0.241 0.080 0.185 0.106; A <= 0.03 from 2^24 on, z <= 3 from 2^24 on
+    sibling L8000_p0.5_b5    of L8000_p0.5_b1    A on 2^17 .. 2^21: 0.134 0.161 0.145 0.138 0.088; A <= 0.03 from 2^23 on, z <= 3 from 2^23 on
+    L8000_p0.5_b1    J=27  min over 2^17 .. J 0.114 at 2^23 (4 before J)  J-2 0.188  J-1 0.327  J 0.668  top (2^29) 0.912
+    sibling L8000_p0.5_b2    of L8000_p0.5_b4    A on 2^17 .. 2^21: 0.302 0.239 0.081 0.183 0.080; A <= 0.03 from 2^24 on, z <= 3 from 2^22 on
+    L8000_p0.5_b4    J=24  min over 2^17 .. J 0.175 at 2^20 (4 before J)  J-2 0.220  J-1 0.397  J 0.730  top (2^27) 0.906
+    sibling L8000_p0.5_b2    of L8000_p0.5_b5    A on 2^17 .. 2^21: 0.299 0.239 0.080 0.185 0.105; A <= 0.03 from 2^26 on, z <= 3 from 2^26 on
+    L8000_p0.5_b5    J=27  min over 2^17 .. J 0.106 at 2^22 (5 before J)  J-2 0.162  J-1 0.273  J 0.554  top (2^29) 0.905
+    sibling L8000_p0.5_b2    of L8000_p0.5_b7    A on 2^17 .. 2^21: 0.304 0.241 0.081 0.186 0.106; A <= 0.03 from 2^25 on, z <= 3 from 2^25 on
+    L8000_p0.5_b7    J=23  min over 2^17 .. J 0.170 at 2^19 (4 before J)  J-2 0.220  J-1 0.285  J 0.471  top (2^27) 0.909
+    sibling L8000_p0.9_b1    of L8000_p0.9_b3    A on 2^17 .. 2^21: 0.170 0.364 0.263 0.233 0.147; A <= 0.03 from 2^25 on, z <= 3 from 2^25 on
+    L8000_p0.9_b3    J=27  min over 2^17 .. J 0.109 at 2^23 (4 before J)  J-2 0.157  J-1 0.221  J 0.391  top (2^29) 0.856
+    2^17 .. 2^21: siblings 0.046 .. 0.364; escapers before J-2 0.110 .. 0.513; siblings at noise from 2^23 .. 2^26 (A <= 0.03), 2^20 .. 2^26 (z <= 3)
+    escapers: the minimum 0.106 .. 0.201, 2 .. 5 doublings before J; J-2 0.157 .. 0.231; J-1 0.221 .. 0.431; at J 0.391 .. 0.764; top 0.856 .. 0.913
+(d) the departures settled: density on the top doubling over U at J, and the local exponent on the last two doublings
+    w_L2000_p0.9_b4    J=24 top 2^28  d 6.359e-04  / U_J 1.204  / track_J 1.196   alpha 1.015 1.004
+    w_L8000_p0.4_b1    J=24 top 2^30  d 4.863e-04  / U_J 0.921  / track_J 0.927   alpha 1.001 1.001
+    w_L8000_p0.4_b4    J=20 top 2^27  d 1.536e-03  / U_J 0.810  / track_J 0.962   alpha 1.006 1.003
+    w_L8000_p0.5_b1    J=27 top 2^30  d 2.112e-04  / U_J 1.080  / track_J 1.081   alpha 0.937 1.026
+    w_L8000_p0.5_b4    J=24 top 2^28  d 5.966e-04  / U_J 1.130  / track_J 1.143   alpha 1.021 0.999
+    w_L8000_p0.5_b5    J=27 top 2^30  d 1.892e-04  / U_J 0.968  / track_J 0.968   alpha 0.844 1.024
+    w_L8000_p0.5_b7    J=23 top 2^28  d 6.509e-04  / U_J 0.882  / track_J 0.912   alpha 1.008 1.004
+    w_L8000_p0.9_b3    J=27 top 2^30  d 1.592e-04  / U_J 0.815  / track_J 0.806   alpha 0.697 0.942
+    over U_J 0.81 .. 1.20; over the track at J 0.81 .. 1.20; alpha on the last two doublings 0.697 .. 1.026, on the last one 0.942 .. 1.026
+    the doubling before the last: 0.697 .. 1.021, below 1 in 3 of 8 (w_L8000_p0.5_b1 0.937, w_L8000_p0.5_b5 0.844, w_L8000_p0.9_b3 0.697)
+    from J to the top doubling (half/*_J*.txt): distinct_a_leL (the distinct summands a <= L) by a factor 0.64 .. 1.69 (rises in 4 of 8); born_small (the terms with a summand a < 2L) by 2.5 .. 46.2
+(e) anat.py PERIOD lines (the best lag on the top window; share of members m in its first half with m + P a member)
+    w_L2000_p0.9_b4    P=69 share 0.0082
+    w_L8000_p0.4_b1    P=280893 share 0.0099
+    w_L8000_p0.4_b4    P=89 share 0.0130
+    w_L8000_p0.5_b1    P=1025617 share 0.0088
+    w_L8000_p0.5_b4    P=215 share 0.0088
+(f) survivors.py at 2^29: band and global maxima
+    22 sets: band z 3.22 .. 4.19, global z 4.31 .. 5.01, A 0.0138 .. 0.0215
+    of them the 20 uncut sets still on the track: band z 3.22 .. 4.19, global z 4.31 .. 5.01, A 0.0138 .. 0.0215; the other 2 are the cut sets w_L2000_p0.6_b2_cut, w_L8000_p0.75_b1_cut

@@ -1,0 +1,4 @@
+w_L2000_p0.9_b1 j=22 K=4293 d=1.024e-03 | basis_parent 0.604 a/n 0.096 b/n 0.904 bad 0 | r_nonmem mean 8.07 var 7.38 P(r=1)~2.52e-03 | TOP 0.0707 @theta 0.0004301071 (1/theta 2325.00)  SHUF 0.0597 @0.159128  ratio 1.18
+w_L2000_p0.9_b1 j=23 K=6211 d=7.404e-04 | basis_parent 0.354 a/n 0.150 b/n 0.850 bad 0 | r_nonmem mean 8.96 var 7.98 P(r=1)~1.15e-03 | TOP 0.0577 @theta 0.0014301538 (1/theta 699.23)  SHUF 0.0510 @0.386147  ratio 1.13
+w_L2000_p0.9_b1 j=24 K=8931 d=5.323e-04 | basis_parent 0.220 a/n 0.171 b/n 0.829 bad 0 | r_nonmem mean 9.51 var 9.35 P(r=1)~7.06e-04 | TOP 0.0499 @theta 0.0004158020 (1/theta 2404.99)  SHUF 0.0427 @0.402338  ratio 1.17
+w_L2000_p0.9_b1 j=27 K=26281 d=1.958e-04 | basis_parent 0.049 a/n 0.182 b/n 0.818 bad 0 | r_nonmem mean 10.85 var 11.22 P(r=1)~2.11e-04 | TOP 0.0275 @theta 0.4663928710 (1/theta 2.14)  SHUF 0.0264 @0.188460  ratio 1.04

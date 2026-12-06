@@ -1,0 +1,11 @@
+members stored to 10000000: 740368 (first ten [1, 2, 3, 4, 6, 8, 11, 13, 16, 18])
+FFT rounding: max |conv - round(conv)| = 7.276e-11
+gate rule (member iff r = 1, 3 <= n <= 10000000): violations 0
+gate direct count at 300 random n: mismatches 0
+RED (one member removed, rule gate on r unchanged): violations 1 (must be > 0)
+line theta fitted from the members: theta = 0.409258580317 (|sum|/count 0.798542)
+decade | length | window share | inside: none / one / several | members | births in + out | density | w x one | out/length | identity exact
+[1e3, 1e4) | 9000 | 0.333000 | 0.5402 / 0.2302 / 0.2296 | 702 | 690 + 12 | 0.078000 | 0.076667 | 1.33e-03 | True; short without outside births by 1.71%
+[1e4, 1e5) | 90000 | 0.333367 | 0.5512 / 0.2241 / 0.2246 | 6757 | 6725 + 32 | 0.075078 | 0.074722 | 3.56e-04 | True; short without outside births by 0.47%
+[1e5, 1e6) | 900000 | 0.333331 | 0.5586 / 0.2215 / 0.2199 | 66499 | 66443 + 56 | 0.073888 | 0.073826 | 6.22e-05 | True; short without outside births by 0.08%
+[1e6, 1e7) | 9000000 | 0.333334 | 0.5585 / 0.2221 / 0.2195 | 666285 | 666181 + 104 | 0.074032 | 0.074020 | 1.16e-05 | True; short without outside births by 0.02%

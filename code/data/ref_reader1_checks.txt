@@ -1,0 +1,6 @@
+runs tested 4835 bad 0
+exhaustive bases 2048 ok
+U(1,2) n= 3 window [n-4,n-1] members [1, 2]
+U(1,2) n= 4 window [n-4,n-1] members [1, 2, 3]
+U(1,2) n= 6 window [n-4,n-1] members [2, 3, 4]
+U(1,2) n= 8 window [n-4,n-1] members [4, 6]

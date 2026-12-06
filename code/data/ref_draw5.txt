@@ -1,0 +1,26 @@
+bits agree with the terms on the overlap: True
+line theta fitted from the terms up to 1e7: 0.409258580317
+{
+ "left": {
+  "n": 20000,
+  "sum_in_W": 0.9992,
+  "both_in": 0.0,
+  "chi2": [
+   210843.03360000002,
+   63,
+   16.5728,
+   56
+  ]
+ },
+ "right": {
+  "n": 6162,
+  "sum_in_W": 0.3050957481337228,
+  "both_in": 0.10824407659850697,
+  "chi2": [
+   107.15417072379097,
+   63,
+   1.2567348263550795,
+   0
+  ]
+ }
+}

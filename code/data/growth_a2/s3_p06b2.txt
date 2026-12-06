@@ -1,0 +1,43 @@
+world s 3 basis r:2000:0.6 seed 2000000602 L 2000 nbasis 1242 reached 37421055 stopped 1 secs 60.1 members 206440
+oct 0 2
+oct 1 0
+oct 2 2
+oct 3 6
+oct 4 11
+oct 5 21
+oct 6 31
+oct 7 76
+oct 8 157
+oct 9 325
+oct 10 611
+oct 11 12
+oct 12 23
+oct 13 54
+oct 14 108
+oct 15 201
+oct 16 387
+oct 17 721
+oct 18 1420
+oct 19 2852
+oct 20 5733
+oct 21 11506
+oct 22 22953
+oct 23 45984
+oct 24 92011
+partial_upto 37421055
+rep 11 ints 300 178.9 0 178.9 non 300 178.9 0 178.9 mem 12 3 0 4.651 allLL 0.0000 pairsLL 0.0000
+rep 12 ints 300 8.887 0.02333 8.891 non 299 8.906 0.02341 8.894 mem 23 3 0 6.957 allLL 0.0000 pairsLL 0.0000
+rep 13 ints 300 8.313 0.1367 8.199 non 299 8.331 0.1371 8.204 mem 54 3 0.05556 7.413 allLL 0.0000 pairsLL 0.0185
+rep 14 ints 300 8.33 0.4267 8.363 non 299 8.348 0.4281 8.362 mem 108 3 0.0463 8.075 allLL 0.0000 pairsLL 0.0154
+rep 15 ints 300 8.65 0.9167 8.629 non 300 8.65 0.9167 8.629 mem 201 3 0.1592 8.215 allLL 0.0000 pairsLL 0.0531
+rep 16 ints 300 9.22 1.79 9.185 non 300 9.22 1.79 9.185 mem 300 3 0.31 8.791 allLL 0.0033 pairsLL 0.1033
+rep 17 ints 300 9.883 3.237 10.12 non 296 9.976 3.277 10.13 mem 300 3 0.5467 10.05 allLL 0.0067 pairsLL 0.1822
+rep 18 ints 300 12.82 5.957 12.8 non 299 12.86 5.97 12.79 mem 300 3 0.7233 12.93 allLL 0.0200 pairsLL 0.2411
+rep 19 ints 300 18.97 12.11 18.82 non 297 19.13 12.23 18.83 mem 300 3 0.6933 18.76 allLL 0.0133 pairsLL 0.2311
+rep 20 ints 300 31.24 24.53 30.52 non 296 31.62 24.84 30.48 mem 300 3 0.8233 30.53 allLL 0.0233 pairsLL 0.2744
+rep 21 ints 300 59.11 52.35 54.43 non 299 59.3 52.52 54.39 mem 300 3 0.74 54.11 allLL 0.0200 pairsLL 0.2467
+rep 22 ints 300 98.5 91.79 101.2 non 299 98.82 92.1 101.3 mem 300 3 0.7433 101.2 allLL 0.0233 pairsLL 0.2478
+rep 23 ints 300 207.2 200.3 192.8 non 298 208.6 201.7 192.7 mem 300 3 0.84 195.5 allLL 0.0267 pairsLL 0.2800
+rep 24 ints 300 429.5 422.6 385.4 non 298 432.3 425.5 386.1 mem 300 3 0.8667 384.6 allLL 0.0167 pairsLL 0.2889
+window 8388608 16777216 late_members 45984
+fourier count 45984 window 8388608 16777216 | top line 0.8983 at theta 0.0004520 (irrational-looking) | top residue TV 0.0150 at q=58 empty 0 | ARM line 0.0429 TV 0.0168 at q=64

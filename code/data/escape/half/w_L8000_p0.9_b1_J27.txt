@@ -1,0 +1,45 @@
+half 32 65536 92682 19 6.999215e-04
+half 33 92682 131072 25 6.512096e-04
+half 34 131072 185364 35 6.446646e-04
+half 35 185364 262144 52 6.772579e-04
+half 36 262144 370728 69 6.354551e-04
+half 37 370728 524288 102 6.642337e-04
+half 38 524288 741455 142 6.538741e-04
+half 39 741455 1048576 201 6.544656e-04
+half 40 1048576 1482910 278 6.400598e-04
+half 41 1482910 2097152 403 6.560936e-04
+half 42 2097152 2965821 545 6.273968e-04
+half 43 2965821 4194304 768 6.251612e-04
+half 44 4194304 5931642 1062 6.112802e-04
+half 45 5931642 8388608 1454 5.917867e-04
+half 46 8388608 11863283 1958 5.635059e-04
+half 47 11863283 16777216 2615 5.321603e-04
+half 48 16777216 23726566 3414 4.912689e-04
+half 49 23726566 33554432 4342 4.418050e-04
+half 50 33554432 47453133 5520 3.971594e-04
+half 51 47453133 67108864 6792 3.455481e-04
+half 52 67108864 94906266 8285 2.980494e-04
+half 53 94906266 134217728 10006 2.545314e-04
+half 54 134217728 189812531 12050 2.167469e-04
+half 55 189812531 268435456 14463 1.839540e-04
+half 56 268435456 379625062 17347 1.560128e-04
+half 57 379625062 536870912 20763 1.320416e-04
+half 58 536870912 759250125 24863 1.118045e-04
+half 59 759250125 1073741824 29661 9.431410e-05
+oct 14 K 9 born_small 9 distinct_a_leL 9 distinct_a_L2L 0 early_set 7203
+oct 15 K 22 born_small 22 distinct_a_leL 22 distinct_a_L2L 0 early_set 7203
+oct 16 K 44 born_small 44 distinct_a_leL 44 distinct_a_L2L 0 early_set 7203
+oct 17 K 87 born_small 87 distinct_a_leL 83 distinct_a_L2L 0 early_set 7203
+oct 18 K 171 born_small 171 distinct_a_leL 166 distinct_a_L2L 0 early_set 7203
+oct 19 K 343 born_small 342 distinct_a_leL 334 distinct_a_L2L 0 early_set 7203
+oct 20 K 681 born_small 674 distinct_a_leL 641 distinct_a_L2L 0 early_set 7203
+oct 21 K 1313 born_small 1289 distinct_a_leL 1151 distinct_a_L2L 0 early_set 7203
+oct 22 K 2516 born_small 2428 distinct_a_leL 2031 distinct_a_L2L 0 early_set 7203
+oct 23 K 4573 born_small 4292 distinct_a_leL 3180 distinct_a_L2L 0 early_set 7203
+oct 24 K 7756 born_small 6687 distinct_a_leL 4310 distinct_a_L2L 0 early_set 7203
+oct 25 K 12312 born_small 9244 distinct_a_leL 5200 distinct_a_L2L 0 early_set 7203
+oct 26 K 18291 born_small 10759 distinct_a_leL 5579 distinct_a_L2L 0 early_set 7203
+oct 27 K 26513 born_small 10625 distinct_a_leL 5587 distinct_a_L2L 0 early_set 7203
+oct 28 K 38110 born_small 8876 distinct_a_leL 5091 distinct_a_L2L 0 early_set 7203
+oct 29 K 54524 born_small 7010 distinct_a_leL 4472 distinct_a_L2L 0 early_set 7203
+union J 27 before(J-4..J-3) distinct 5526 (+0 in (L,2L)) stretch(J-2..J+2) distinct 7190 (+0)

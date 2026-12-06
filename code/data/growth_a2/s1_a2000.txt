@@ -1,0 +1,44 @@
+world s 1 basis a:2000 seed 0 L 2000 nbasis 2000 reached 67108864 stopped 0 secs 1.0 members 69072
+oct 0 2
+oct 1 2
+oct 2 4
+oct 3 8
+oct 4 16
+oct 5 32
+oct 6 64
+oct 7 128
+oct 8 256
+oct 9 512
+oct 10 976
+oct 11 2
+oct 12 4
+oct 13 8
+oct 14 16
+oct 15 32
+oct 16 66
+oct 17 132
+oct 18 262
+oct 19 524
+oct 20 1048
+oct 21 2096
+oct 22 4192
+oct 23 8384
+oct 24 16768
+oct 25 33538
+rep 11 ints 300 466.2 0 466.2 non 298 469.3 0 469.3 mem 2 1 0 2.375 allLL 0.0000 pairsLL 0.0000
+rep 12 ints 300 2 0 1.995 non 300 2 0 1.995 mem 4 1 0 1.516 allLL 0.0000 pairsLL 0.0000
+rep 13 ints 300 2.007 0.006667 1.986 non 300 2.007 0.006667 1.986 mem 8 1 0 1.793 allLL 0.0000 pairsLL 0.0000
+rep 14 ints 300 2 0 1.989 non 300 2 0 1.989 mem 16 1 0 2.076 allLL 0.0000 pairsLL 0.0000
+rep 15 ints 300 1.997 0 2.012 non 299 2 0 2.013 mem 32 1 0 2.095 allLL 0.0000 pairsLL 0.0000
+rep 16 ints 300 2.097 0.09667 2.033 non 300 2.097 0.09667 2.033 mem 66 1 0 2.1 allLL 0.0000 pairsLL 0.0000
+rep 17 ints 300 2.207 0.21 2.1 non 299 2.211 0.2107 2.1 mem 132 1 0 2.141 allLL 0.0000 pairsLL 0.0000
+rep 18 ints 300 2 0 2.197 non 300 2 0 2.197 mem 262 1 0 2.193 allLL 0.0000 pairsLL 0.0000
+rep 19 ints 300 3.013 1.013 2.387 non 300 3.013 1.013 2.387 mem 300 1 0 2.39 allLL 0.0000 pairsLL 0.0000
+rep 20 ints 300 2 0 2.787 non 300 2 0 2.787 mem 300 1 0 2.782 allLL 0.0000 pairsLL 0.0000
+rep 21 ints 300 2 0 3.559 non 300 2 0 3.559 mem 300 1 0 3.567 allLL 0.0000 pairsLL 0.0000
+rep 22 ints 300 14.89 12.89 5.089 non 300 14.89 12.89 5.089 mem 300 1 0 5.135 allLL 0.0000 pairsLL 0.0000
+rep 23 ints 300 1.997 0 8.165 non 299 2 0 8.159 mem 300 1 0 8.274 allLL 0.0000 pairsLL 0.0000
+rep 24 ints 300 47.75 45.75 14.73 non 300 47.75 45.75 14.73 mem 300 1 0 14.55 allLL 0.0000 pairsLL 0.0000
+rep 25 ints 300 148.3 146.3 27.4 non 300 148.3 146.3 27.4 mem 300 1 0 27.11 allLL 0.0000 pairsLL 0.0000
+window 8388608 16777216 late_members 8384
+fourier count 8384 window 8388608 16777216 | top line 0.9999 at theta 0.0029985 (irrational-looking) | top residue TV 0.9310 at q=58 empty 54 | ARM line 0.0451 TV 0.0398 at q=64

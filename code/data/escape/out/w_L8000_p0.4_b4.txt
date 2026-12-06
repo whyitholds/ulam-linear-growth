@@ -1,0 +1,30 @@
+world L 8000 p 0.4 seed 8000000404 basis 3193 reached 160759807 stopped 1 secs 270.2 members 250127 cut 0 ncut 0
+oct 0 0
+oct 1 1
+oct 2 0
+oct 3 4
+oct 4 10
+oct 5 12
+oct 6 24
+oct 7 48
+oct 8 106
+oct 9 191
+oct 10 403
+oct 11 791
+oct 12 1603
+oct 13 17
+oct 14 30
+oct 15 75
+oct 16 139
+oct 17 285
+oct 18 516
+oct 19 972
+oct 20 1747
+oct 21 3178
+oct 22 6318
+oct 23 12822
+oct 24 25603
+oct 25 51433
+oct 26 103072
+partial 27 40727
+partial_upto 160759807

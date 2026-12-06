@@ -1,0 +1,35 @@
+(500, 0.2) plateau(top22,3.48e-02) plateau(top22,2.96e-02) plateau(top22,2.66e-02)
+(500, 0.3) plateau(top22,2.10e-02) plateau(top22,2.19e-02) plateau(top22,2.28e-02)
+(500, 0.4) plateau(top22,1.85e-02) plateau(top22,1.58e-02) plateau(top22,1.34e-02)
+(500, 0.5) plateau(top22,1.80e-02) plateau(top23,7.85e-03) plateau(top22,1.28e-02)
+(500, 0.6) plateau(top23,7.14e-03) plateau(top24,3.36e-03) plateau(top23,7.55e-03)
+(500, 0.75) plateau(top23,7.44e-03) plateau(top23,6.09e-03) plateau(top23,5.87e-03)
+(500, 0.9) plateau(top24,5.40e-03) plateau(top23,8.39e-03) escaped@22(top25,1.16e-03)
+(500, 1.0) plateau(top24,3.99e-03)
+(2000, 0.2) plateau(top24,3.25e-03) plateau(top23,6.69e-03) plateau(top23,1.25e-02)
+(2000, 0.3) plateau(top23,8.07e-03) plateau(top23,9.78e-03) plateau(top24,5.51e-03)
+(2000, 0.4) plateau(top24,3.32e-03) plateau(top23,7.34e-03) plateau(top24,3.08e-03)
+(2000, 0.5) curve(top28,1.40e-04) plateau(top25,2.54e-03) curve(top28,1.40e-04)
+(2000, 0.6) curve(top28,1.40e-04) curve(top28,1.40e-04) plateau(top24,3.92e-03) curve(top29,1.00e-04)
+(2000, 0.75) plateau(top25,2.58e-03) curve(top28,1.40e-04) curve(top28,1.40e-04)
+(2000, 0.9) curve(top28,1.40e-04) curve(top28,1.40e-04) curve(top28,1.40e-04)
+(2000, 1.0) escaped@23(top26,1.00e-03)
+(8000, 0.2) plateau(top24,3.14e-03) plateau(top24,3.10e-03) curve(top28,1.40e-04)
+(8000, 0.3) escaped@21(top25,1.93e-03) escaped@22(top25,1.33e-03) escaped@21(top25,1.64e-03)
+(8000, 0.4) curve(top28,1.40e-04) curve(top28,1.40e-04) escaped@25(top27,4.86e-04)
+(8000, 0.5) escaped@27(top28,2.07e-04) curve(top28,1.40e-04) curve(top28,1.40e-04)
+(8000, 0.6) curve(top28,1.41e-04) curve(top28,1.40e-04) curve(top28,1.41e-04)
+(8000, 0.75) curve(top28,1.41e-04) curve(top28,1.41e-04) curve(top28,1.41e-04)
+(8000, 0.9) curve(top28,1.42e-04) curve(top28,1.42e-04) escaped@28(top28,1.66e-04)
+(8000, 1.0) plateau(top28,2.50e-04)
+U_j: 19:2.4786e-03 20:1.8969e-03 21:1.3971e-03 22:1.0195e-03 23:7.3785e-04 24:5.2810e-04 25:3.8005e-04 26:2.7239e-04 27:1.9547e-04 28:1.4028e-04 29:1.0047e-04
+U_j to five digits: 19:2.47860e-03 20:1.89686e-03 21:1.39713e-03 22:1.01948e-03 23:7.37846e-04 24:5.28097e-04 25:3.80054e-04 26:2.72386e-04 27:1.95473e-04 28:1.40278e-04 29:1.00473e-04
+-- on-curve octaves (within 5%) of the non-curve-at-top worlds that touched it:
+out/w_L2000_p1.0_b1.txt on [22] top 26 d_top/U-ish 21:9.99e-04 22:9.99e-04 23:9.99e-04 24:9.99e-04 25:1.00e-03 26:1.00e-03
+out/w_L500_p0.9_b1.txt on [20, 21] top 25 d_top/U-ish 19:2.79e-03 20:1.99e-03 21:1.46e-03 22:1.16e-03 23:1.12e-03 24:1.15e-03 25:1.16e-03
+out/w_L8000_p0.3_b1.txt on [20] top 25 d_top/U-ish 19:2.23e-03 20:1.85e-03 21:1.63e-03 22:1.61e-03 23:1.63e-03 24:1.64e-03 25:1.64e-03
+out/w_L8000_p0.3_b2.txt on [20, 21] top 25 d_top/U-ish 19:2.16e-03 20:1.81e-03 21:1.45e-03 22:1.31e-03 23:1.32e-03 24:1.33e-03 25:1.33e-03
+out/w_L8000_p0.3_b3.txt on [20] top 25 d_top/U-ish 19:2.23e-03 20:1.96e-03 21:1.90e-03 22:1.92e-03 23:1.93e-03 24:1.93e-03 25:1.93e-03
+out/w_L8000_p0.4_b1.txt on [22, 23, 24] top 27 d_top/U-ish 21:1.30e-03 22:9.91e-04 23:7.27e-04 24:5.48e-04 25:4.78e-04 26:4.82e-04 27:4.86e-04
+out/w_L8000_p0.5_b1.txt on [23, 24, 25, 26] top 28 d_top/U-ish 22:9.45e-04 23:7.15e-04 24:5.23e-04 25:3.79e-04 26:2.77e-04 27:2.17e-04 28:2.07e-04
+out/w_L8000_p0.9_b3.txt on [25, 26, 27] top 28 d_top/U-ish 24:4.66e-04 25:3.70e-04 26:2.74e-04 27:2.05e-04 28:1.66e-04

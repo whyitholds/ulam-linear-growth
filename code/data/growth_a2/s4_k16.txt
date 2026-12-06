@@ -1,0 +1,44 @@
+world s 4 basis k:16 seed 0 L 16 nbasis 16 reached 7340031 stopped 1 secs 61.0 members 309669
+oct 0 2
+oct 1 2
+oct 2 4
+oct 3 8
+oct 4 5
+oct 5 9
+oct 6 10
+oct 7 18
+oct 8 30
+oct 9 51
+oct 10 65
+oct 11 124
+oct 12 174
+oct 13 323
+oct 14 469
+oct 15 884
+oct 16 1400
+oct 17 4476
+oct 18 2227
+oct 19 17625
+oct 20 46075
+oct 21 94110
+partial_upto 7340031
+rep 4 ints 300 5.253 0 5.253 non 213 5.765 0 5.765 mem 5 4 0 4 allLL 0.0000 pairsLL 0.0000
+rep 5 ints 300 4.923 0.29 4.923 non 213 5.3 0.4085 5.3 mem 9 4 0 4 allLL 0.0000 pairsLL 0.0000
+rep 6 ints 300 5.393 2.083 5.393 non 259 5.614 2.274 5.614 mem 10 4 1 4 allLL 0.1000 pairsLL 0.2500
+rep 7 ints 300 5.423 3.243 5.408 non 262 5.63 3.435 5.588 mem 18 4 1.778 4.167 allLL 0.0000 pairsLL 0.4444
+rep 8 ints 300 5.877 4.047 6.062 non 268 6.101 4.243 6.184 mem 30 4 2.4 4.792 allLL 0.1667 pairsLL 0.6000
+rep 9 ints 300 8.037 6.397 7.848 non 274 8.42 6.745 8 mem 51 4 2.706 6.262 allLL 0.2157 pairsLL 0.6765
+rep 10 ints 300 8.847 7.82 8.609 non 280 9.193 8.175 8.579 mem 65 4 2.846 8.43 allLL 0.2923 pairsLL 0.7115
+rep 11 ints 300 10.24 9.303 10.64 non 281 10.67 9.744 10.63 mem 124 4 3.145 11.04 allLL 0.3871 pairsLL 0.7863
+rep 12 ints 300 12.46 11.82 12.55 non 285 12.91 12.26 12.53 mem 174 4 3.362 12.78 allLL 0.5057 pairsLL 0.8405
+rep 13 ints 300 16.84 16.21 16.71 non 288 17.38 16.73 16.7 mem 300 4 3.337 16.99 allLL 0.5500 pairsLL 0.8342
+rep 14 ints 300 19.97 19.5 21.69 non 293 20.35 19.89 21.66 mem 300 4 3.413 21.9 allLL 0.6033 pairsLL 0.8533
+rep 15 ints 300 27.06 26.63 28.86 non 290 27.85 27.44 28.78 mem 300 4 3.487 29.28 allLL 0.6367 pairsLL 0.8717
+rep 16 ints 300 37.08 36.73 35.86 non 294 37.75 37.4 35.89 mem 300 4 3.403 38.65 allLL 0.5700 pairsLL 0.8508
+rep 17 ints 300 88.64 88.13 88.85 non 289 91.87 91.35 88.65 mem 300 4 3.353 87.62 allLL 0.5433 pairsLL 0.8383
+rep 18 ints 300 121.1 121 115.1 non 299 121.5 121.3 115 mem 300 4 3.503 127.7 allLL 0.6367 pairsLL 0.8758
+rep 19 ints 300 226.3 225.7 212.9 non 294 230.8 230.2 212.7 mem 300 4 3.24 257.5 allLL 0.4500 pairsLL 0.8100
+rep 20 ints 300 740 739.2 742.2 non 286 776 775.3 743.6 mem 300 4 3.227 741.1 allLL 0.4800 pairsLL 0.8067
+rep 21 ints 300 2185 2184 2223 non 283 2316 2315 2234 mem 300 4 3.22 2256 allLL 0.4533 pairsLL 0.8050
+window 2097152 4194304 late_members 94110
+fourier count 94110 window 2097152 4194304 | top line 0.7835 at theta 0.0566465 (irrational-looking) | top residue TV 0.0106 at q=58 empty 0 | ARM line 0.0421 TV 0.0117 at q=64

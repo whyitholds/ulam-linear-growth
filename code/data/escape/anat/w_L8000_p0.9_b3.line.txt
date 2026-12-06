@@ -1,0 +1,2 @@
+w_L8000_p0.9_b3 j=27 K=27457 theta*=0.000116272551 1/theta*=8600.4821 amp=0.3282 quarter-arc share=0.422 | m+P member share at convergents: P=8600:0.001 P=17201:0.000 P=232213:0.000 P=481627:0.000
+w_L8000_p0.9_b3 j=29 K=85495 theta*=0.000116272619 1/theta*=8600.4771 amp=0.5654 quarter-arc share=0.561 | m+P member share at convergents: P=8600:0.001 P=17201:0.001 P=180610:0.001 P=378421:0.000 P=1315873:0.000 P=1694294:0.000 P=3010167:0.000

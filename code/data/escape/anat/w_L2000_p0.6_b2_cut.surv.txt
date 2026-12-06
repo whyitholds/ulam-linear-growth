@@ -1,0 +1,1 @@
+w_L2000_p0.6_b2_cut j=29 K=53939 | band max A=0.0164 z=3.81 @1/theta=2152.5 | global max A=0.0191 z=4.43 @theta=0.424787

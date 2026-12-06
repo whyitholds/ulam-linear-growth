@@ -1,0 +1,44 @@
+world s 1 basis r:2000:0.9 seed 2000000902 L 2000 nbasis 1787 reached 67108864 stopped 0 secs 2.4 members 40949
+oct 0 2
+oct 1 2
+oct 2 3
+oct 3 7
+oct 4 16
+oct 5 28
+oct 6 59
+oct 7 111
+oct 8 227
+oct 9 469
+oct 10 863
+oct 11 5
+oct 12 8
+oct 13 18
+oct 14 42
+oct 15 77
+oct 16 157
+oct 17 300
+oct 18 578
+oct 19 1047
+oct 20 1800
+oct 21 2884
+oct 22 4285
+oct 23 6215
+oct 24 8908
+oct 25 12838
+rep 11 ints 300 378.4 0 378.4 non 300 378.4 0 378.4 mem 5 1 0 2.906 allLL 0.0000 pairsLL 0.0000
+rep 12 ints 300 4.43 0.006667 4.419 non 299 4.441 0.006689 4.424 mem 8 1 0 3.329 allLL 0.0000 pairsLL 0.0000
+rep 13 ints 300 4.32 0.02333 4.226 non 300 4.32 0.02333 4.226 mem 18 1 0 3.737 allLL 0.0000 pairsLL 0.0000
+rep 14 ints 300 4.49 0.05 4.448 non 300 4.49 0.05 4.448 mem 42 1 0 3.99 allLL 0.0000 pairsLL 0.0000
+rep 15 ints 300 4.347 0.1033 4.433 non 299 4.358 0.1037 4.436 mem 77 1 0 4.249 allLL 0.0000 pairsLL 0.0000
+rep 16 ints 300 4.383 0.2167 4.545 non 300 4.383 0.2167 4.545 mem 157 1 0 4.548 allLL 0.0000 pairsLL 0.0000
+rep 17 ints 300 4.697 0.5533 4.636 non 300 4.697 0.5533 4.636 mem 300 1 0.02333 4.623 allLL 0.0233 pairsLL 0.0233
+rep 18 ints 300 4.907 1.007 4.963 non 299 4.92 1.01 4.96 mem 300 1 0.03333 4.977 allLL 0.0333 pairsLL 0.0333
+rep 19 ints 300 5.43 1.873 5.419 non 299 5.445 1.88 5.42 mem 300 1 0.07333 5.439 allLL 0.0733 pairsLL 0.0733
+rep 20 ints 300 6.047 2.987 6.206 non 299 6.064 2.997 6.208 mem 300 1 0.1567 6.198 allLL 0.1567 pairsLL 0.1567
+rep 21 ints 300 7.28 4.837 7.237 non 300 7.28 4.837 7.237 mem 300 1 0.3033 7.19 allLL 0.3033 pairsLL 0.3033
+rep 22 ints 300 8.36 6.57 8.138 non 300 8.36 6.57 8.138 mem 300 1 0.4333 8.128 allLL 0.4333 pairsLL 0.4333
+rep 23 ints 300 9.27 7.847 8.898 non 300 9.27 7.847 8.898 mem 300 1 0.6367 8.898 allLL 0.6367 pairsLL 0.6367
+rep 24 ints 300 9.057 8.093 9.529 non 300 9.057 8.093 9.529 mem 300 1 0.81 9.519 allLL 0.8100 pairsLL 0.8100
+rep 25 ints 300 9.92 9.213 10.06 non 300 9.92 9.213 10.06 mem 300 1 0.8833 10.05 allLL 0.8833 pairsLL 0.8833
+window 8388608 16777216 late_members 6215
+fourier count 6215 window 8388608 16777216 | top line 0.0522 at theta 0.2140508 (irrational-looking) | top residue TV 0.0429 at q=60 empty 0 | ARM line 0.0533 TV 0.0441 at q=58

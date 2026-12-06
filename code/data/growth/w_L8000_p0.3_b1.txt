@@ -1,0 +1,32 @@
+world L 8000 p 0.3 seed 8000000301 basis 2362 reached 102170623 stopped 1 secs 55.0 members 170765
+oct 0 0
+oct 1 0
+oct 2 0
+oct 3 3
+oct 4 6
+oct 5 11
+oct 6 16
+oct 7 34
+oct 8 65
+oct 9 151
+oct 10 304
+oct 11 618
+oct 12 1154
+oct 13 23
+oct 14 41
+oct 15 101
+oct 16 186
+oct 17 361
+oct 18 673
+oct 19 1170
+oct 20 1937
+oct 21 3419
+oct 22 6765
+oct 23 13662
+oct 24 27495
+oct 25 55026
+partial 26 57544
+partial_upto 102170623
+anatomy_octave 33554432 67108864 members 55026
+gaps mean 609.7 median 115 max 8078 cv 2.778 share_lt_0.1mean 0.3058 share_gt_3mean 0.0673 share_le_L 0.9999 (exp: 0.095 0.050)
+parents sampled 2000 basis_parent 890 late_late 1110 bad 0 share_basis 0.4450 mean_b_over_n 0.9871 basis_parent_with_b_prev_member 108 mean_a_over_n_latelate 0.0233

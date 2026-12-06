@@ -1,0 +1,6 @@
+(1) U(1,2): 6 member=True; members in window [2,5] = [2, 3, 4]
+(1) pairs of window members at member n, hypothesis dropped: collision counts {'i': 10, 'ii': 6, 'iii': 9}; with hypothesis kept: 0 pairs
+(4) the list exact for B = 1..r, r = 6..40, to 30(r+1): True
+(4) the list exact for s = 2, L = 9..20: True; density at L = 9: 3/13
+(4) the density at L = 8m-2, m = 4..8: P = 11m-4 and m+1 terms in each of 12 periods from s: True
+FAILURES: []

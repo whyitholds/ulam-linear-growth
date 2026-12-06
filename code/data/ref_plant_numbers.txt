@@ -1,0 +1,36 @@
+TABLE 4 (takes theta0: within 1.5e-5 and strength > 3 x control max; positive density: ratio of the last two doublings > 0.9)
+  tilted opposite zero   takes 12 of 12   positive density 12 of 12
+  tilted towards zero    takes 0 of 12   positive density 4 of 12
+  untilted (a = 0)       takes 0 of 3   positive density 1 of 3
+  OPP: |strongest - theta0| (printed to 5 digits) max 1.0e-05; strength 0.906 .. 0.973; controls (mean and max) 0.018 .. 0.031
+  AT: decreasing 8, ratios of the last two doublings 0.72 0.73 0.73 0.73 0.73 0.73 0.83 0.85
+  AT: positive density 4, at strongest frequencies 0.0013 .. 0.0018
+  untilted: decreasing 2, positive density 1
+AT EACH SEQUENCE'S OWN STRONGEST FREQUENCY (own_cols): the share within 1/3 of the centre (the arc of length one third about it)
+  OPP      0.987 .. 1.000
+  AT       0.371 .. 0.717
+  untilted 0.380 .. 0.526
+  shuffled controls, all rows: 0.343 .. 0.377
+  OPP: middle-third share, all but the lowest (11): 0.880 .. 0.997; their centres 0.455 .. 0.606
+  OPP: the lowest middle-third share 0.214 (t0.3819_a0.9_s-1_b2), centre 0.698
+ARC (last doubling, the arc between the 0.5 and 99.5 per cent quantiles of the phases about their centre c): ||c|| 0.302 .. 0.499; width 0.178 .. 0.322
+  the condition ||centre|| >= 3w/2 about the arc's own midpoint holds in 9 of 12; the others exceed it in width by 0.0008 0.0091 0.0121 (largest 0.0121)
+  the condition ||centre|| >= 3w/2 about the centre c of the phases holds in 11 of 12; the others exceed it in width by 0.0074 (largest 0.0074)
+  narrowest arc: theta0 0.3819 a 0.9 seed 2: width 0.178, from 0.624 to 0.802 about the centre 0.698
+  refined strongest frequency: max |theta* - theta0| = 1.43e-05
+ARC (doubling before, the arc between the 0.5 and 99.5 per cent quantiles of the phases about their centre c): ||c|| 0.306 .. 0.498; width 0.179 .. 0.334
+  the condition ||centre|| >= 3w/2 about the arc's own midpoint holds in 7 of 12; the others exceed it in width by 0.0077 0.0083 0.0091 0.0091 0.0209 (largest 0.0209)
+  the condition ||centre|| >= 3w/2 about the centre c of the phases holds in 8 of 12; the others exceed it in width by 0.0002 0.0027 0.0108 0.0192 (largest 0.0192)
+TABLE 5 (first figure: takes theta0 within 3e-4 with strength > 3 x control max; in brackets: FLAT)
+  L=500  a=0.00: 0 (3 of 3)  a=0.05: 0 (6 of 6)  a=0.10: 0 (6 of 6)  a=0.15: 1 (6 of 6)  a=0.20: 1 (6 of 6)  a=0.30: 4 (6 of 6)  a=0.45: 6 (6 of 6)
+  L=500  median |strongest - theta0| of the 12 that take theta0: 1.02e-04
+  L=2000  a=0.00: 0 (1 of 3)  a=0.05: 0 (5 of 6)  a=0.10: 0 (5 of 6)  a=0.15: 1 (3 of 6)  a=0.20: 2 (3 of 6)  a=0.30: 6 (6 of 6)  a=0.45: 6 (6 of 6)
+  L=2000  median |strongest - theta0| of the 15 that take theta0: 1.30e-05
+  L=8000  a=0.00: 0 (0 of 3)  a=0.05: 0 (0 of 6)  a=0.10: 0 (0 of 6)  a=0.15: 1 (0 of 6)  a=0.20: 6 (5 of 6)  a=0.30: 6 (6 of 6)  a=0.45: 6 (6 of 6)
+  L=8000  median |strongest - theta0| of the 19 that take theta0: 2.69e-06
+  L=8000  on the curve but taking theta0: L8000_t0.2718_a0.15_b1 strength 0.507, L8000_t0.3819_a0.20_b1 strength 0.576
+  mean Re B^(theta0)/|B| of a cell divided by a: -0.660 .. -0.475
+SWEEP, tilted opposite zero (30): FLAT 30; max |strongest - theta0| 3.33e-05; within 1e-5: 17 (locked field: 17); strength 0.903 .. 1.000; controls max 0.0328
+  theta0 = 0.3333: strongest frequencies 0.3333333331 0.3333333331 0.3333333331 (1/3 = 0.3333333333)
+SWEEP, tilted towards zero (30): within 3e-4 of theta0: 0 (nearest 3.70e-04); CURVE 14, OTHER 1, FLAT 15
+SWEEP: eventually periodic with period <= 65536: 0 of 60

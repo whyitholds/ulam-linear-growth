@@ -1,0 +1,19 @@
+U(1,2) to 120 (the first terms of OEIS A002858): [1, 2, 3, 4, 6, 8, 11, 13, 16, 18, 26, 28, 36, 38, 47, 48, 53, 57, 62, 69, 72, 77, 82, 87, 97, 99, 102, 106, 114]
+gate: fast == brute on 4 bases to 500
+exhaustive B∋1 in [1,12] (2048 worlds, N=400): Thm1 fails 0, tight triples 18853; Lemma1 fails 0; Cor3 fails 0
+a=r RED U(1,2) r=4: triples with a=4: [(4, 6, 8)]
+c>maxB RED B={1,2,3,37,38,39}: prefix r = 3 members 30..45: [37, 38, 39, 42, 43]
+B={1..5} members: [1, 2, 3, 4, 5, 8, 10, 14, 16, 20, 23, 27, 29, 35, 38]
+Cor2 U(1,2) to 20000: triples a>=6 with span<5: 0 ; min span (a>=6): 5
+list for B=1..r (r, matches, window counts second half): [(5, False, [0, 1, 2]), (6, True, [2]), (7, True, [2])] ... all r>=6 match: True all windows {2}: True
+B=1..2 equals U(1,2) to 2000: True
+B=1..3 equals U(1,2) to 2000: True
+B=1..4 equals U(1,2) to 2000: True
+seed s=2 r=9: P=13, per-P counts {3}, density 3/13, vs 2/(r+1)=1/5, Cor3 3/11
+seed s=2 r=14: P=18, per-P counts {3}, density 1/6, vs 2/(r+1)=2/15, Cor3 3/16
+seed s=4 r=30: P=40, per-P counts {5}, density 1/8, vs 2/(r+1)=2/31, Cor3 5/34
+seed s=5 r=38: P=51, per-P counts {6}, density 2/17, vs 2/(r+1)=2/39, Cor3 6/43
+seed s=6 r=46: P=62, per-P counts {7}, density 7/62, vs 2/(r+1)=2/47, Cor3 7/52
+seed s=7 r=54: P=73, per-P counts {8}, density 8/73, vs 2/(r+1)=2/55, Cor3 8/61
+seed s=8 r=62: P=84, per-P counts {9}, density 3/28, vs 2/(r+1)=2/63, Cor3 9/70
+(s-1)(r-5)>0 identity check: True

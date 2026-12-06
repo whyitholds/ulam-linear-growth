@@ -1,0 +1,5 @@
+w_L2000_p0.9_b4 j=22 K=4323 d=1.031e-03 | basis_parent 0.587 a/n 0.100 b/n 0.900 bad 0 | r_nonmem mean 8.16 var 6.80 P(r=1)~2.33e-03 | TOP 0.2316 @theta 0.000475  SHUF 0.0610 @0.159128  ratio 3.80
+w_L2000_p0.9_b4 j=23 K=6394 d=7.622e-04 | basis_parent 0.408 a/n 0.132 b/n 0.868 bad 0 | r_nonmem mean 9.02 var 8.75 P(r=1)~1.09e-03 | TOP 0.4258 @theta 0.000475  SHUF 0.0526 @0.386147  ratio 8.10
+w_L2000_p0.9_b4 j=24 K=10582 d=6.307e-04 | basis_parent 0.268 a/n 0.146 b/n 0.854 bad 0 | r_nonmem mean 10.69 var 15.39 P(r=1)~2.44e-04 | TOP 0.7246 @theta 0.000475  SHUF 0.0400 @0.402338  ratio 18.12
+w_L2000_p0.9_b4 j=27 K=85352 d=6.359e-04 | basis_parent 0.257 a/n 0.025 b/n 0.975 bad 0 | r_nonmem mean 46.70 var 2480.21 P(r=1)~2.44e-19 | TOP 0.9090 @theta 0.000475  SHUF 0.0154 @0.496323  ratio 59.18
+w_L2000_p0.9_b4 PERIOD window (343605041,347799345] members 2658: best lag P=69 coincidences 22 share(m+P member | m in first half) 0.0082; top lags 69:22 65235:21 19:20 265038:19 2048:18

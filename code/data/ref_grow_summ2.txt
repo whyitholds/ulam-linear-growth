@@ -1,0 +1,180 @@
+s0_k4            s=0 k:4 top 2^21  d: 2.000e-01 2.000e-01 2.000e-01  alpha_last2 1.000 1.000  rho*sqrtN 250.828  rho*sqrt(N/lnN) 66.4030
+    LL reps of an integer by doubling: 15:952 16:1.76e+03 17:3.87e+03 18:7.19e+03 19:1.46e+04 20:3.26e+04 | of a MEMBER: 15:0 16:0 17:0 18:0 19:0 20:0
+    top rep octave 20: r_int 3.265e+04  E_int 3.171e+04  ratio r/E at NON-members 1.275 (n=242)  at members r=0 E=3.142e+04 ratio 0.0000  share members all-LL 0.000  pairs LL nan
+    count 209715 window 1048576 2097152 | top line 0.9959 at theta 0.2000000 (1/5) | top residue TV 0.8000 at q=30 empty 24 | ARM line 0.0389 TV 0.0071 at q=59
+    world/model by doubling: 12:9.126 13:12.486 14:17.101 15:23.466 16:32.259 17:44.407 18:61.206 19:84.460 20:116.674  | leaves (>10% for good) from 2^6  | model d at 2^21: 1.714e-03  model lam 6.37
+s0_k6            s=0 k:6 top 2^21  d: 1.429e-01 1.429e-01 1.429e-01  alpha_last2 1.000 1.000  rho*sqrtN 179.163  rho*sqrt(N/lnN) 47.4309
+    LL reps of an integer by doubling: 15:438 16:892 17:2.08e+03 18:3.64e+03 19:7.55e+03 20:1.9e+04 | of a MEMBER: 15:0 16:0 17:0 18:0 19:0 20:0
+    top rep octave 20: r_int 1.895e+04  E_int 1.618e+04  ratio r/E at NON-members 1.336 (n=263)  at members r=0 E=1.603e+04 ratio 0.0000  share members all-LL 0.000  pairs LL nan
+    count 149797 window 1048576 2097152 | top line 0.9979 at theta 0.4285715 (3/7) | top residue TV 0.8571 at q=28 empty 24 | ARM line 0.0378 TV 0.0089 at q=59
+    world/model by doubling: 12:6.520 13:8.914 14:12.217 15:16.763 16:23.042 17:31.720 18:43.718 19:60.328 20:83.339  | leaves (>10% for good) from 2^7  | model d at 2^21: 1.714e-03  model lam 6.37
+s0_p06b1         s=0 r:2000:0.6 top 2^26  d: 7.656e-04 7.564e-04 7.659e-04  alpha_last2 0.983 1.018  rho*sqrtN 5.434  rho*sqrt(N/lnN) 1.2904
+    LL reps of an integer by doubling: 20:3.78 21:4.98 22:5.98 23:7.16 24:10.1 25:17.3 | of a MEMBER: 20:0 21:0 22:0 23:0 24:0 25:0
+    top rep octave 25: r_int 18.18  E_int 19.08  ratio r/E at NON-members 0.953 (n=300)  at members r=0 E=18.97 ratio 0.0000  share members all-LL 0.000  pairs LL nan
+    count 6422 window 8388608 16777216 | top line 0.7297 at theta 0.0004218 (irrational-looking) | top residue TV 0.0466 at q=57 empty 0 | ARM line 0.0508 TV 0.0478 at q=64
+    world/model by doubling: 14:0.778 15:0.799 16:0.826 17:0.858 18:0.914 19:0.969 20:1.003 21:1.020 22:1.040  | leaves (>10% for good) from 2^None  | model d at 2^23: 8.909e-04  model lam 7.03
+s0_p06b2         s=0 r:2000:0.6 top 2^26  d: 6.484e-04 4.689e-04 3.380e-04  alpha_last2 0.532 0.528  rho*sqrtN 2.398  rho*sqrt(N/lnN) 0.5693
+    LL reps of an integer by doubling: 20:3.86 21:4.97 22:5.7 23:6.22 24:6.88 25:7.78 | of a MEMBER: 20:0 21:0 22:0 23:0 24:0 25:0
+    top rep octave 25: r_int 8.17  E_int 7.988  ratio r/E at NON-members 1.023 (n=300)  at members r=0 E=7.986 ratio 0.0000  share members all-LL 0.000  pairs LL nan
+    count 5439 window 8388608 16777216 | top line 0.0579 at theta 0.4672787 (irrational-looking) | top residue TV 0.0451 at q=63 empty 0 | ARM line 0.0585 TV 0.0505 at q=62
+    world/model by doubling: 14:0.735 15:0.774 16:0.798 17:0.845 18:0.887 19:0.949 20:1.003 21:1.010 22:1.009  | leaves (>10% for good) from 2^None  | model d at 2^23: 8.904e-04  model lam 7.03
+s0_p09b1         s=0 r:2000:0.9 top 2^26  d: 1.976e-03 1.975e-03 1.975e-03  alpha_last2 1.000 1.000  rho*sqrtN 14.014  rho*sqrt(N/lnN) 3.3277
+    LL reps of an integer by doubling: 20:2.87 21:9.44 22:9.58 23:61.2 24:17.8 25:20.7 | of a MEMBER: 20:0 21:0 22:0 23:0 24:0 25:0
+    top rep octave 25: r_int 24.22  E_int 100.6  ratio r/E at NON-members 0.242 (n=298)  at members r=0 E=101.6 ratio 0.0000  share members all-LL 0.000  pairs LL nan
+    count 16572 window 8388608 16777216 | top line 0.9969 at theta 0.0004938 (irrational-looking) | top residue TV 0.8519 at q=54 empty 46 | ARM line 0.0459 TV 0.0258 at q=59
+    world/model by doubling: 14:0.623 15:0.633 16:0.655 17:0.710 18:0.791 19:0.953 20:1.222 21:1.636 22:2.232  | leaves (>10% for good) from 2^20  | model d at 2^23: 8.847e-04  model lam 7.03
+s0_p09b2         s=0 r:2000:0.9 top 2^26  d: 1.952e-03 1.952e-03 1.952e-03  alpha_last2 1.000 1.000  rho*sqrtN 13.851  rho*sqrt(N/lnN) 3.2891
+    LL reps of an integer by doubling: 20:1.08 21:0.0767 22:18.9 23:0.03 24:54.7 25:0.0667 | of a MEMBER: 20:0 21:0 22:0 23:0 24:0 25:0
+    top rep octave 25: r_int 3.51  E_int 98.29  ratio r/E at NON-members 0.036 (n=300)  at members r=0 E=99.28 ratio 0.0000  share members all-LL 0.000  pairs LL nan
+    count 16377 window 8388608 16777216 | top line 0.9998 at theta 0.3475205 (irrational-looking) | top residue TV 0.6154 at q=26 empty 16 | ARM line 0.0456 TV 0.0299 at q=59
+    world/model by doubling: 14:0.580 15:0.629 16:0.651 17:0.696 18:0.782 19:0.940 20:1.206 21:1.616 22:2.206  | leaves (>10% for good) from 2^20  | model d at 2^23: 8.849e-04  model lam 7.03
+s1_L8000p04b1    s=1 r:8000:0.4 top 2^26  d: 7.273e-04 5.481e-04 4.780e-04  alpha_last2 0.592 0.803  rho*sqrtN 3.391  rho*sqrt(N/lnN) 0.8052
+    LL reps of an integer by doubling: 20:2.56 21:4.22 22:5.64 23:7.11 24:8.53 25:10.3 | of a MEMBER: 20:0.26 21:0.337 22:0.56 23:0.7 24:0.817 25:0.787
+    top rep octave 25: r_int 11.84  E_int 12.07  ratio r/E at NON-members 0.981 (n=300)  at members r=1 E=12.07 ratio 0.0829  share members all-LL 0.787  pairs LL 0.787
+    count 6101 window 8388608 16777216 | top line 0.2473 at theta 0.0001103 (irrational-looking) | top residue TV 0.0428 at q=59 empty 0 | ARM line 0.0547 TV 0.0473 at q=59
+    world/model by doubling: 14:0.910 15:0.859 16:0.870 17:0.881 18:0.895 19:0.925 20:0.953 21:0.984 22:1.005  | leaves (>10% for good) from 2^None  | model d at 2^23: 9.857e-04  model lam 9.14
+s1_a2000         s=1 a:2000 top 2^26  d: 9.995e-04 9.995e-04 9.995e-04  alpha_last2 1.000 1.000  rho*sqrtN 7.091  rho*sqrt(N/lnN) 1.6838
+    LL reps of an integer by doubling: 20:0 21:0 22:12.9 23:0 24:45.8 25:146 | of a MEMBER: 20:0 21:0 22:0 23:0 24:0 25:0
+    top rep octave 25: r_int 148.3  E_int 27.4  ratio r/E at NON-members 5.412 (n=300)  at members r=1 E=27.11 ratio 0.0369  share members all-LL 0.000  pairs LL 0.000
+    count 8384 window 8388608 16777216 | top line 0.9999 at theta 0.0029985 (irrational-looking) | top residue TV 0.9310 at q=58 empty 54 | ARM line 0.0451 TV 0.0398 at q=64
+    world/model by doubling: 14:0.262 15:0.266 16:0.285 17:0.306 18:0.344 19:0.417 20:0.540 21:0.727 22:0.997  | leaves (>10% for good) from 2^None  | model d at 2^23: 1.003e-03  model lam 9.12
+s1_k6            s=1 k:6 top 2^20  d: 2.857e-01 2.857e-01 2.857e-01  alpha_last2 1.000 1.000  rho*sqrtN 253.375  rho*sqrt(N/lnN) 68.7685
+    LL reps of an integer by doubling: 14:968 15:2.03e+03 16:4.34e+03 17:8.4e+03 18:1.77e+04 19:3.32e+04 | of a MEMBER: 14:0 15:0 16:0 17:0 18:0 19:0
+    top rep octave 19: r_int 3.319e+04  E_int 3.22e+04  ratio r/E at NON-members 1.525 (n=204)  at members r=1 E=3.206e+04 ratio 0.0000  share members all-LL 0.000  pairs LL 0.000
+    count 149797 window 524288 1048576 | top line 0.8991 at theta 0.1428571 (1/7) | top residue TV 0.7143 at q=28 empty 20 | ARM line 0.0379 TV 0.0085 at q=58
+    world/model by doubling: 11:8.110 12:11.117 13:15.275 14:21.011 15:28.950 16:39.946 17:55.181 18:76.312 19:105.642  | leaves (>10% for good) from 2^6  | model d at 2^20: 2.705e-03  model lam 8.00
+s1_p03b2         s=1 r:2000:0.3 top 2^24  d: 9.777e-03 9.758e-03 9.777e-03  alpha_last2 0.997 1.003  rho*sqrtN 34.680  rho*sqrt(N/lnN) 8.5772
+    LL reps of an integer by doubling: 18:16.3 19:36.1 20:81.2 21:169 22:273 23:690 | of a MEMBER: 18:0.133 19:0.177 20:0.183 21:0.15 22:0.16 23:0.137
+    top rep octave 23: r_int 695.9  E_int 614.2  ratio r/E at NON-members 1.143 (n=297)  at members r=1 E=605 ratio 0.0017  share members all-LL 0.137  pairs LL 0.137
+    count 82012 window 8388608 16777216 | top line 0.9057 at theta 0.0004406 (irrational-looking) | top residue TV 0.0122 at q=54 empty 0 | ARM line 0.0427 TV 0.0121 at q=59
+    world/model by doubling: 14:1.007 15:1.087 16:1.128 17:1.080 18:1.098 19:1.096 20:1.099 21:1.100 22:1.096  | leaves (>10% for good) from 2^None  | model d at 2^23: 8.906e-03  model lam 254.23
+s1_p06b1         s=1 r:2000:0.6 top 2^26  d: 3.918e-03 3.917e-03 3.918e-03  alpha_last2 1.000 1.000  rho*sqrtN 27.796  rho*sqrt(N/lnN) 6.6005
+    LL reps of an integer by doubling: 20:11.6 21:25.9 22:42.1 23:86.5 24:184 25:358 | of a MEMBER: 20:0.237 21:0.24 22:0.27 23:0.27 24:0.223 25:0.217
+    top rep octave 25: r_int 362  E_int 393.3  ratio r/E at NON-members 0.926 (n=298)  at members r=1 E=390.5 ratio 0.0026  share members all-LL 0.217  pairs LL 0.217
+    count 32863 window 8388608 16777216 | top line 0.8924 at theta 0.0004365 (irrational-looking) | top residue TV 0.0208 at q=64 empty 0 | ARM line 0.0435 TV 0.0206 at q=63
+    world/model by doubling: 14:0.809 15:0.844 16:0.863 17:0.946 18:1.101 19:1.297 20:1.339 21:1.326 22:1.323  | leaves (>10% for good) from 2^18  | model d at 2^23: 2.959e-03  model lam 32.79
+s1_p06b2         s=1 r:2000:0.6 top 2^26  d: 7.377e-04 5.257e-04 3.799e-04  alpha_last2 0.511 0.532  rho*sqrtN 2.696  rho*sqrt(N/lnN) 0.6401
+    LL reps of an integer by doubling: 20:5.47 21:6.72 22:7.89 23:8.37 24:9.2 25:9.96 | of a MEMBER: 20:0.573 21:0.683 22:0.72 23:0.877 24:0.923 25:0.94
+    top rep octave 25: r_int 10.4  E_int 10.21  ratio r/E at NON-members 1.019 (n=300)  at members r=1 E=10.2 ratio 0.0980  share members all-LL 0.940  pairs LL 0.940
+    count 6188 window 8388608 16777216 | top line 0.0552 at theta 0.0544277 (irrational-looking) | top residue TV 0.0469 at q=63 empty 0 | ARM line 0.0515 TV 0.0423 at q=62
+    world/model by doubling: 14:0.820 15:0.799 16:0.822 17:0.878 18:0.939 19:0.990 20:1.008 21:1.007 22:1.010  | leaves (>10% for good) from 2^None  | model d at 2^23: 1.010e-03  model lam 9.11
+s1_p09b1         s=1 r:2000:0.9 top 2^26  d: 7.404e-04 5.323e-04 3.818e-04  alpha_last2 0.524 0.521  rho*sqrtN 2.709  rho*sqrt(N/lnN) 0.6433
+    LL reps of an integer by doubling: 20:3.17 21:4.72 22:5.97 23:7.38 24:8.58 25:8.93 | of a MEMBER: 20:0.107 21:0.207 22:0.39 23:0.577 24:0.797 25:0.863
+    top rep octave 25: r_int 9.633  E_int 10.05  ratio r/E at NON-members 0.964 (n=298)  at members r=1 E=10.04 ratio 0.0996  share members all-LL 0.863  pairs LL 0.863
+    count 6211 window 8388608 16777216 | top line 0.0623 at theta 0.0014302 (irrational-looking) | top residue TV 0.0415 at q=58 empty 0 | ARM line 0.0518 TV 0.0484 at q=62
+    world/model by doubling: 14:0.570 15:0.582 16:0.621 17:0.643 18:0.703 19:0.807 20:0.912 21:0.984 22:1.019  | leaves (>10% for good) from 2^None  | model d at 2^23: 1.005e-03  model lam 9.12
+s1_p09b2         s=1 r:2000:0.9 top 2^26  d: 7.409e-04 5.310e-04 3.826e-04  alpha_last2 0.519 0.527  rho*sqrtN 2.714  rho*sqrt(N/lnN) 0.6446
+    LL reps of an integer by doubling: 20:2.99 21:4.84 22:6.57 23:7.85 24:8.09 25:9.21 | of a MEMBER: 20:0.157 21:0.303 22:0.433 23:0.637 24:0.81 25:0.883
+    top rep octave 25: r_int 9.92  E_int 10.06  ratio r/E at NON-members 0.986 (n=300)  at members r=1 E=10.05 ratio 0.0995  share members all-LL 0.883  pairs LL 0.883
+    count 6215 window 8388608 16777216 | top line 0.0522 at theta 0.2140508 (irrational-looking) | top residue TV 0.0429 at q=60 empty 0 | ARM line 0.0533 TV 0.0441 at q=58
+    world/model by doubling: 14:0.625 15:0.586 16:0.626 17:0.651 18:0.723 19:0.812 20:0.917 21:0.996 22:1.017  | leaves (>10% for good) from 2^None  | model d at 2^23: 1.005e-03  model lam 9.12
+s2_k4            s=2 k:4 top 2^22  d: 5.183e-02 5.144e-02 5.154e-02  alpha_last2 0.989 1.003  rho*sqrtN 91.409  rho*sqrt(N/lnN) 23.6320
+    LL reps of an integer by doubling: 16:142 17:291 18:630 19:1.07e+03 20:2.28e+03 21:4.15e+03 | of a MEMBER: 16:1.57 17:1.64 18:1.58 19:1.6 20:1.55 21:1.58
+    top rep octave 21: r_int 4146  E_int 4149  ratio r/E at NON-members 1.056 (n=283)  at members r=2 E=4197 ratio 0.0005  share members all-LL 0.607  pairs LL 0.788
+    count 108083 window 2097152 4194304 | top line 0.7793 at theta 0.2866288 (irrational-looking) | top residue TV 0.0089 at q=59 empty 0 | ARM line 0.0414 TV 0.0108 at q=62
+    model: the recursion from this basis DIES (expected members per octave above 2^10: 0.0e+00 0.0e+00 0.0e+00 0.0e+00)
+s2_k6            s=2 k:6 top 2^22  d: 5.183e-02 5.144e-02 5.154e-02  alpha_last2 0.989 1.003  rho*sqrtN 91.409  rho*sqrt(N/lnN) 23.6320
+    LL reps of an integer by doubling: 16:142 17:291 18:630 19:1.07e+03 20:2.28e+03 21:4.15e+03 | of a MEMBER: 16:1.55 17:1.6 18:1.54 19:1.57 20:1.5 21:1.54
+    top rep octave 21: r_int 4146  E_int 4149  ratio r/E at NON-members 1.056 (n=283)  at members r=2 E=4197 ratio 0.0005  share members all-LL 0.577  pairs LL 0.770
+    count 108083 window 2097152 4194304 | top line 0.7793 at theta 0.2866288 (irrational-looking) | top residue TV 0.0089 at q=59 empty 0 | ARM line 0.0414 TV 0.0108 at q=62
+    world/model by doubling: 13:2.758 14:3.459 15:4.558 16:6.744 17:9.042 18:12.760 19:17.491 20:24.096 21:33.534  | leaves (>10% for good) from 2^9  | model d at 2^22: 1.537e-03  model lam 10.49
+s2_p06b1         s=2 r:2000:0.6 top 2^25  d: 5.302e-03 5.309e-03 5.298e-03  alpha_last2 1.002 0.997  rho*sqrtN 26.579  rho*sqrt(N/lnN) 6.4386
+    LL reps of an integer by doubling: 19:11.3 20:23 21:43.9 22:86.4 23:171 24:390 | of a MEMBER: 19:0.41 20:0.363 21:0.35 22:0.403 23:0.427 24:0.343
+    top rep octave 24: r_int 396.7  E_int 360.2  ratio r/E at NON-members 1.112 (n=297)  at members r=2 E=360.2 ratio 0.0056  share members all-LL 0.043  pairs LL 0.172
+    count 44534 window 8388608 16777216 | top line 0.8770 at theta 0.0004324 (irrational-looking) | top residue TV 0.0187 at q=62 empty 0 | ARM line 0.0419 TV 0.0175 at q=62
+    world/model by doubling: 14:0.843 15:0.875 16:0.939 17:0.963 18:1.015 19:1.004 20:0.996 21:0.997 22:0.994  | leaves (>10% for good) from 2^None  | model d at 2^23: 5.335e-03  model lam 96.20
+s2_p06b2         s=2 r:2000:0.6 top 2^26  d: 4.519e-03 4.527e-03 4.532e-03  alpha_last2 1.002 1.002  rho*sqrtN 32.151  rho*sqrt(N/lnN) 7.6347
+    LL reps of an integer by doubling: 20:17.9 21:27.5 22:68.3 23:140 24:280 25:566 | of a MEMBER: 20:0.56 21:0.503 22:0.547 23:0.567 24:0.587 25:0.58
+    top rep octave 25: r_int 571.8  E_int 516.4  ratio r/E at NON-members 1.111 (n=299)  at members r=2 E=519.9 ratio 0.0038  share members all-LL 0.087  pairs LL 0.290
+    count 37908 window 8388608 16777216 | top line 0.9128 at theta 0.0004557 (irrational-looking) | top residue TV 0.0180 at q=63 empty 0 | ARM line 0.0440 TV 0.0187 at q=62
+    world/model by doubling: 14:0.835 15:0.840 16:0.872 17:0.963 18:1.165 19:1.551 20:2.131 21:2.947 22:4.087  | leaves (>10% for good) from 2^18  | model d at 2^23: 1.102e-03  model lam 10.90
+s2_p09b1         s=2 r:2000:0.9 top 2^26  d: 8.004e-04 5.760e-04 4.136e-04  alpha_last2 0.525 0.522  rho*sqrtN 2.934  rho*sqrt(N/lnN) 0.6967
+    LL reps of an integer by doubling: 20:4.49 21:6.3 22:8.25 23:9.6 24:10.2 25:11.4 | of a MEMBER: 20:0.347 21:0.803 22:1.08 23:1.41 24:1.64 25:1.79
+    top rep octave 25: r_int 12.13  E_int 11.95  ratio r/E at NON-members 1.018 (n=299)  at members r=2 E=11.95 ratio 0.1674  share members all-LL 0.793  pairs LL 0.893
+    count 6714 window 8388608 16777216 | top line 0.0757 at theta 0.0004506 (irrational-looking) | top residue TV 0.0493 at q=62 empty 0 | ARM line 0.0488 TV 0.0404 at q=64
+    world/model by doubling: 14:0.652 15:0.624 16:0.660 17:0.690 18:0.764 19:0.872 20:0.966 21:1.007 22:1.019  | leaves (>10% for good) from 2^None  | model d at 2^23: 1.097e-03  model lam 10.90
+s2_p09b2         s=2 r:2000:0.9 top 2^26  d: 8.030e-04 5.767e-04 4.129e-04  alpha_last2 0.523 0.518  rho*sqrtN 2.930  rho*sqrt(N/lnN) 0.6957
+    LL reps of an integer by doubling: 20:4.53 21:6.6 22:8.15 23:9.16 24:10.2 25:11.5 | of a MEMBER: 20:0.427 21:0.73 22:1.12 23:1.45 24:1.66 25:1.79
+    top rep octave 25: r_int 12.16  E_int 11.97  ratio r/E at NON-members 1.016 (n=300)  at members r=2 E=11.97 ratio 0.1671  share members all-LL 0.803  pairs LL 0.897
+    count 6736 window 8388608 16777216 | top line 0.0521 at theta 0.0003764 (irrational-looking) | top residue TV 0.0439 at q=59 empty 0 | ARM line 0.0526 TV 0.0481 at q=64
+    world/model by doubling: 14:0.634 15:0.627 16:0.673 17:0.707 18:0.784 19:0.879 20:0.964 21:1.013 22:1.011  | leaves (>10% for good) from 2^None  | model d at 2^23: 1.097e-03  model lam 10.90
+s3_k4            DIES: members 4, basis 4
+s3_k5            DIES: members 5, basis 5
+s3_k6            s=3 k:6 top 2^22  d: 6.370e-02 6.432e-02 6.399e-02  alpha_last2 1.014 0.993  rho*sqrtN 113.498  rho*sqrt(N/lnN) 29.3426
+    LL reps of an integer by doubling: 16:206 17:435 18:827 19:1.67e+03 20:3.21e+03 21:7.06e+03 | of a MEMBER: 16:2.8 17:2.79 18:2.81 19:2.82 20:2.79 21:2.81
+    top rep octave 21: r_int 7062  E_int 6394  ratio r/E at NON-members 1.154 (n=286)  at members r=3 E=6457 ratio 0.0005  share members all-LL 0.823  pairs LL 0.937
+    count 134201 window 2097152 4194304 | top line 0.8602 at theta 0.4477581 (irrational-looking) | top residue TV 0.0086 at q=52 empty 0 | ARM line 0.0394 TV 0.0090 at q=58
+    model: the recursion from this basis DIES (expected members per octave above 2^10: 0.0e+00 0.0e+00 0.0e+00 0.0e+00)
+s3_k8            s=3 k:8 top 2^22  d: 6.370e-02 6.432e-02 6.399e-02  alpha_last2 1.014 0.993  rho*sqrtN 113.498  rho*sqrt(N/lnN) 29.3426
+    LL reps of an integer by doubling: 16:205 17:435 18:827 19:1.67e+03 20:3.21e+03 21:7.06e+03 | of a MEMBER: 16:2.69 17:2.68 18:2.74 19:2.72 20:2.7 21:2.71
+    top rep octave 21: r_int 7062  E_int 6394  ratio r/E at NON-members 1.154 (n=286)  at members r=3 E=6457 ratio 0.0005  share members all-LL 0.727  pairs LL 0.904
+    count 134201 window 2097152 4194304 | top line 0.8602 at theta 0.4477581 (irrational-looking) | top residue TV 0.0086 at q=52 empty 0 | ARM line 0.0394 TV 0.0090 at q=58
+    model: the recursion from this basis DIES (expected members per octave above 2^10: 0.0e+00 0.0e+00 0.0e+00 0.0e+00)
+s3_p06b1         s=3 r:2000:0.6 top 2^25  d: 6.519e-03 6.522e-03 6.531e-03  alpha_last2 1.001 1.002  rho*sqrtN 32.761  rho*sqrt(N/lnN) 7.9361
+    LL reps of an integer by doubling: 19:17.2 20:34.2 21:66.3 22:140 23:309 24:521 | of a MEMBER: 19:0.487 20:0.5 21:0.63 22:0.523 23:0.543 24:0.613
+    top rep octave 24: r_int 528.4  E_int 543.1  ratio r/E at NON-members 0.988 (n=295)  at members r=3 E=543.4 ratio 0.0055  share members all-LL 0.030  pairs LL 0.204
+    count 54711 window 8388608 16777216 | top line 0.8923 at theta 0.0004339 (irrational-looking) | top residue TV 0.0161 at q=63 empty 0 | ARM line 0.0439 TV 0.0155 at q=59
+    world/model by doubling: 13:0.847 14:0.879 15:0.894 16:0.959 17:0.967 18:0.984 19:0.976 20:0.977 21:0.973  | leaves (>10% for good) from 2^None  | model d at 2^22: 6.719e-03  model lam 79.25
+s3_p06b2         s=3 r:2000:0.6 top 2^25  d: 5.472e-03 5.482e-03 5.484e-03  alpha_last2 1.002 1.001  rho*sqrtN 27.512  rho*sqrt(N/lnN) 6.6647
+    LL reps of an integer by doubling: 19:12.1 20:24.5 21:52.4 22:91.8 23:200 24:423 | of a MEMBER: 19:0.693 20:0.823 21:0.74 22:0.743 23:0.84 24:0.867
+    top rep octave 24: r_int 429.5  E_int 385.4  ratio r/E at NON-members 1.120 (n=298)  at members r=3 E=384.6 ratio 0.0078  share members all-LL 0.017  pairs LL 0.289
+    count 45984 window 8388608 16777216 | top line 0.8983 at theta 0.0004520 (irrational-looking) | top residue TV 0.0150 at q=58 empty 0 | ARM line 0.0429 TV 0.0168 at q=64
+    world/model by doubling: 13:0.798 14:0.873 15:0.860 16:0.930 17:1.035 18:1.306 19:1.758 20:2.419 21:3.353  | leaves (>10% for good) from 2^18  | model d at 2^22: 1.636e-03  model lam 12.11
+s3_p09b1         s=3 r:2000:0.9 top 2^26  d: 1.424e-03 1.430e-03 1.433e-03  alpha_last2 1.006 1.003  rho*sqrtN 10.164  rho*sqrt(N/lnN) 2.4137
+    LL reps of an integer by doubling: 20:5.89 21:8.15 22:10.2 23:16.7 24:29 25:49.2 | of a MEMBER: 20:0.78 21:1.29 22:1.79 23:1.9 24:1.91 25:1.91
+    top rep octave 25: r_int 51.78  E_int 57.67  ratio r/E at NON-members 0.900 (n=299)  at members r=3 E=58.21 ratio 0.0515  share members all-LL 0.227  pairs LL 0.638
+    count 11943 window 8388608 16777216 | top line 0.8928 at theta 0.0004508 (irrational-looking) | top residue TV 0.0303 at q=49 empty 0 | ARM line 0.0483 TV 0.0344 at q=59
+    world/model by doubling: 13:0.555 14:0.676 15:0.669 16:0.698 17:0.744 18:0.816 19:0.922 20:0.984 21:1.041  | leaves (>10% for good) from 2^None  | model d at 2^22: 1.625e-03  model lam 12.12
+s3_p09b2         DIES: members 1789, basis 1787
+s4_k10           s=4 k:10 top 2^26  d: 0.000e+00 0.000e+00 0.000e+00  alpha_last2 nan nan  rho*sqrtN 0.000  rho*sqrt(N/lnN) 0.0000
+    LL reps of an integer by doubling: 20:0 21:0 22:0 23:0 24:0 25:0 | of a MEMBER: 20:nan 21:nan 22:nan 23:nan 24:nan 25:nan
+    top rep octave 25: r_int 0  E_int 0  ratio r/E at NON-members nan (n=300)  at members r=nan E=nan ratio nan  share members all-LL nan  pairs LL nan
+    count 0 window 8388608 16777216 | top line nan at theta 0.0000010 (irrational-looking) | top residue TV nan at q=2 empty 0 | ARM line nan TV nan at q=2
+s4_k11           s=4 k:11 top 2^26  d: 0.000e+00 0.000e+00 0.000e+00  alpha_last2 nan nan  rho*sqrtN 0.000  rho*sqrt(N/lnN) 0.0000
+    LL reps of an integer by doubling: 20:0 21:0 22:0 23:0 24:0 25:0 | of a MEMBER: 20:nan 21:nan 22:nan 23:nan 24:nan 25:nan
+    top rep octave 25: r_int 0  E_int 0  ratio r/E at NON-members nan (n=300)  at members r=nan E=nan ratio nan  share members all-LL nan  pairs LL nan
+    count 0 window 8388608 16777216 | top line nan at theta 0.0000010 (irrational-looking) | top residue TV nan at q=2 empty 0 | ARM line nan TV nan at q=2
+s4_k12           s=4 k:12 top 2^22  d: 4.948e-02 4.969e-02 4.972e-02  alpha_last2 1.006 1.001  rho*sqrtN 88.178  rho*sqrt(N/lnN) 22.7967
+    LL reps of an integer by doubling: 16:138 17:236 18:437 19:984 20:2.1e+03 21:4.05e+03 | of a MEMBER: 16:3.52 17:3.53 18:3.56 19:3.56 20:3.56 21:3.53
+    top rep octave 21: r_int 4048  E_int 3852  ratio r/E at NON-members 1.130 (n=280)  at members r=4 E=3890 ratio 0.0010  share members all-LL 0.603  pairs LL 0.882
+    count 104263 window 2097152 4194304 | top line 0.8663 at theta 0.4697144 (irrational-looking) | top residue TV 0.0108 at q=50 empty 0 | ARM line 0.0418 TV 0.0108 at q=62
+    model: the recursion from this basis DIES (expected members per octave above 2^10: 0.0e+00 0.0e+00 0.0e+00 0.0e+00)
+s4_k14           s=4 k:14 top 2^26  d: 0.000e+00 0.000e+00 0.000e+00  alpha_last2 nan nan  rho*sqrtN 0.000  rho*sqrt(N/lnN) 0.0000
+    LL reps of an integer by doubling: 20:0 21:0 22:0 23:0 24:0 25:0 | of a MEMBER: 20:nan 21:nan 22:nan 23:nan 24:nan 25:nan
+    top rep octave 25: r_int 0  E_int 0  ratio r/E at NON-members nan (n=300)  at members r=nan E=nan ratio nan  share members all-LL nan  pairs LL nan
+    count 0 window 8388608 16777216 | top line nan at theta 0.0000010 (irrational-looking) | top residue TV nan at q=2 empty 0 | ARM line nan TV nan at q=2
+s4_k16           s=4 k:16 top 2^22  d: 3.362e-02 4.394e-02 4.488e-02  alpha_last2 1.386 1.030  rho*sqrtN 79.591  rho*sqrt(N/lnN) 20.5768
+    LL reps of an integer by doubling: 16:36.7 17:88.1 18:121 19:226 20:739 21:2.18e+03 | of a MEMBER: 16:3.4 17:3.35 18:3.5 19:3.24 20:3.23 21:3.22
+    top rep octave 21: r_int 2185  E_int 2223  ratio r/E at NON-members 1.037 (n=283)  at members r=4 E=2256 ratio 0.0018  share members all-LL 0.453  pairs LL 0.805
+    count 94110 window 2097152 4194304 | top line 0.7835 at theta 0.0566465 (irrational-looking) | top residue TV 0.0106 at q=58 empty 0 | ARM line 0.0421 TV 0.0117 at q=64
+    model: the recursion from this basis DIES (expected members per octave above 2^10: 0.0e+00 0.0e+00 0.0e+00 0.0e+00)
+s4_k6            DIES: members 6, basis 6
+s4_k7            DIES: members 7, basis 7
+s4_k8            s=4 k:8 top 2^26  d: 0.000e+00 0.000e+00 0.000e+00  alpha_last2 nan nan  rho*sqrtN 0.000  rho*sqrt(N/lnN) 0.0000
+    LL reps of an integer by doubling: 20:0 21:0 22:0 23:0 24:0 25:0 | of a MEMBER: 20:nan 21:nan 22:nan 23:nan 24:nan 25:nan
+    top rep octave 25: r_int 0  E_int 0  ratio r/E at NON-members nan (n=300)  at members r=nan E=nan ratio nan  share members all-LL nan  pairs LL nan
+    count 0 window 8388608 16777216 | top line nan at theta 0.0000010 (irrational-looking) | top residue TV nan at q=2 empty 0 | ARM line nan TV nan at q=2
+s4_k9            s=4 k:9 top 2^26  d: 0.000e+00 0.000e+00 0.000e+00  alpha_last2 nan nan  rho*sqrtN 0.000  rho*sqrt(N/lnN) 0.0000
+    LL reps of an integer by doubling: 20:0 21:0 22:0 23:0 24:0 25:0 | of a MEMBER: 20:nan 21:nan 22:nan 23:nan 24:nan 25:nan
+    top rep octave 25: r_int 0  E_int 0  ratio r/E at NON-members nan (n=300)  at members r=nan E=nan ratio nan  share members all-LL nan  pairs LL nan
+    count 0 window 8388608 16777216 | top line nan at theta 0.0000010 (irrational-looking) | top residue TV nan at q=2 empty 0 | ARM line nan TV nan at q=2
+s4_p06b1         s=4 r:2000:0.6 top 2^24  d: 7.558e-03 7.565e-03 7.557e-03  alpha_last2 1.001 0.999  rho*sqrtN 26.806  rho*sqrt(N/lnN) 6.6298
+    LL reps of an integer by doubling: 18:11.1 19:18.9 20:40.9 21:86.9 22:173 23:303 | of a MEMBER: 18:0.63 19:0.603 20:0.75 21:0.817 22:0.72 23:0.767
+    top rep octave 23: r_int 312.1  E_int 366.3  ratio r/E at NON-members 0.861 (n=297)  at members r=4 E=368.2 ratio 0.0109  share members all-LL 0.003  pairs LL 0.192
+    count 63391 window 8388608 16777216 | top line 0.8866 at theta 0.0004373 (irrational-looking) | top residue TV 0.0139 at q=59 empty 0 | ARM line 0.0441 TV 0.0139 at q=59
+    world/model by doubling: 13:0.884 14:0.829 15:0.948 16:0.936 17:0.985 18:0.962 19:0.959 20:0.956 21:0.958  | leaves (>10% for good) from 2^None  | model d at 2^22: 7.890e-03  model lam 107.50
+s4_p06b2         s=4 r:2000:0.6 top 2^24  d: 5.047e-03 5.053e-03 5.039e-03  alpha_last2 1.002 0.996  rho*sqrtN 17.876  rho*sqrt(N/lnN) 4.4211
+    LL reps of an integer by doubling: 18:6.41 19:11.1 20:23.5 21:45.1 22:84.2 23:155 | of a MEMBER: 18:1.45 19:1.52 20:1.68 21:1.75 22:1.71 23:1.71
+    top rep octave 23: r_int 161  E_int 165.2  ratio r/E at NON-members 0.982 (n=298)  at members r=4 E=167.5 ratio 0.0239  share members all-LL 0.030  pairs LL 0.427
+    count 42273 window 8388608 16777216 | top line 0.8956 at theta 0.0004550 (irrational-looking) | top residue TV 0.0153 at q=56 empty 0 | ARM line 0.0438 TV 0.0188 at q=60
+    world/model by doubling: 13:0.814 14:0.858 15:0.864 16:0.908 17:0.975 18:1.124 19:1.346 20:1.393 21:1.382  | leaves (>10% for good) from 2^18  | model d at 2^22: 3.652e-03  model lam 29.15
+s4_p09b1         s=4 r:2000:0.9 top 2^26  d: 2.717e-03 2.724e-03 2.729e-03  alpha_last2 1.004 1.002  rho*sqrtN 19.359  rho*sqrt(N/lnN) 4.5970
+    LL reps of an integer by doubling: 20:7.78 21:12.9 22:24.8 23:53.8 24:93 25:219 | of a MEMBER: 20:1.3 21:1.44 22:1.49 23:1.34 24:1.48 25:1.49
+    top rep octave 25: r_int 224.2  E_int 190.7  ratio r/E at NON-members 1.176 (n=300)  at members r=4 E=192.7 ratio 0.0208  share members all-LL 0.017  pairs LL 0.372
+    count 22795 window 8388608 16777216 | top line 0.8694 at theta 0.0024250 (irrational-looking) | top residue TV 0.0252 at q=60 empty 0 | ARM line 0.0434 TV 0.0243 at q=57
+    world/model by doubling: 13:0.604 14:0.671 15:0.684 16:0.726 17:0.780 18:0.860 19:0.971 20:1.115 21:1.533  | leaves (>10% for good) from 2^20  | model d at 2^22: 1.723e-03  model lam 13.64
+s4_p09b2         s=4 r:2000:0.9 top 2^26  d: 2.031e-03 2.041e-03 2.041e-03  alpha_last2 1.007 1.000  rho*sqrtN 14.477  rho*sqrt(N/lnN) 3.4377
+    LL reps of an integer by doubling: 20:7.54 21:10.9 22:16.5 23:28.5 24:58.4 25:106 | of a MEMBER: 20:1.43 21:2.16 22:2.33 23:2.3 24:2.33 25:2.31
+    top rep octave 25: r_int 109.3  E_int 110.5  ratio r/E at NON-members 0.995 (n=298)  at members r=4 E=111.6 ratio 0.0358  share members all-LL 0.123  pairs LL 0.578
+    count 17041 window 8388608 16777216 | top line 0.8494 at theta 0.0009311 (irrational-looking) | top residue TV 0.0267 at q=62 empty 0 | ARM line 0.0470 TV 0.0308 at q=55
+    world/model by doubling: 13:0.614 14:0.665 15:0.715 16:0.736 17:0.789 18:0.870 19:0.955 20:1.021 21:1.168  | leaves (>10% for good) from 2^21  | model d at 2^22: 1.724e-03  model lam 13.64

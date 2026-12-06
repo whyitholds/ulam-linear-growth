@@ -1,0 +1,2 @@
+  small initial sets under the rules exactly s, s = 2, 3, 4: {1..4} (s = 2), {1..6} (s = 3), {1..12} and {1..16} (s = 4): s2_k4 0.7793 at 0.2866288; s3_k6 0.8602 at 0.4477581; s4_k12 0.8663 at 0.4697144; s4_k16 0.7835 at 0.0566465
+    strength 0.7793 .. 0.8663; the uniform arm 0.0394 .. 0.0421; terms in the window 94110 .. 134201

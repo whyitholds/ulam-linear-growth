@@ -1,0 +1,27 @@
+world L 500 p 0.5 seed 703 basis 241 reached 4194304 stopped 0 secs 3.4 members 67598
+oct 0 1
+oct 1 1
+oct 2 1
+oct 3 4
+oct 4 8
+oct 5 15
+oct 6 32
+oct 7 53
+oct 8 126
+oct 9 9
+oct 10 18
+oct 11 42
+oct 12 78
+oct 13 141
+oct 14 258
+oct 15 520
+oct 16 1033
+oct 17 2090
+oct 18 4199
+oct 19 8460
+oct 20 16855
+oct 21 33654
+anatomy_octave 2097152 4194304 members 33654
+gaps mean 62.3 median 55 max 398 cv 0.745 share_lt_0.1mean 0.0231 share_gt_3mean 0.0198 share_le_L 1.0000 (exp: 0.095 0.050)
+parents sampled 2000 basis_parent 1507 late_late 493 bad 0 share_basis 0.7535 mean_b_over_n 0.9988 basis_parent_with_b_prev_member 389 mean_a_over_n_latelate 0.0045
+pairs_r nonmembers 3956 mean 428.782 var 279728.126 P0 0.0030 P1 0.0000 P2 0.0346 P3 0.0506 P4 0.0624 P5 0.0609 P6 0.0458 P7+ 0.7427 | poisson P0 0.0000 P1 0.0000

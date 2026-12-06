@@ -1,0 +1,29 @@
+world L 2000 p 0.9 seed 2000000901 basis 1415 reached 88276991 stopped 1 secs 260.3 members 182190 cut 1 ncut 387
+oct 0 2
+oct 1 1
+oct 2 3
+oct 3 6
+oct 4 11
+oct 5 22
+oct 6 46
+oct 7 90
+oct 8 181
+oct 9 362
+oct 10 691
+oct 11 12
+oct 12 20
+oct 13 50
+oct 14 76
+oct 15 140
+oct 16 280
+oct 17 493
+oct 18 813
+oct 19 1313
+oct 20 2123
+oct 21 3943
+oct 22 8446
+oct 23 17015
+oct 24 34035
+oct 25 68800
+partial 26 43216
+partial_upto 88276991

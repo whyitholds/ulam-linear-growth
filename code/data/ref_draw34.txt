@@ -1,0 +1,1 @@
+U(13,17) members 315435 inside diamond 0.9961925594813511 max inside-out 0.3595461369879357

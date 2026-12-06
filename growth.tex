@@ -1,0 +1,553 @@
+\documentclass{amsart}
+
+
+\usepackage[margin=1in,marginparwidth=0.8in,marginparsep=0.08in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{question}{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+
+\title[The summand torus and two growth regimes]{The summand torus and two growth regimes\\ of Ulam-type sequences}
+\author{Andrei Shostka}
+\address{Independent Researcher, Novi Sad, Serbia. ORCID 0009-0005-3524-6136}
+\email{a.d.shostka@gmail.com}
+
+\subjclass[2020]{Primary 11B13; Secondary 11B83}
+\keywords{Ulam sequence, $s$-additive sequence, density, random model, sum-free set, torus}
+
+\date{4 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Ulam's rule adds an integer to a sequence when it has exactly one representation as a sum of two distinct earlier terms. Why such a sequence should grow linearly is not known, and the random model that Wunderlich proposed in 1971, run from the initial set $\{1,2\}$, has a decreasing density, heuristically of order $\sqrt{(\ln N)/N}$. We report computations in which both behaviours occur and can be switched. From thick random initial sets the density of the sequence often decreases along one curve, by a factor of about $0.72$ at each doubling (twenty-three sequences, each computed to $2^{29}$ or to a time limit); Wunderlich's recursion follows the same curve to within two per cent. A strong tilt of the initial set towards the arc opposite zero of a circle chosen in advance makes the density level off, with the sequence at that circle's frequency (twelve of twelve at two frequencies, thirty of thirty at ten more); the same tilt towards zero does so in none of forty-two. Wunderlich's recursion, iterated from the same initial sets, makes the same switch (twelve of twelve each way), and from a smooth tilted profile it switches only above a strength of the tilt that falls as the initial set lengthens. The sequences level off in more cases than the recursion does: at weaker tilts, and at a low frequency whose wavelength is close to the length of the initial set; in no case computed did the recursion level off and the sequence not. To read this I propose the summand torus, on which each representation is a point and a sum-free arc becomes a patch that the band of sums misses. We prove the lemma on sum-free arcs behind the picture, a two-frequency analogue, an elementary case in which positive lower density follows, and a density bound for initial sets that contain a run $1,\dots,r$. We do not prove that any density tends to zero, nor that $U(1,2)$ has positive density.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The rule}
+Let $B$ be a finite set of positive integers, the \emph{initial set} (Wunderlich's ``starting set'' \cite[p.~217]{W71b}). The $1$-additive sequence $U(B)$ contains every element of $B$ and no other integer up to $\max B$, and an integer $n>\max B$ belongs to $U(B)$ when it has exactly one representation $n=x+y$ with $x<y$ both elements of $U(B)$; such $x,y$ are smaller than $n$. Ulam posed the sequence from $\{1,2\}$ \cite[p.~ix]{Ulam1964}; Wunderlich defined it for an arbitrary finite initial set \cite[p.~254]{W71a}; Queneau \cite[\S5.2]{Queneau1972} and Funayama \cite[Definition~1]{Fun15} also define it, and Ross's thesis has non-greedy and random variants \cite[Definitions~7.1, 8.4, 8.5]{Ross}. Replacing `exactly one' by `exactly $s$' gives the $s$-additive sequences of Queneau \cite{Queneau1972} and Finch \cite{Finch1991}. We write $U(a,b)$ for $U(\{a,b\})$. The \emph{density by doubling} of a set $A$ of positive integers at height $N$ is $|A\cap(N,2N]|/N$; its \emph{upper Banach density} is $\limsup_{H\to\infty}\max_{x\ge0}|A\cap(x,x+H]|/H$. The question of this note, stated next, was put to me by a reader of my earlier note \cite{HF}.
+
+\subsection{The question}
+The classical sequence $U(1,2)$ appears to have positive density: Gibbs and McCranie estimate it as $0.073979$ from their count of the Ulam numbers below $10^{12}$ \cite[p.~1 and Table~1]{GM}, and they write that ``whether or not the density is greater than zero is unsolved. Ulam proposed this question of density as a key problem about the sequence'' \cite[p.~1]{GM}. %
+Wunderlich observed that ``the asymptotic density of the sequence seems to bear very little relationship to the density of the starting set'' \cite[p.~217]{W71b}. %
+The best lower bound on the number of terms of $U(1,2)$ up to $N$ that we know of is far from linear: its $n$-th term is at most $e^{C\sqrt n}$ \cite[Theorem~1.1]{Kr}, so that it has at least of the order of $(\log N)^2$ terms up to $N$. Why the sequence grows linearly at all is open.
+
+\subsection{What the rule does from a thick initial set}
+Wunderlich modelled the rule by two functions, ``p(k) which is the probability that k is in U and s(k) which is the expected number of ways that k can be expressed as a sum of distinct elements of U'' %
+\cite[p.~249]{W71a}, and wrote the recursion
+\begin{equation}\label{eq:wrec}
+s(n)=\sum_{k=1}^{\lfloor (n-1)/2\rfloor}p(k)\,p(n-k),\qquad p(n)=s(n)\,e^{-s(n)},
+\end{equation}
+the second equation being the Poisson probability of exactly one representation \cite[p.~249]{W71a}. He predicted about $250$ terms up to $5000$ \cite[p.~254]{W71a} and stated no rate of growth: he wrote that he ``was unable to find a function which satisfies the recursions'' \cite[p.~251]{W71a}. %
+ The model is known to fail at the classical initial set $\{1,2\}$: Wunderlich found that the three initial sets he computed ``have densities which deviate from the expected value as well as from each other'' \cite[p.~254]{W71a}, and Gibbs and McCranie write: ``If the distribution of Ulam numbers could be treated as random, the expectation would be for the density to decrease asymptotically towards zero'' \cite[p.~1]{GM}. %
+
+The first finding of this note is that for a different kind of initial set the density does decrease (computed). From a thick random initial set --- a random subset of an interval $[1,L]$ that keeps each integer with a fixed probability $p$ (Section~\ref{sec:regimes}) --- the density often decreases, and the twenty-three decreasing sequences of Table~\ref{tab:regimes} follow one curve, the same for all of them (computed up to $2^{29}$ or a time limit; one of them, and twenty-four of the thirty sequences of Section~\ref{sec:leave}, to $2^{30}$). Wunderlich's recursion~\eqref{eq:wrec} follows it: from $p(1)=p(2)=1$ to within $1.1$ per cent where we stored it, and iterated from the sequence's own initial set in the six decreasing sequences compared, under three rules (ratio $0.984$ to $1.019$ from $2^{20}$ or $2^{21}$ on). The other sequences keep a positive density, and every levelled sequence for which we report a spectrum shows one frequency of high strength (Section~\ref{sec:torus} defines the strength; the values are with each experiment).
+
+The second finding is that the 1971 recursion, taken with the actual initial set, has both regimes (computed, Section~\ref{sec:recursion}). Iterated from an initial set tilted strongly towards the arc opposite zero of a chosen circle, it levels off as the sequence does, at the same frequency and at $0.94$ to $1.03$ of the sequence's level (twelve of twelve); from the same sets tilted towards zero it follows the decreasing curve (twelve of twelve). In every case computed in which the recursion levels off, the sequence does too. The converse fails: at weaker tilts the sequence takes the frequency and the recursion from the same set does not (at $L=2000$ and $a=0.30$, six of six against none of six), and at the low frequency of Section~\ref{sec:leave} eight of fifteen sequences level off or leave the curve while the recursion from the same set stays on it. So the question is not what lets a sequence leave the decreasing curve of a model that knows nothing else: the model has the positive-density solution, and the rule takes it more readily than the model does --- at $\{1,2\}$ most of all, where the recursion from $p(1)=p(2)=1$ decreases (Section~\ref{sec:regimes}) and the sequence, as far as computed, does not. Whether any sequence decreases for ever is open (Question~\ref{q:permanent}).
+
+\subsection{The hidden frequency}
+Steinerberger found that the terms of $U(1,2)$, reduced modulo $2\pi/\alpha$ for one real $\alpha\approx2.5714474995$, are far from equidistributed: ``$\cos(2.5714474995\,a_n)<0$ for all $a_n\notin\{2,3,47,69\}$'' among the first $10^7$ terms \cite{St}. %
+In the normalisation used here, the \emph{phase} of an integer $n$ at a frequency $\theta$ is $\{n\theta\}=n\theta\bmod1$, a point of the circle $\T=\R/\Z$ ($\theta=\alpha/2\pi$ for Steinerberger's), and for $U(1,2)$ the computed terms have their phase in the middle third $(\frac13,\frac23)$ (observed; \cite{St}, \cite{GM}), all but a thin set of outliers, as the terms outside it are called \cite[p.~2]{GM}, which keeps growing (Section~\ref{sec:classical}). Our earlier note proves the half of the picture that holds in general: every sequence of the rule `exactly $s$', from every finite initial set, that has positive upper density has a nonzero frequency $\theta$ at which the mean of $\cos(2\pi m\theta)$ over its terms $m\le N$ is at most $-t$ for every $t<d/(1-d)$ and infinitely many $N$, where $d$ is the upper density \cite[Theorem~1 and Corollary~1.1]{HF}. It says nothing about sets of density zero. In this direction a large Fourier coefficient at a nonzero frequency was known at each single scale, at a frequency that may move with the scale: for $U(1,2)$ of positive upper density it is \cite[Theorem~2.5]{Ch2}, after Ross's theorem for sets with few solutions of $x+y=z$ \cite{Ross}. Chojecki deduces that ``positive upper density forces a one-dimensional Kronecker component in a Furstenberg limit of the actual Ulam orbit'' \cite{Ch2}, at a frequency of the limit that is not shown to be nonzero in general, and names the passage ``to pass from varying phases to one fixed angle on the raw sequence'' as a step not proved there \cite[\S9, item~2]{Ch2}. What \cite{HF} adds is that step in an averaged form: one fixed nonzero frequency for the sequence itself, at which the mean cosine is negative at infinitely many scales, with the bound above. All of these statements start from positive density. Why the density should be positive is the question of this note.
+
+\subsection{How we read it}\label{sec:answer}
+In our computations every sequence whose density has levelled off shows one frequency of high strength where we report it, and such a frequency can be put in by tilting the initial set strongly enough (Table~\ref{tab:dose}) towards a sum-free arc of a circle, and at strong tilts the recursion of the model, iterated from the same sets, makes the same switch; of the sequences that took the planted frequency, all but two had a levelled density at the height computed, and those two, of strength $0.51$ and $0.58$, were still on the decreasing curve. The converse direction, that positive density forces a frequency, is proved in \cite{HF}, but only with a mean cosine of size $d/(1-d)$, about $0.08$ at the computed density of $U(1,2)$ --- far weaker than the concentration observed. We read the two observations about $U(1,2)$, its hidden frequency and its linear growth, as one phenomenon. The reading rests on three things of different strength: a positive density forces a weak frequency (proved, \cite{HF}); a frequency forces a positive density in the case of the first paragraph of Section~\ref{sec:why} (proved) and otherwise only heuristically; and in the experiments of Section~\ref{sec:planted} a sequence that takes the planted frequency has a levelled density, with the two exceptions just named (computed). What remains open is listed in Section~\ref{sec:proved}; first of all, why $\{1,2\}$ has such a frequency.
+
+\subsection{Plan}
+Section~\ref{sec:torus} proposes the summand torus, the representation in which the rest is read. Section~\ref{sec:regimes} gives the decreasing regime, the curve of the 1971 model and a heuristic closure of the model. Section~\ref{sec:planted} gives the effect of a tilt: an initial set tilted towards a sum-free arc of a chosen circle, how strong the tilt must be, and the same switch in Wunderlich's recursion iterated from the same initial sets. Section~\ref{sec:leave} describes the sequences that leave the curve with no tilt put in. Section~\ref{sec:why} proves that the lower density is positive when from some point on every term has its smaller summand in a fixed finite set, as when only finitely many terms lie outside a sum-free arc, and gives a heuristic for the rest. Section~\ref{sec:small} draws sequences from small initial sets, the classical one included, on the summand torus, and Section~\ref{sec:diamond} places the terms by two frequencies at once. Section~\ref{sec:proved} says what is proved and what is open. Appendix~\ref{sec:runs} treats runs of consecutive integers in the initial set: a proved density bound (Proposition~\ref{prop:run}) and its sharpness (Proposition~\ref{prop:equality}), and the rule `between one and $s$ representations'; the run cut and its outcome, the bound for a run elsewhere and the proof of the equality case are in the supplement (Section~S1).
+
+
+\subsection{Prior work}\label{sec:prior}
+For two-term initial sets many sequences are eventually periodic in their differences (Finch's `regular' \cite{F92a,F92b}) and hence have positive density. This is proved for $(2,v)$ with $v>3$ odd \cite[Theorem~1]{SS} and for $(4,v)$ with $v\equiv1\pmod 4$ \cite[Theorem~5.3]{CF}; the densities of $U(2,v)$ are at least $1/(2(v+1))$ \cite[Corollary~4]{SS}, and those of the second family tend to zero as a power of $v$ \cite[Corollary~5.4]{CF}. Among five consecutive integers above five at most two are Ulam numbers \cite[p.~1]{GM}; $U(1,n)$ has at most $n+1$ terms in any $3n$ consecutive integers past $2n+2$ \cite[Corollary~4.2]{HKSS}, and the density of $U(1,2)$ is at most $6/17$ \cite[Theorem~4.3]{HKSS}. Kravitz's bound uses only that consecutive terms have ratio at most $2$ and that every integer with exactly one representation is a term \cite[\S1]{Kr}, and is stated for the initial set $\{1,2\}$. Kravitz and Steinerberger remark that sequences with ``more than two initial elements have never been actively investigated'' \cite[\S3.4]{KS}; %
+Funayama likewise writes that they ``have rarely been studied'' \cite[\S6]{Fun3}, %
+and measures the effect of a third initial term $x$ on $\{1,2,x\}$ \cite[\S6]{Fun3}. He gives an initial set of $2117$ terms whose sequence has a quadratic irrational frequency, exactly $21$ outliers and a natural density \cite{Fun12}, and an initial set of $20$ terms whose sequence is irregular with differences at most $6$ \cite[Theorem~7]{Fun15}; he shows that if $U(1,2)$ had no natural density, or density zero, it would have infinitely many outliers with respect to every real $\beta$, his letter for the frequency \cite[Remark~6.14]{Fun13}. For a different rule, $2x+y$, Kuca reports sequences whose density appears to converge to zero \cite[\S7.2]{Ku}.
+
+We know of no statement in print of a sequence of Ulam's rule, from any finite initial set, whose density is shown or reported to decrease to zero, nor of the two regimes below. Reading both 1971 papers of Wunderlich whole, we found three statements that come near: (i) one starting profile from which his model does not decrease (Section~\ref{sec:recursion}); (ii) Muller's remark, as Wunderlich reports it, that from the first $20\,000$ terms of $U(1,2)$ ``the density of U appeared to resemble rather closely the density of the primes'' \cite[p.~249]{W71a}; (iii) the periodic regime and its frequency, anticipated --- ``a very strong tendency for the numbers to be periodic'' \cite[p.~217]{W71b} --- with the question left open ``whether summation sequences in general tend to behave in this way'' \cite[p.~257]{W71a}. This is a statement about what we read: Kravitz \cite{Kr}, Finch \cite{Finch1991,F92a,F92b}, Cassaigne and Finch \cite{CF}, Schmerl and Spiegel \cite{SS}, Gibbs and McCranie \cite{GM} and both papers of Wunderlich, \cite{W71a} (pp.~249--257) and \cite{W71b} (pp.~217--224), whole; Queneau \cite{Queneau1972} (\S0, \S5), Kravitz and Steinerberger \cite{KS} (\S2.1, \S3.4, \S5), Ross \cite{Ross} (\S3, \S7, \S8.2), \cite{HKSS} (Theorem~1.3, Corollary~4.2, Theorem~4.3), Kuca \cite{Ku} (abstract, \S1, \S7.2), Steinerberger \cite{St} (p.~1, \S2.2), Chojecki \cite{Ch2} (the abstract, \S1, \S2 to Theorem~2.5, and \S9, item~2), Gibbs \cite{Gibbs} (whole), Bennett \cite{Be} (abstract, \S1), {\L}uczak and Schoen \cite{LS} (pp.~225--229), Guy \cite{Guy} (\S\S C4, C9, E28, E32) and Funayama \cite{Fun3} (\S\S1, 5--7), \cite{Fun12} (abstract, \S7), \cite{Fun13} (abstract, Corollary~4.8, Remark~6.14) and \cite{Fun15} (\S1, Definition~1, \S12) in the parts named. We have not read Muller's thesis \cite{Muller}, Agama's papers on the density of $U(1,2)$ beyond the introduction and references of arXiv:2007.02697, the paper of Cl\'ement and Steinerberger on gaps, Sheydvasser's surveys, the figures of Ross's online notes \cite{RossN} (judged by their captions; the images are not held), Funayama's other preprints (searched by keyword only), the proofs of \cite{Be}, or the threshold of Balogh, Morris and Samotij that \cite{Be} quotes, and our search covers only the texts we hold.
+
+\section{The representation: the summand torus}\label{sec:torus}
+
+I propose to read Ulam-type sequences on one object, which I call the summand torus. Its ingredients are standard; what is proposed is to treat the representations themselves as points of one space, and the dictionary below.
+
+\emph{Phases add.} Fix a frequency $\theta$. The phase of a sum is the sum of the phases: $\{(p+q)\theta\}=\{p\theta\}+\{q\theta\}-c$ with $c\in\{0,1\}$. In $U(a,b)$ every term is $ia+jb$ with integers $i,j\ge0$, since every term above $b$ is a sum of earlier terms; so its phase is $i\{a\theta\}+j\{b\theta\}$ modulo $1$, and the two numbers $\{a\theta\}$ and $\{b\theta\}$, fixed by the initial set, determine every phase.
+
+\begin{definition}
+The \emph{summand torus} of a $1$-additive sequence $A$ at a frequency $\theta$ is the torus $\T^2=\R^2/\Z^2$, on which a representation $n=p+q$ ($p<q$ in $A$) is the point $(\{p\theta\},\{q\theta\})$. All representations of one integer $n$ lie on the closed curve $x+y\equiv\{n\theta\}\pmod 1$, a diagonal of the torus. A representation has no order, so $(x,y)$ and $(y,x)$ are identified; the quotient of the torus by $(x,y)\mapsto(y,x)$ is a M\"obius band, the \emph{summand strip}, whose edge, the curve $x=y$, is where two equal summands would lie.
+\end{definition}
+
+Let $W\subset\T$ be an open arc. Table~\ref{tab:dictionary} lists what the sequence's objects become; the patch, the band and the strips are words of this note, as are the summand torus and strip, the tilt of an initial set and the frequency a sequence takes (Section~\ref{sec:planted}), a sequence that follows the curve or keeps a positive density (Section~\ref{sec:regimes}), and the run cut (the supplement, Section~S1).
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{ll}
+\toprule
+on the sequence & on the summand torus\\
+\midrule
+the terms whose phase lies in the arc $W$ & the arc $W$ on each axis\\
+representations by two such terms & the \emph{patch} $W\times W$\\
+integers whose phase lies in $W$ & the \emph{band} $\{(x,y):\{x+y\}\in W\}$ of diagonals\\
+representations with an outlier & the \emph{strips} $(W\times W^c)\cup(W^c\times W)$\\
+a new term $n$ & a diagonal that carries exactly one representation\\
+\bottomrule
+\end{tabular}
+\caption{The dictionary.}\label{tab:dictionary}
+\end{table}
+
+\begin{lemma}\label{lem:arc}
+An open arc of $\T$ of width $w$ centred at $c$ contains no sum of two of its points (equal points allowed) if and only if $\|c\|\ge3w/2$, where $\|c\|$ is the distance from $c$ to the nearest integer. Hence $w\le1/3$, with equality only for the arc $(\frac13,\frac23)$. For such an arc the patch does not meet the band.
+\end{lemma}
+\begin{proof}
+The sums of two points of the arc fill the open arc of width $2w$ centred at $2c$ (the whole circle but at most one point if $2w\ge1$). If $3w>1$, this set and the arc have total length more than $1$, so they meet, and $3w/2>\frac12\ge\|c\|$. If $3w\le1$, two open arcs whose widths sum to at most $1$ are disjoint if and only if the distance between their centres, here $\|2c-c\|=\|c\|$, is at least half the sum of their widths, $3w/2$. Since $\|c\|\le\frac12$, this forces $w\le\frac13$, with equality only when $c=\frac12$. A point of the patch has both coordinates in the arc, so its diagonal lies outside the band.
+\end{proof}
+
+\emph{The strip of one outlier.} Let $W$ be an open arc of width $w\le\frac12$ and let an outlier have phase $\varphi$. With the outlier's phase as the first coordinate, the representations of integers of the band by this outlier and a term in $W$ lie on the segment of the points $(\varphi,x)$ with $x\in W\cap(W-\varphi)$, of length $\max(0,w-\|\varphi\|)$; for the middle third this is $\frac13-\|\varphi\|$, the outlier's distance beyond the nearer end of the arc. Indeed the term's phase $x$ must lie in $W$ and $\varphi+x$ in $W$. The open arcs $W$ and $W-\varphi$ have width $w$ and centres at distance $\|\varphi\|$; their intersection is one arc (possibly empty) exactly when $w+\|\varphi\|\le1$, which holds as $w\le\frac12$, and its length is then $\max(0,w-\|\varphi\|)$. For $W=(\frac13,\frac23)$ an outlier has $\|\varphi\|\le\frac13$, and its distance from the nearer end, $\frac13$ or $\frac23$, is $\frac13-\|\varphi\|$.
+
+\emph{Where the patch touches the band.} For the middle third the closed patch and the closed band meet in exactly two points, the corners $(\frac13,\frac13)$ and $(\frac23,\frac23)$ of the patch. More precisely, an integer whose phase lies $\varepsilon$ beyond one end of the arc can be the sum of two terms of the arc only if both have their phases within $\varepsilon$ of the other end: if $x,y\in(\frac13,\frac23)$ and $x+y=\frac23+\varepsilon$, then $x,y<\frac13+\varepsilon$, and symmetrically $x+y=\frac43-\varepsilon$ forces $x,y>\frac23-\varepsilon$. Section~\ref{sec:diamond} compares this contact, at two points, with that of the two-frequency set, whose whole boundary lies in the closure of its sum set.
+
+For a finite set $T$ of terms and a frequency $\theta$ put $C=\sum_{m\in T}\cos2\pi\theta m$ and $S=\sum_{m\in T}\sin2\pi\theta m$. The \emph{strength} of $\theta$ on $T$ is $\sqrt{C^2+S^2}/|T|$, and the \emph{centre} of the phases is the point $c\in\T$ with $(\cos2\pi c,\sin2\pi c)=(C,S)/\sqrt{C^2+S^2}$. The cosine sum alone, the quantity in \cite{St} and in the theorem of \cite{HF}, records whether the terms lean away from zero ($C<0$) or towards it; the centre, and with it the condition of Lemma~\ref{lem:arc}, needs the sine as well.
+
+For arcs the bound $w\le\frac13$ is the two lines of the proof above; the sum-freeness of the middle third is used by Calkin and Erd\H{o}s \cite{CE96}, Gibbs \cite{Gibbs} and Ross \cite{Ross}. Only the full third must be centred opposite zero; a narrower sum-free arc may sit elsewhere (Section~\ref{sec:planted}). By the lemma, if the terms of a sequence have their phases in such an arc, a new term in the arc is never represented by two terms in the arc: its unique representation lies in the strips, or has both summands outside the arc. Figure~\ref{fig:torus3} shows this for $U(5,7)$. The summand torus does not by itself say that an arc exists: that the terms concentrate in one is an observation, not a theorem, wherever this note makes it, and open at $\{1,2\}$; the decreasing sequences of Section~\ref{sec:regimes} show no such arc, and the proved statement in this direction is the theorem of \cite{HF} recalled in Section~\ref{sec:intro}.
+
+
+\begin{remark}
+For a rule that counts representations by three summands the summand torus becomes the three-dimensional torus, and the band a family of planes.
+\end{remark}
+
+\emph{What is proposed.} Phases on a circle are Steinerberger's construction \cite{St}; that the phase of a sum is the sum of the phases is the elementary fact behind every Fourier argument on these sequences; the sum-free middle third is used by Calkin and Erd\H{o}s, Gibbs and Ross. What I propose is the representation as one object, with the dictionary of Table~\ref{tab:dictionary}. The split of the representations of an integer in the arc into the three kinds is in print as a count: Funayama counts the pairs with exactly one outlier, with two terms in the band and with two outliers, and shows that the second count is zero for an integer in the band \cite[Definition~2.3 and Lemma~2.4 (F1)]{Fun13}. In the printed works we read for the picture (Steinerberger \cite{St}; Gibbs and McCranie \cite{GM}; Kravitz and Steinerberger \cite{KS}; Ross's thesis and notes \cite{Ross,RossN}; Funayama's \cite{Fun1,Fun13,Fun16}; Chojecki's toral packet \cite{Ch2}) we did not find the square of the two summands' phases: we examined the figures of those we hold as files (about sixty; the images of Ross's online notes we judged by their captions), none of which plots pairs of phases; the nearest is \cite[Fig.~11]{Ross}, which overlays histograms of the larger summand's phase, one curve for each small summand. Nor did we find a two-frequency sum-free set read from a sequence of Ulam's rule; Ross's sum-free set of Section~\ref{sec:diamond} is a construction.
+
+\emph{What the representation is used for in this note.} (i) On the decreasing curve most terms have both summands above $L$ ($0.79$ to $0.94$ of $300$ sampled on $(2^{25},2^{26}]$ in the sequences read), while in the two sequences read at positive density most terms have a summand in the initial set (Section~\ref{sec:regimes}); at the classical sequence no plotted representation lies in the patch (Figure~\ref{fig:torus5}). (ii) It gives the count that motivates the two regimes: a set of density $d$ up to $n$ offers each integer about $d^2n/2$ representations by two of its late elements (those above its initial set), and unless these avoid the set's own elements, as the patch does, the density would have to decrease until $d^2n$ grows no faster than $\ln n$ (in the closure of the model, the supplement, Section~S2, $\lambda\approx\frac12\ln n$); this count is heuristic, and on the decreasing curve the mean number of representations of a non-term is $11.40$ on $(2^{28},2^{29}]$.
+
+\section{The decreasing regime}\label{sec:regimes}
+
+\emph{The computation.} The sequences were computed by a program written from the definition, which keeps for each integer a saturating count of its representations. It reproduces the first $20\,000$ terms of $U(1,2)$ as stored, its list of $U(1,2)$ up to $2^{21}$ passes a recount of every integer's representations by fast Fourier transform with no failure, the initial set $[1,2000]$ gives an eventually periodic sequence of density $2/2001$ (Proposition~\ref{prop:equality}), and on a thick random initial set the same recount finds no failure among $2\,095\,152$ integers up to $2^{21}$, while removing one term produces failures. An initial set is a random subset of $[1,L]$, each integer kept independently with probability $p$, for $p\in\{0.2,0.3,0.4,0.5,0.6,0.75,0.9\}$ and $L\in\{500,2000,8000\}$, three sets for each pair, computed to $2^{29}$ or a time limit; one more set ($L=2000$, $p=0.6$) was computed to $2^{30}$. \emph{The curve} is the median, at each doubling, of the densities by doubling of the ten decreasing sequences with $L=2000$ (the nine of Table~\ref{tab:regimes} and the additional one; on $(2^{29},2^{30}]$ the additional one alone); its values are given below. Wunderlich's recursion~\eqref{eq:wrec} iterated from $p(1)=p(2)=1$ lies within $1.1$ per cent of it where we stored it ($10.14$, $7.30$ and $5.25\cdot10^{-4}$ on the three doublings from $(2^{22},2^{23}]$ to $(2^{24},2^{25}]$). A sequence \emph{follows the curve} when its density by doubling stays close to it, with the tolerance stated with each table as it was computed: in Table~\ref{tab:regimes}, within $5$ per cent of the median of the decreasing sequences with $L=2000$; in Section~\ref{sec:planted}, within $10$ per cent of the curve; in Section~\ref{sec:leave}, within $3$ per cent of the median of the sequences with the same $L$ and $p$. A computed sequence \emph{keeps a positive density} when its density by doubling has levelled off at the largest height computed and it does not follow the curve; the rules of Tables~\ref{tab:regimes}, \ref{tab:planted}, and~\ref{tab:dose}, and Table~S1 of the supplement, are instances of this, each stated with its table. It is a statement at the heights computed, here and below.
+
+\emph{The decreasing curve.} From thick random initial sets the density often does not settle: the twenty-three decreasing sequences of Table~\ref{tab:regimes} follow one curve, the same for all of them whatever their density and length (each from the doubling at which it joins the curve), computed up to $2^{29}$ or a time limit (one to $2^{30}$); the curve falls by a factor $0.716$ to $0.724$ a doubling (ratios of its unrounded values), and the twenty-three sequences themselves, from the second doubling after each joins it, by $0.713$ to $0.745$; the other sequences keep a positive density. On $(2^{28},2^{29}]$ the twenty-three densities by doubling lie in $[1.400,1.420]\cdot10^{-4}$; the curve's values are $10.19$, $7.38$, $5.28$, $3.80$, $2.72$, $1.95$, $1.40\cdot10^{-4}$ on the doublings from $(2^{22},2^{23}]$ to $(2^{28},2^{29}]$, and $1.005\cdot10^{-4}$ on $(2^{29},2^{30}]$. Wunderlich's recursion \eqref{eq:wrec}, iterated from each sequence's own initial set, matches the sequence: in the six decreasing sequences compared (three under `exactly one', one under the rule that admits an integer with no representation, two under `exactly two'), the ratio of the sequence to the recursion lies between $0.984$ and $1.019$ from $2^{20}$ or $2^{21}$ on. Before that it rises towards one from below ($0.57$ to $0.88$ on the four doublings from $(2^{14},2^{15}]$ to $(2^{17},2^{18}]$); the two other rules are the same rule with `exactly one' replaced by `none' or by `exactly two'. Figure~\ref{fig:recursion} draws eight such comparisons, three of them for sequences that level off.
+
+\emph{A closure of the model.} In a mean-field form the model admits a heuristic closure with no fitted constant; it is given, with its two claims, in the supplement (Section~S2), and Table~\ref{tab:closure} compares it with a computed sequence (within one per cent from $2^{21}$ to $2^{30}$). The closure's count of terms up to $N$ is asymptotically $(2/\sqrt\pi)\sqrt{N\ln N}$, a limiting form approached slowly. A computer-assisted proof of the expansion to the next order of the recursion's own count, for the recursion~\eqref{eq:wrec} from $p(1)=p(2)=1$, is in the supplement: it was produced by OpenAI's GPT-6 and read blind twice by Claude model readers, each in a copy with a planted error that the reader found. The note does not depend on it.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rccccc}
+\toprule
+doubling $j$ & computed $d_j$ & closure, $\pi/2$ & ratio & closure, effective constant & ratio\\
+\midrule
+$20$ & $1.926\cdot10^{-3}$ & $1.871\cdot10^{-3}$ & $1.029$ & $1.951\cdot10^{-3}$ & $0.987$\\
+$21$ & $1.402\cdot10^{-3}$ & $1.352\cdot10^{-3}$ & $1.037$ & $1.407\cdot10^{-3}$ & $0.997$\\
+$22$ & $1.018\cdot10^{-3}$ & $9.757\cdot10^{-4}$ & $1.044$ & $1.014\cdot10^{-3}$ & $1.005$\\
+$23$ & $7.346\cdot10^{-4}$ & $7.036\cdot10^{-4}$ & $1.044$ & $7.300\cdot10^{-4}$ & $1.006$\\
+$24$ & $5.266\cdot10^{-4}$ & $5.070\cdot10^{-4}$ & $1.039$ & $5.253\cdot10^{-4}$ & $1.002$\\
+$25$ & $3.807\cdot10^{-4}$ & $3.651\cdot10^{-4}$ & $1.043$ & $3.778\cdot10^{-4}$ & $1.008$\\
+$26$ & $2.722\cdot10^{-4}$ & $2.627\cdot10^{-4}$ & $1.036$ & $2.715\cdot10^{-4}$ & $1.002$\\
+$27$ & $1.953\cdot10^{-4}$ & $1.889\cdot10^{-4}$ & $1.034$ & $1.951\cdot10^{-4}$ & $1.001$\\
+$28$ & $1.402\cdot10^{-4}$ & $1.358\cdot10^{-4}$ & $1.033$ & $1.401\cdot10^{-4}$ & $1.001$\\
+$29$ & $1.005\cdot10^{-4}$ & $9.753\cdot10^{-5}$ & $1.030$ & $1.005\cdot10^{-4}$ & $1.000$\\
+\bottomrule
+\end{tabular}
+\caption{The density by doubling on $(2^j,2^{j+1}]$ of the sequence from one thick random initial set ($L=2000$, $p=0.6$), computed to $2^{30}$, against the heuristic closure of Wunderlich's model, with the constant $\pi/2$ and with the effective constant of the closure's self-consistent profile; no constant is fitted.}\label{tab:closure}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_dense_vs_1971.png}
+\caption{Density by doubling from four thick random initial sets on $[1,2000]$, two at $p=0.6$ and two at $p=0.9$, each under two rules: the sequence (solid) and the recursion of Wunderlich's model for the same rule iterated from the same initial set (dashed); (a) the rule `exactly one', (b) the rule `exactly two'. In (a) one sequence levels off (at $3.9\cdot10^{-3}$) and so does its recursion (at $3.0\cdot10^{-3}$); in (b) two sequences level off, one with its recursion (both at $5.3\cdot10^{-3}$) and one whose recursion keeps decreasing; the other curves decrease together.}\label{fig:recursion}
+\end{figure}
+
+\emph{Which initial sets decrease.} There is no sharp threshold in $p$: at seven of the twenty-one pairs $(p,L)$ some sequences keep a positive density and others follow the curve, and the share that follows it rises with $L$; in $p$ it is not monotone (Table~\ref{tab:regimes}). With three sets for each pair these shares are rough. At $L=500$ none of the twenty-one sequences follows the curve: in these computations no sequence at $L=500$ decreases, and at $L=8000$, $p=0.2$ one of three does. The initial set $[1,L]$ itself, $p=1$, gives an eventually periodic sequence for every $L\ge6$ (Proposition~\ref{prop:equality}); $L=2,3,4$ give $U(1,2)$.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rccccccc}
+\toprule
+$L$ & $p=0.2$ & $0.3$ & $0.4$ & $0.5$ & $0.6$ & $0.75$ & $0.9$\\
+\midrule
+$500$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$\\
+$2000$ & $0$ & $0$ & $0$ & $2$ & $2$ & $2$ & $3$\\
+$8000$ & $1$ & $0$ & $2+1$ & $2+1$ & $3$ & $3$ & $2+1$\\
+\bottomrule
+\end{tabular}
+\caption{Of the three random initial sets at each $(p,L)$, the number whose sequence follows the decreasing curve at the largest height computed; `$+1$' marks a sequence that followed it for at least three doublings and then left it (for positive density in one, still slowing at the largest height in two). All the others keep a positive density: on the last doubling computed their local exponent $1+\log_2(d_{j+1}/d_j)$, with $d_j$ the density by doubling on $(2^j,2^{j+1}]$, is $1.00\pm0.01$. At $L=2000$, $p=0.6$ the additional sequence computed to $2^{30}$ also follows the curve; at $L=500$, $p=0.9$ one sequence left the curve after two doublings.}\label{tab:regimes}
+\end{table}
+
+\emph{The two regimes on the summand torus.} The eleven sequences with positive density from thick initial sets that we read at $L=2000$, under the rules `exactly $s$' with $s=1,\dots,4$ (the same program with the rule's count changed; stored with the package), each carry one low frequency of strength $0.85$ to $0.91$ on the terms of $(2^{23},2^{24}]$ (sought in $[2^{-20},\frac12]$), against $0.04$ to $0.05$ for the same number of integers drawn at random from the same doubling; its wavelength is $1.10$ to $1.16\,L$ in nine of them, and $0.21\,L$ and $0.54\,L$ in the two of the rule `exactly four' with $p=0.9$; the strength is $0.78$ to $0.87$ for the small initial sets we read, under the rules `exactly $s$' with $s=2,3,4$, $\{1,\dots,4\}$, $\{1,\dots,6\}$, $\{1,\dots,12\}$ and $\{1,\dots,16\}$, and $0.997$ to $1.000$ for the three eventually periodic sequences from thick initial sets. For $U(1,2)$ the mean cosine printed by Steinerberger is $-0.794$ \cite{St}, so its strength over the first $N$ terms, in the limit he reports, is at least $0.794$. In the decreasing sequences there is no frequency above a detection floor of about $0.06$ (set by about $6\,000$ terms a doubling), with one weak trace in one sequence of the rule `exactly two'. Both summands of a term are above $L$ for $0.79$ to $0.94$ of $300$ evenly spaced terms of $(2^{25},2^{26}]$ in five decreasing sequences of the rules `exactly one' and `exactly two' ($0.99$ of $2\,000$ on $(2^{29},2^{30}]$ in the sequence of Table~\ref{tab:closure}), against $0.14$ and $0.22$ in two sequences with positive density ($L=2000$, $p=0.3$ and $0.6$), on $(2^{23},2^{24}]$ and $(2^{25},2^{26}]$. In the one sequence read, the sequence of Table~\ref{tab:closure}, the numbers of representations of about $4\,000$ non-terms drawn at random from $(2^{28},2^{29}]$ have mean $11.40$ and variance $11.05$, while one sequence with positive density ($L=2000$, $p=0.3$) has mean $626$ and variance $7.6\cdot10^5$ on $(2^{23},2^{24}]$.
+
+\section{The switch: a tilt of the initial set}\label{sec:planted}
+
+\subsection{A planted frequency}
+We say that a sequence \emph{takes} a frequency $\theta_0$ when the strongest frequency of its last doubling lies within a stated distance of $\theta_0$ ($1.5\cdot10^{-5}$ in the first experiment, $3\cdot10^{-4}$ in Table~\ref{tab:dose}), with a strength more than three times the largest of five shuffled controls of the same count. We chose a frequency $\theta_0\in\{0.2718,0.3819\}$ and drew thick random initial sets on $[1,2000]$, each $n$ kept with probability $p(1\pm a\cos2\pi\theta_0n)$, $p=0.5$, $a\in\{0.6,0.9\}$, with the same random draws for both signs and for the untilted control $a=0$, three draws each, computed to $2^{22}$ by the program of Section~\ref{sec:regimes} with only its draw of the initial set changed. With the sign for which the initial set is tilted towards the arc opposite zero of the circle of frequency $\theta_0$ (the initial set's Fourier coefficient at $\theta_0$ negative), all twelve sequences keep a positive density (the density by doubling falls by less than a tenth over the last doubling) and take $\theta_0$: their strongest frequency is $\theta_0$ to within $1.5\cdot10^{-5}$, with strength $0.906$ to $0.973$ against $0.018$ to $0.031$ for shuffled controls. Here and in Table~\ref{tab:dose} the strongest frequency was sought in $[10^{-3},\frac12]$; sought from $2^{-18}$, every count of Tables~\ref{tab:planted} and~\ref{tab:dose} and of the ten further frequencies is the same, and these controls read $0.035$ to $0.044$. With the other sign none of the twelve takes $\theta_0$: eight decrease (six at the curve's rate, $0.72$ to $0.73$ a doubling, and two more slowly, $0.83$ and $0.85$) and four keep a positive density. The six that are not on the curve each carry one low frequency unrelated to $\theta_0$, of wavelength $1.10$ to $1.16\,L$ in five and $0.55\,L$ in one (Table~\ref{tab:recursion}); our first reading, whose search began at $10^{-3}$, showed it at a multiple, $0.0013$ to $0.0018$. The untilted control gives two decreasing sequences, one of them more slowly and at the same low frequency, and one with positive density at it, none taking $\theta_0$ (Table~\ref{tab:planted}).
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\toprule
+initial set & takes $\theta_0$ & positive density\\
+\midrule
+tilted opposite zero ($a=0.6$, $0.9$; $\theta_0=0.2718$, $0.3819$) & $12$ of $12$ & $12$ of $12$\\
+tilted towards zero (same) & $0$ of $12$ & $4$ of $12$\\
+untilted ($a=0$) & $0$ of $3$ & $1$ of $3$\\
+\bottomrule
+\end{tabular}
+\caption{Sequences from initial sets tilted towards a frequency $\theta_0$ chosen in advance, to $2^{22}$.}\label{tab:planted}
+\end{table}
+
+The same experiment at ten further frequencies ($L=2000$, $p=0.5$, $a=0.6$, the same three draws, both signs, to $2^{22}$) gave the same outcome at each: all thirty sequences from initial sets tilted opposite zero keep a positive density (by the rule of Table~\ref{tab:dose}), and the strongest frequency of each is within $3.4\cdot10^{-5}$ of $\theta_0$; of the thirty tilted towards zero none has its strongest frequency within $3\cdot10^{-4}$ of $\theta_0$: fourteen follow the decreasing curve, one decreases off it, and fifteen keep a positive density at other frequencies. The ten frequencies, the strengths and the controls are in the supplement (Section~S3). This is one size, one strength and one height.
+
+In these forty-two sequences (one length, $p=0.5$, to $2^{22}$) a tilt with $a=0.6$ or $0.9$ towards the arc opposite zero was followed by a positive density at that circle's frequency; the same tilt with the opposite sign was not. This is computed, not proved, and says nothing about why. Initial sets built for a prescribed frequency are known: Funayama gives an explicit initial segment of $2116$ integers in $[1,31626]$ whose continuation by Ulam's rule has the quadratic irrational frequency $(1261-\sqrt{3601})/14040$ and exactly $21$ terms outside the middle third, with a computer-assisted proof \cite{Fun12}; with its next term, $31650$, it is the initial set of $2117$ terms of Section~\ref{sec:prior}. Ross proposed an earlier construction of an irregular $1$-additive set of positive density with an irrational rotation \cite[Proposition~7.3]{Ross}. The experiment here is of a different kind: the initial set is random and only tilted towards $\theta_0$, and what it shows, measured and not proved, is that the direction of the tilt decides whether the sequence takes up $\theta_0$.
+
+\subsection{The strength needed}
+We repeated the experiment with the tilt opposite zero only, $p=0.5$, at six strengths $a$ and three lengths $L$ (Table~\ref{tab:dose}); the real part of the initial set's Fourier coefficient at $\theta_0$, divided by its size, is about $-a/2$. Below a certain strength of the tilt nothing is taken: with $a\le0.10$ no sequence takes the chosen frequency, at any length, and at $L=500$ untilted initial sets keep a positive density anyway. Taking $\theta_0$ and keeping a positive density are two different things here: at $L=500$ every sequence keeps a positive density, the untilted ones too, below $a=0.30$ mostly at some other frequency, while at $L=8000$ the untilted sequences and those with $a\le0.10$ all follow the curve. At $L=500$ and $L=2000$ every sequence that takes $\theta_0$ has levelled off. We read no trend in $L$ from this table: its rows are at different heights and a cell has six sequences from three draws. (At $L=2000$ five of the six sequences at $a=0.05$ and at $0.10$ keep a positive density at other frequencies, against one of three untilted; with three draws we read nothing into it.) A dependence on $L$ is seen in the recursion (Section~\ref{sec:recursion}). The median distance of the taken frequency from $\theta_0$ is $1.0\cdot10^{-4}$, $1.3\cdot10^{-5}$ and $2.7\cdot10^{-6}$ at $L=500$, $2000$ and $8000$. The recount of every integer's representations that checks the program reached only $2^{24}$ at $L=8000$, and two sequences at $L=8000$ counted as taking $\theta_0$ were still on the decreasing curve at $2^{25}$ (strength $0.51$ and $0.58$).
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rccccccc}
+\toprule
+$L$ & $a=0$ & $0.05$ & $0.10$ & $0.15$ & $0.20$ & $0.30$ & $0.45$\\
+\midrule
+$500$ & $0$ ($3$ of $3$) & $0$ ($6$) & $0$ ($6$) & $1$ ($6$) & $1$ ($6$) & $4$ ($6$) & $6$ ($6$)\\
+$2000$ & $0$ ($1$ of $3$) & $0$ ($5$) & $0$ ($5$) & $1$ ($3$) & $2$ ($3$) & $6$ ($6$) & $6$ ($6$)\\
+$8000$ & $0$ ($0$ of $3$) & $0$ ($0$) & $0$ ($0$) & $1$ ($0$) & $6$ ($5$) & $6$ ($6$) & $6$ ($6$)\\
+\bottomrule
+\end{tabular}
+\caption{Initial sets on $[1,L]$, each $n$ kept with probability $\frac12(1-a\cos2\pi\theta_0n)$, $\theta_0\in\{0.2718,0.3819\}$, three draws for each, so six sequences a cell for $a>0$ and three untilted ones ($a=0$, $\theta_0=0.2718$, the same draws); computed to $2^{22}$ for $L=500$, $2000$ and to $2^{25}$ for $L=8000$. First figure: the number of the six whose strongest frequency in the last doubling lies within $3\cdot10^{-4}$ of $\theta_0$ with strength more than three times the largest of five shuffled controls. In brackets: the number that keep a positive density (the density by doubling falls by less than a tenth over the last doubling and is not within $10$ per cent of the curve).}\label{tab:dose}
+\end{table}
+
+\subsection{The same switch in the 1971 recursion}\label{sec:recursion}
+\emph{(a) The tilted initial sets.} We iterated the recursion~\eqref{eq:wrec} from the actual $24$ tilted initial sets of Table~\ref{tab:planted} and its $3$ untilted ones, by the recursion's program of Section~\ref{sec:regimes} (the one compared there with the sequences) with only its initial profile read from the set ($p(n)=1$ on the set, $0$ elsewhere in $[1,L]$), to $2^{23}$, and read it on $(2^{21},2^{22}]$ with the reader of Table~\ref{tab:planted}, each integer weighted by $p(n)$ (Table~\ref{tab:recursion}). In this subsection a run, of the sequence or of the recursion, follows the curve when its density by doubling is within $10$ per cent of the curve on the two doublings up to $2^{22}$, and levels off when it falls by less than a tenth over the last doubling; it takes $\theta_0$ when its strongest frequency in $[2^{-18},\frac12]$ lies within $3.5\cdot10^{-5}$ of $\theta_0$ with a strength more than three times the largest of five shuffled controls (Table~\ref{tab:planted} uses $1.5\cdot10^{-5}$, Table~\ref{tab:dose} $3\cdot10^{-4}$). A run that neither follows the curve nor levels off is said to leave the curve; it is at a low frequency when its strongest frequency is below $10^{-3}$ and stronger than three times the largest control; a control is the same number of integers drawn uniformly on the doubling read, for a sequence, or the values $p(n)$ permuted within that doubling, for the recursion.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}}
+\toprule
+initial sets & sequence & recursion from the same set\\
+\midrule
+tilted opposite zero ($12$) & levels off and takes $\theta_0$: $12$ (strength $0.900$ to $0.952$ on this reader's grid, which reads up to $2.3$ per cent low; $0.906$ to $0.973$ in Section~\ref{sec:planted}) & levels off and takes $\theta_0$: $12$ (strength $0.88$ to $0.96$; level $0.94$ to $1.03$ of the sequence's)\\
+tilted towards zero ($12$) & on the curve: $6$; the other $6$ at a low frequency (wavelength $1.10$ to $1.16\,L$ in five, $0.55\,L$ in one; strength $0.73$ to $0.89$) & on the curve: $12$ (density $1.398$ to $1.400\cdot10^{-3}$ against $1.4075\cdot10^{-3}$ for the recursion from $p(1)=p(2)=1$; no frequency: strength $0.038$, the value of its shuffled control)\\
+untilted ($3$) & on the curve: $1$; at the low frequency: $2$ (wavelength $1.13$ and $1.14\,L$) & on the curve: $3$\\
+\bottomrule
+\end{tabular}
+\caption{The sequences of Table~\ref{tab:planted} and Wunderlich's recursion iterated from the same initial sets, read on $(2^{21},2^{22}]$.}\label{tab:recursion}
+\end{table}
+
+\emph{(b) A smooth tilted profile.} From the profile $p(n)=\frac12(1\mp a\cos2\pi\theta_0n)$ on $[1,L]$, with no random draw and $\theta_0=0.2718$ or $0.3819$, the recursion with the sign opposite zero levels off and carries one frequency at $\theta_0$ (strength $0.87$ to $0.91$ at $2^{24}$) from $a$ between $0.45$ and $0.50$ at $L=500$, between $0.35$ and $0.40$ at $L=2000$ and between $0.25$ and $0.30$ at $L=8000$ (steps of $0.05$; read at $2^{24}$ for $\theta_0=0.2718$, where below the bracket it follows the decreasing curve; at $2^{22}$ the same brackets for both $\theta_0$, except at $L=2000$, $\theta_0=0.3819$, where it is $0.30$ to $0.45$ with $0.35$ and $0.40$ not run, and at $L=8000$, $\theta_0=0.2718$, where the run at $a=0.30$ has taken $\theta_0$ but not yet levelled off). With the other sign its density on the last doubling is within $3.4\cdot10^{-5}$ (relative) of the untilted run up to $a=1$. These are three lengths; we state no law.
+
+\emph{(c) Weak tilts.} Like for like at weak tilts, we iterated the recursion from the actual sets of Table~\ref{tab:dose} (tilt opposite zero). At $L=2000$ and $a=0.15$, $0.20$, $0.30$ the recursion follows the decreasing curve in all eighteen sets, while the sequence levels off in $3$, $3$ and $6$ of six and takes $\theta_0$ in $1$, $2$ and $6$; at $a=0.45$ both level off and take $\theta_0$ in six of six. At $L=8000$ (ten sets read) the sequence takes $\theta_0$ in six of six at $a=0.20$ while the recursion follows the curve in six of six, and at $a=0.30$ both take $\theta_0$ (four of four). At $L=500$ every sequence levels off (twenty-four of twenty-four, three at $\theta_0$) and the recursion does in thirteen, mostly at the same low frequency; at that length the sequences level off whatever the tilt. So the recursion from the actual set switches between $a=0.30$ and $0.45$ at $L=2000$ and between $0.20$ and $0.30$ at $L=8000$, in agreement with the smooth profile, and the sequence switches at a smaller strength. Here `takes' is the rule of this subsection, not that of Table~\ref{tab:dose}.
+
+\emph{(d) Thick random initial sets.} Of the six thick random initial sets of Table~\ref{tab:regimes} whose recursion is stored (rule `exactly one'), two recursions level off and so do their sequences (levels $2.96\cdot10^{-3}$ against $3.91\cdot10^{-3}$, and $8.91\cdot10^{-3}$ against $9.76\cdot10^{-3}$, on $(2^{22},2^{23}]$); each of the two recursions carries a low frequency near its sequence's ($\theta=4.25\cdot10^{-4}$ and $4.27\cdot10^{-4}$ against $4.36\cdot10^{-4}$ and $4.41\cdot10^{-4}$); the other four decrease together at that height (three of them are among the six comparisons of Section~\ref{sec:regimes}).
+
+\emph{(e) The count.} In every case computed in which the recursion levelled off, the sequence did: twelve in (a), six and four in (c), thirteen at $L=500$, two in (d). The converse fails in (a), in (c) and at $L=500$: in (a) eight of fifteen sequences level off (five: four change by less than one per cent over the last doubling and one falls by nine) or leave the curve (three) where the recursion does not; in (c), at $L=2000$, twelve of eighteen at $a\le0.30$; at $L=500$, eleven of twenty-four.
+
+\emph{(f) In print.} Wunderlich's own table has one starting profile from which his model does not decrease: from $p(n)=1/n$ for $n<100$ it ``produces an oscillating function which appears to be unstable'', with $S(5000)=417.737$, the model's expected number of terms up to $5000$, against $249.2$ to $249.7$ for his five other starting profiles \cite[p.~251, Fig.~3, Table~I]{W71a}.
+
+\subsection{Why the sign}
+The following is heuristic: in the 1971 model linearised about its decreasing solution the deviation obeys $\mathbb E\,\delta(n)=-\kappa\sum_{b\in B}\delta(n-b)$ with $\kappa>0$ (linearise $p=se^{-s}$ about a solution with $s>1$, so that $\delta p=-(s-1)e^{-s}\,\delta s$, and keep in $\delta s$ only the pairs with one summand in $B$), so a mode $e^{2\pi i\theta n}$ of constant size exists exactly when $\sum_{b\in B}e^{-2\pi i\theta b}=-1/\kappa$: growth sets in at a frequency where the initial set's Fourier coefficient is negative, when $\kappa$ times its size passes one. Away from this onset the sign is no criterion: a mode $r^ne^{2\pi i\theta n}$ with $r>1$ meets the sum with its terms weighted by $r^{-b}$, and a set whose coefficient at $\theta=\frac12$ is positive can have a growing mode there. Consistently with a threshold, the recursion itself switches only above a finite strength of the tilt (Section~\ref{sec:recursion}); the first experiment was run with the other sign and failed, and the sign was then taken from this heuristic. One part of the picture is not heuristic: by Lemma~\ref{lem:arc} an arc centred at zero contains sums of its own points whatever its width, while an arc centred opposite zero is sum-free up to width one third.
+
+\section{Leaving the curve unaided}\label{sec:leave}
+
+We followed $30$ thick random initial sets, with $(L,p)=(2000,0.6)$, $(2000,0.9)$, $(8000,0.4)$, $(8000,0.5)$ and $(8000,0.9)$, towards $2^{30}$ with no tilt put in (computed; twenty-four reached it, six stopped earlier, above $2^{25}$). Each is compared with the curve as its own $(L,p)$ follows it: the median of the sequences of the same $(L,p)$ that lie within $3$ per cent of the curve on the doublings from $2^{26}$ to $2^{30}$; in this section a sequence is on the curve while its density by doubling is within $3$ per cent of this median, and it \emph{departs} at the first doubling from which its density by doubling stays more than $3$ per cent above the median, ending more than $10$ per cent above it. Two of the thirty never joined the decreasing curve (they keep a positive density from $2^{19}$ or earlier); of the other $28$, eight left it (two of these were never within $3$ per cent of the curve itself). The departures by doubling, of the sequences still on the curve entering it, are $1$ of $28$ at $2^{20}$, none of $27$ at $2^{21}$ and at $2^{22}$, $1$ of $27$ at $2^{23}$, $3$ of $26$ at $2^{24}$, none of $23$ at $2^{25}$ and at $2^{26}$, $3$ of $23$ at $2^{27}$, and none of $20$ at $2^{28}$ and at $2^{29}$; with a threshold of $5$ per cent in place of $3$ each moves by at most one doubling and the total, eight, is unchanged. Twenty of the $26$ sequences on the curve at $2^{24}$ were still on it at $2^{30}$.
+
+In these thirty sequences, every departure, and each of the two that never joined the curve, carries one low frequency $\theta^*$ with $1/\theta^*$ between $1.05\,L$ and $1.14\,L$, fixed across doublings. On the doublings from $2^{17}$ to $2^{21}$ such a frequency shows in the early terms with strength $0.05$ to $0.36$ in sequences that stay on the curve (the frequency of each departing sequence, read in a sequence with the same $L$ and $p$ that stays; four sequences in all) and $0.11$ to $0.51$ in those that later leave, more than two doublings before they do. In those four its strength falls to $0.03$ or less between $2^{23}$ and $2^{26}$, while in each sequence that leaves, it stops falling at $0.11$ to $0.20$, two to five doublings before the density departs (in five of the eight at $0.11$ to $0.12$, three to five doublings before), and grows (about $0.2$ two doublings before the departure and $0.22$ to $0.43$ one before); the density lifts off when the strength reaches $0.39$ to $0.76$. At a departure the density does not jump: its decrease slows and stops over about two doublings, and it stays near the level it had there: on the last doubling computed it is $0.81$ to $1.20$ times the curve's value at the doubling of the departure (its local exponent is $0.94$ to $1.03$ on the last doubling; on the one before it is $0.70$ to $1.02$, three of the eight still slowing), while the frequency's strength grows to $0.86$ to $0.91$. More and more of the new terms then have a summand in the initial set, while the number of distinct elements of the initial set so used changes little: from the departure to the last doubling by a factor $0.64$ to $1.69$, against $2.5$ to $46$ for the terms with a summand below $2L$. The sequence settles on one frequency, not a period $P\le4096$: for each such $P$ the share of the terms $m$ of its last complete doubling with $m+P$ a term is at most $1.03$ per cent in the sequence where it is largest and below $0.7$ per cent in the other seven, with no isolated peak in $P$; a period $P$ would give nearly all of them. None of the $20$ sequences still on the curve carries the frequency at $2^{29}$. No initial set is shown to decrease for ever.
+
+\section{Positive density sustaining itself: a proved case and a heuristic}\label{sec:why}
+
+In one case positive density is forced by a short argument. Let $A=U(B)$, where $B$ has at least two elements, so that $U(B)$ is infinite, and suppose that there are a finite set $E$ of positive integers and an $n_0\ge\max B$ such that every term $n>n_0$ has its smaller summand in $E$; let $K=\max E$. If $n>n_0$ is a term, $n=x+y$ with $x<y$, then $x\in E$ and $y=n-x\ge n-K$ is a term. Hence consecutive terms above $n_0$ differ by at most $K$, and the lower density of $A$ is at least $1/K$. The hypothesis holds when, at some frequency, only finitely many terms have their phase outside an open arc $W$ that contains no sum of two of its points: with $M$ the largest of them, a term $n>\max(\max B,2M)$ has its phase in $W$, its two summands cannot both have theirs in $W$, and as $y>n/2>M$ the smaller summand is one of the finitely many. For $U(1,2)$ this is in print: Funayama shows that if only finitely many terms are outliers with respect to a real $\beta$, his letter for the frequency, then for irrational $\beta$ the gaps are bounded and the lower density is positive \cite[Corollary~4.8]{Fun13}, and for every real $\beta$ the natural density exists and is positive \cite[Remark~6.14]{Fun13}. The argument above is elementary, holds for every initial set of two or more elements and every such arc, and gives the explicit bound $1/K$. The gap bound is attained in Proposition~\ref{prop:equality}, where the smaller summands are $1$ and $L$ and the largest gap is $L$. For $U(2,v)$, where the smaller summands are $2$ and $2v+2$ (the only even terms \cite[Theorem~1]{SS}), the bound $1/K$ is the $1/(2(v+1))$ of \cite[Corollary~4]{SS}. It does not reach $U(1,2)$ as computed: there the terms outside the middle third keep appearing ($12$, $32$, $56$ and $104$ new ones in the four decades of Section~\ref{sec:classical}), and what would have to be controlled is how often they serve as smaller summands. Nor do we know that any computed sequence of Section~\ref{sec:planted} has only finitely many terms outside its arc. The rest of this section is heuristic.
+
+Inside a sum-free arc a thin sequence cannot stay thin. If $k$ outliers $o_1,\dots,o_k$ occur as smaller summands, each term $m$ in the arc proposes the $k$ candidates $m+o_1,\dots,m+o_k$, and a candidate whose phase lies in the arc becomes a term when exactly one term proposes it. While the terms are sparse, two proposals rarely coincide. Two proposals $m+o_i$ and $m'+o_j$ coincide exactly when the difference of two terms equals the difference of two outliers; when the smaller summands are few and far apart such differences are rare, and when they contain a run of consecutive integers every small difference occurs many times, as in the proof of Proposition~\ref{prop:run}. A proposal $m+o_i$ lands in the arc only when the phase of $m$ lies on the segment of the outlier $o_i$ (Section~\ref{sec:torus}), so, if the phases of the terms were uniformly distributed on the arc, while the terms are sparse their number would multiply by about $\sum_i\max(0,w-\|\varphi_i\|)/w$ over a stretch of length $\max o_i$, where $\varphi_i$ is the phase of $o_i$ and $w$ the width of the arc, and the growth stops only when coincidences become common, that is, at a density of order one. So zero density is unstable as soon as this sum exceeds one, and coincidences are the only brake: this is the heuristic reason why positive density, once present, would sustain itself, and why, without an arc, where two late terms can also represent a candidate, the brake acts at every scale and the density decreases. What this does not explain is where the arc comes from, nor why it persists at $\{1,2\}$. We have not evaluated this sum for any sequence of this note.
+
+\section{Sequences from small initial sets, on the torus}\label{sec:small}
+
+Figure~\ref{fig:torus3} draws $U(5,7)$ on the summand torus, and Figure~\ref{fig:tube} the integers up to $2000$, for $U(1,2)$ and for $U(5,7)$, each at the height of its phase. In both panels the terms crowd between the two horizontal lines: for $U(1,2)$ they are $194$ of the $666$ integers there against $22$ of the $1334$ outside, and for $U(5,7)$ $216$ of $668$ against $28$ of $1332$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{fig_torus_3.pdf}
+\caption{$U(5,7)$ on the summand torus at its strongest frequency $\theta=0.4899911788$ (strength $|\sum e^{2\pi i\theta m}|/\text{count}=0.876$ over its $227\,745$ terms above $1000$, of which $99.948$ per cent have their phase in the middle third): the representation $m=p+q$, $p<q$, of each of $20\,000$ terms $m\in(2^{19},2^{21}]$, at (phase of $p$, phase of $q$); both halves of the fold drawn. None lies in the patch; $19\,990$ lie in the strips and $10$ have both summands outside the arc. By the clause after Lemma~\ref{lem:arc}, the representations through an outlier of phase $\varphi$ lie on a segment of length $\frac13-\|\varphi\|$, the outlier's distance beyond the nearer end of the arc, so these segments shorten towards the corners of the patch.}\label{fig:torus3}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_strip_n2000_two.pdf}
+\caption{The integers $n\le2000$ for $U(1,2)$ (left, $\theta=0.409258580317$) and $U(5,7)$ (right, $\theta=0.4899911788$), each at the height of its phase: terms, integers with exactly two representations, and the other integers; the two horizontal lines are the ends of the middle third. Left: $22\theta=9.0037$, so the integers of one residue modulo $22$ lie along the gently rising rows ($n$, $n+22$, $n+44$, \dots{} raise the phase by $0.0037$); of the $216$ terms, $194$ lie between the two lines, where they are $194$ of the $666$ integers, and $22$ lie outside. Right: $|\theta-\frac12|=0.0100$, so the integers of one parity lie along the steep rows ($n$, $n+2$, $n+4$, \dots{} lower the phase by $0.02$); of the $244$ terms, $216$ lie between the two lines, where they are $216$ of the $668$ integers, and $28$ lie outside.}\label{fig:tube}
+\end{figure}
+
+\subsection{The classical sequence on the summand strip}\label{sec:classical}
+Figure~\ref{fig:torus5} draws $U(1,2)$ on the summand strip beside one decreasing sequence. For $U(1,2)$, at its frequency fitted from the terms, $\theta=0.409258580317$, the integers of the arc $(\frac13,\frac23)$ split by their number of representations into none, one and several in shares that move little with height (`none' from $0.5402$ to $0.5585$, `one' from $0.2302$ to $0.2221$ over the four decades): $0.5402$, $0.2302$, $0.2296$ on $[10^3,10^4)$, $0.5512$, $0.2241$, $0.2246$ on $[10^4,10^5)$, $0.5586$, $0.2215$, $0.2199$ on $[10^5,10^6)$ and $0.5585$, $0.2221$, $0.2195$ on $[10^6,10^7)$. Since a term above the initial set is exactly an integer with one representation, on any range
+\[
+\text{density}=w\times(\text{share `one' in the arc})+\frac{\text{new terms outside the arc}}{\text{length}},
+\]
+where $w$ is the arc's share of the integers of the range ($0.33300$ to $0.33337$ here). On the terms up to $10^7$ it is a count of the terms split in two: $702=690+12$ terms in $[10^3,10^4)$, $6\,757=6\,725+32$, $66\,499=66\,443+56$ and $666\,285=666\,181+104$ in the following decades, the second summand counting the new terms outside the arc. Without it, `density $=w\times$ the share one' falls short by $1.71$, $0.47$, $0.08$ and $0.02$ per cent. The identity holds at every frequency, but the split between its two summands in the last decade does not: within $\pm2\cdot10^{-10}$ of this $\theta$ the number of new terms outside the arc in $[10^6,10^7)$ ranges from $95$ to $278$. In this form the question of this note reads: why does the share of the integers of the arc with exactly one representation stay near $0.22$?
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_torus_5.pdf}
+\caption{Left: $U(1,2)$ at its fitted frequency; the representation $m=p+q$, $p<q$, of each of $20\,000$ terms $m\in[10^5,10^6]$, at (smaller phase, larger phase) on the summand strip; none of the $20\,000$ drawn lies in the patch, and the sum's phase lies in the middle third for $99.9$ per cent. Right: one decreasing sequence (initial set: thick random on $[1,2000]$, $p=0.6$), all $6\,162$ terms in $(2^{23},2^{24}]$, drawn at the frequency $\theta=0.05222$ that maximises the strength among $\theta\ge10^{-3}$ (this reader's floor; towards zero the maximum is the trivial $\theta\to0$); its strength $0.0549$ is within the range of twenty shuffled draws of the same count in the same doubling ($0.0527\pm0.0022$; the data rank fifth of twenty-one), so no frequency stands out, and the representations fill the strip with no patch or band; the sum's phase lies in the middle third for $30.5$ per cent.}\label{fig:torus5}
+\end{figure}
+
+\subsection{Which initial term has phase zero}
+For $U(a,b)$ with strongest frequency $\theta$ put $\delta=ab\,(\theta-k/a)$, where $k\le a/2$ is the positive integer for which $kb/a$ is nearest to $\frac12$ modulo $1$, when this is less than $1$ in absolute value, and otherwise $\delta=ab\,(\theta-k'/b)$ with $k'$ the integer nearest to $b\theta$; Table~\ref{tab:zero} gives $|\delta|$ for the two-term initial sets with $3\le a<b$, $31\le b\le60$, not periodic below $10^6$. In print, Ross's Table~2 shows the same at $a=3$: for $U(3,v)$, $v=4,5,7,8,10$, the wavelength $2\pi/\alpha$ (his $|\rho_{3,v}|$) is $2.84$, $3.13$, $2.90$, $3.09$, $2.93$, so that the term $3$ has phase near zero, and he writes, with a hedge, that these values ``look like they might alternate around and converge to some value close to 3'' \cite[Table~2]{Ross}. %
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\toprule
+the frequency lies within $|\delta|/(ab)$ of & sequences & $|\delta|$\\
+\midrule
+$k/a$: the term $a$ within $|\delta|/b$ of phase zero & $210$ & $0.191$--$0.272$\\
+$k/b$: the term $b$ within $|\delta|/a$ of phase zero (the smallest such $a$ is $17$) & $70$ & $0.183$--$0.192$\\
+\bottomrule
+\end{tabular}
+\caption{Of the $779$ sequences $U(a,b)$ with $a,b$ coprime, $3\le a<b$ and $31\le b\le60$, the $280$ that our program finds not periodic below $10^6$, by the fraction near their strongest frequency.}\label{tab:zero}
+\end{table}
+
+\section{Two frequencies: the middle third becomes a diamond}\label{sec:diamond}
+
+For $U(a,b)$ with $a,b$ odd and coprime and $9\le a<b\le30$, our earlier note measured two frequencies, one near a fraction $k/a$ and one near $k'/b$ \cite[\S4]{HF}. Place each term by both at once, at the point (phase at the first, phase at the second) of the two-dimensional torus $\R^2/\Z^2$, and let
+\[
+D=\{(x,y)\in\T^2:\ |x-\tfrac12|+|y-\tfrac12|<\tfrac13\}.
+\]
+Of the terms in $[10^6,10^7]$, $99.28$ per cent lie in $D$ for $U(9,17)$, $99.62$ per cent for $U(13,17)$ and $99.71$ per cent for $U(15,19)$; for a hundred random pairs of frequencies the mean share is $22.22$ to $22.23$ per cent in the three sequences (single pairs: $22.07$ to $22.40$), as for $2/9$ of the torus, and with the second phase permuted among the terms, which keeps both one-frequency profiles, it is $76.8$ to $78.9$ per cent (five draws for each sequence; the means are $78.1$, $76.9$ and $78.7$ per cent, and each standard deviation is below $0.1$ per cent). So the two phases are concentrated together, not only each in its own arc.
+
+\begin{proposition}\label{prop:diamond}
+$D$ is sum-free in $\T^2$, and its area is $2/9$.
+\end{proposition}
+\begin{proof}
+$D$ is the open square with vertices $(\frac12\pm\frac13,\frac12)$ and $(\frac12,\frac12\pm\frac13)$, inside the unit square, so its area is $2\cdot(\frac13)^2$. If $u,v\in\R^2$ have $|u|_1,|v|_1<\frac13$, then $|u+v|_1<\frac23$, while every point of $(\frac12,\frac12)+\Z^2$ is at $\ell^1$-distance at least $1$ from $0$; so $(\frac12,\frac12)+u+(\frac12,\frac12)+v\equiv u+v$ is at $\ell^1$-distance more than $\frac13$ from $(\frac12,\frac12)+\Z^2$, that is, outside $D$.
+\end{proof}
+
+\begin{remark}\label{rem:boundary}
+The closure of $D+D$ contains the whole boundary of $D$, whereas the closure of the sum set of the middle third meets the closed arc $[\frac13,\frac23]$ at its two endpoints only. Indeed $D+D$ is the union of the open $\ell^1$ balls of radius $\frac23$ about the points of $\Z^2$, and $D$ is the open $\ell^1$ ball of radius $\frac13$ about $(\frac12,\frac12)$, at $\ell^1$-distance exactly $1$ from the four points $(0,0)$, $(1,0)$, $(0,1)$, $(1,1)$; each side of $D$ lies on a side of the ball about one of them (the side $x+y=\frac23$, $\frac16\le x\le\frac12$, on that about $(0,0)$, and so on). The sum set of $(\frac13,\frac23)$ is the open arc $(-\frac13,\frac13)$, whose closure meets $[\frac13,\frac23]$ at $\frac13$ and $\frac23$ only.
+\end{remark}
+
+Measured with the same program on $[10^6,10^7]$, the share of the terms outside the sum-free set is ten to fifty times smaller with one frequency than with two: $0.014$ to $0.029$ per cent of the terms of the one-frequency sequences $U(7,15)$, $U(7,17)$ and $U(7,19)$ lie outside the middle third at their frequency, against $0.29$ to $0.72$ per cent of the terms of $U(9,17)$, $U(13,17)$ and $U(15,19)$ outside $D$ (computed; three sequences each, and no law is claimed). We claim no cause for this difference.
+
+Steinerberger observed that $\cos(\alpha a_n)<0$ for all computed terms but four \cite{St}, and the terms of $U(1,2)$ lie, all but a thin set of outliers that keeps growing (Section~\ref{sec:classical}), in the middle third, a sum-free subset of the circle (the histogram of \cite{St}; \cite{GM}); here they lie, up to $0.3$ to $0.7$ per cent, in a sum-free subset of the two-dimensional torus: the analogous statement one dimension up, with a larger share outside. Figure~\ref{fig:torus4} shows $U(13,17)$. The nearest two-frequency set in print is Ross's sum-free set $A_\alpha\cap A_\beta$ \cite[\S5.2.1]{Ross}, whose two phases each lie in their own middle third: its square, of area $1/9$, is inscribed in $D$. Funayama works with one frequency at each of fourteen of the twenty-three sequences of one of his families \cite[Lemma~7.6]{Fun16}. We do not claim that $D$ is the set of phases of the terms (some terms lie outside it at every initial set computed), that it is maximal, or that the frequencies exist.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{fig_torus_4.pdf}
+\caption{$U(13,17)$ on its two-frequency torus, at the frequencies $0.3837046031$ and $0.1167724487$: its $315\,435$ terms in $[10^6,10^7]$, and the outline of $D$, of area $2/9$, in which all but $0.38$ per cent of them lie.}\label{fig:torus4}
+\end{figure}
+
+\section{What is proved, and what is open}\label{sec:proved}
+
+Table~\ref{tab:status} lists the main statements of the note with their status.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.66\textwidth}ll}
+\toprule
+claim & status & section\\
+\midrule
+an open arc is sum-free iff $\|c\|\ge3w/2$; the strip of one outlier & proved & \ref{sec:torus}\\
+twenty-three decreasing sequences, computed up to $2^{29}$ or a time limit (one to $2^{30}$), follow one curve & computed & \ref{sec:regimes}\\
+six decreasing sequences follow Wunderlich's recursion iterated from their own initial sets ($0.984$ to $1.019$ from $2^{20}$ or $2^{21}$) & computed & \ref{sec:regimes}\\
+the closure of the model gives the density of the sequence computed to $2^{30}$ to within one per cent from $2^{21}$ on & heuristic & \ref{sec:regimes}\\
+the expansion to the next order of the recursion's count of terms, from $p(1)=p(2)=1$ & \begin{tabular}[t]{@{}l@{}}heuristic in the\\ supplement (Section~S2);\\ a computer-assisted\\ proof in the supplement,\\ read blind twice\end{tabular} & \ref{sec:regimes}\\
+a tilt opposite zero gives positive density at $\theta_0$ ($12$ of $12$ at two frequencies and two strengths; $30$ of $30$ at ten further frequencies); the other sign, none of $42$ & computed & \ref{sec:planted}\\
+the recursion \eqref{eq:wrec} from the same tilted initial sets makes the same switch ($12$ of $12$ each way) & computed & \ref{sec:recursion}\\
+from a smooth tilted profile the recursion switches only opposite zero and only above a strength that falls with $L$ (three lengths) & computed & \ref{sec:recursion}\\
+the sequences level off or leave the curve where the recursion from the same set stays on it: at $L=2000$, $a=0.30$ (six of six level off, against none) and at the low frequency (eight of fifteen: five level off and three leave the curve without levelling off) & computed & \ref{sec:recursion}\\
+why the sign of the tilt decides & heuristic & \ref{sec:planted}\\
+eight of twenty-eight sequences leave the decreasing curve unaided (two of them were never within $3$ per cent of the curve), each at one frequency & computed & \ref{sec:leave}\\
+the run bound and its equality case (the proof of the latter in the supplement) & proved & \ref{sec:runs}\\
+between one and $s$ representations: eventually periodic for $s=2,\dots,60$ & certified by a finite check & \ref{sec:runs}\\
+the split of $U(1,2)$ by decade to $10^7$ and its identity & computed & \ref{sec:small}\\
+the frequency of $U(a,b)$ near $k/a$ or $k/b$ (Table~\ref{tab:zero}) & computed & \ref{sec:small}\\
+$D$ is sum-free, of area $2/9$, and its sum set closes on its boundary & proved & \ref{sec:diamond}\\
+all but $0.3$ to $0.7$ per cent of the terms in $[10^6,10^7]$ of three $U(a,b)$ lie in $D$ & computed & \ref{sec:diamond}\\
+if from some point on every term has its smaller summand in a fixed finite set (as when only finitely many terms lie outside a sum-free arc), the lower density is positive & proved & \ref{sec:why}\\
+positive density, once present, sustains itself & heuristic & \ref{sec:why}\\
+positive upper density forces a nonzero frequency & proved in \cite{HF} & \ref{sec:intro}\\
+the decrease is permanent; why $\{1,2\}$ has its frequency and its density & open & \ref{sec:proved}\\
+\bottomrule
+\end{tabular}
+\caption{The main statements of the note and their status.}\label{tab:status}
+\end{table}
+
+\emph{Not proved.} We do not prove that the density of any sequence of the rule tends to zero, and state no conjecture that it does. The closure of Section~\ref{sec:regimes} is heuristic, and we claim no rate for any sequence; nor that every initial set falls into one of the two regimes; nor why $\{1,2\}$ has positive density, beyond the fact, from print, that its number of terms up to $N$ stays near $0.074\,N$ for $N=10^6,\dots,10^{12}$ \cite[Table~1]{GM}.
+
+\emph{Open.} Why $\{1,2\}$ and other small initial sets are tilted towards a sum-free arc of some circle is open. So is whether a decreasing sequence can decrease for ever, and what makes a sequence leave the curve:
+
+\begin{question}\label{q:permanent}
+Is the decrease permanent for any finite initial set of at least two elements: is there one whose density by doubling tends to zero?
+\end{question}
+
+\begin{question}\label{q:escape}
+Why does the rule take the positive-density solution where the recursion \eqref{eq:wrec} from the same initial set does not --- at weaker tilts, at the low frequency of Section~\ref{sec:leave} and, most of all, at $\{1,2\}$?
+\end{question}
+
+\begin{question}\label{q:threshold}
+Does the least strength of the tilt at which the recursion from a smooth tilted profile switches tend to zero as $L\to\infty$?
+\end{question}
+
+The evidence so far is in Sections~\ref{sec:planted} and~\ref{sec:leave}: of the unaided departures, three of the twenty-three sequences still on the curve left at $2^{27}$ and none at $2^{28}$ or $2^{29}$, and no trend is read from twenty sequences; each is preceded by a low frequency that fails to fade; and an initial set tilted strongly enough (Table~\ref{tab:dose}) towards a sum-free arc of a chosen frequency takes up that frequency. We have no law for the tilt needed. How thickly the arc is populated near its ends is not treated here. In the form of the identity of Section~\ref{sec:classical}, the question of this note reads: why does the share of the integers of the arc with exactly one representation stay near $0.22$?
+
+\begin{question}\label{q:random}
+Fix $0<p<1$, $0<a\le1$ with $p(1+a)\le1$, and a frequency $0<\theta_0\le\frac12$. Let $B_L\subset[1,L]$ contain each integer independently with probability $p$, and let $B_L^{-}\subset[1,L]$ contain $n$ independently with probability $p\,(1-a\cos2\pi\theta_0n)$. As $L\to\infty$: (a) does the probability that $U(B_L)$ has positive upper density tend to $0$? (b) is there a function $H(L)$ such that, for every $\varepsilon>0$, the probability of the following event tends to $1$: $U(B_L^{-})$ has positive lower density, and the frequency in $[\theta_0/2,\frac12]$ at which its terms in $(H(L),2H(L)]$ are strongest (the least such frequency, if there are several) lies within $\varepsilon$ of $\theta_0$?
+\end{question}
+The computations of Sections~\ref{sec:regimes} and~\ref{sec:planted} are at $L\le8000$ and do not decide either part; in them, of the twenty-one untilted sets at each length, none follows the decreasing curve at $L=500$, nine at $L=2000$ and thirteen at $L=8000$ (Table~\ref{tab:regimes}), and a fall with $L$ of the tilt needed is seen only in the recursion (Section~\ref{sec:recursion}).
+
+\section{Code and data}\label{sec:code}
+The programs behind the computations, tables and figures of this note, the stored outputs from which its numbers are read, and the commands that reproduce them --- in full, or in a reduced form where the full run takes hours --- are at \url{https://github.com/whyitholds/ulam-linear-growth}.
+
+\appendix
+\section{Runs in the initial set}\label{sec:runs}
+
+A \emph{run} is a set $\{s,s+1,\dots,s+r-1\}$ of consecutive integers contained in a sequence; the \emph{run cut} at length $k$ of an initial set removes the $(k+1)$-th, $2(k+1)$-th, \dots\ element of each maximal run, so that no run is longer than $k$. What the run cut does to thick random initial sets, with its table and figure, is in the supplement (Section~S1).
+
+What runs do provably is bound the density from above. The following uses the counting argument of a lemma that is in print: Hinman, Kuca, Schlesinger and Sheydvasser prove that if $a$ and $a+k$ are terms of $U(1,n)$ with $1\le k\le n$, then no integer of $[a+k+n,\,a+2n]$ is a term, because each has the two representations $(a+k)+(n+i)$ and $a+(n+k+i)$ \cite[Lemma~2.4, journal version]{HKSS} (we read it with $a>2n$, which makes the two representations distinct and each of distinct summands; the printed statement does not carry this condition, and at $a=1$, $k=1$ in $U(1,2)$ the integer $4=1+3$ is a term), and Funayama uses the same count for $U(1,2)$ \cite[Lemma~A]{Fun11}; for $U(1,2)$ the case $r=4$ implies the statement of Gibbs and McCranie quoted in Section~\ref{sec:prior} \cite[p.~1]{GM}. What we add is its form for a run in an arbitrary finite initial set, its sharpness, and for such sets the bound for a run not beginning at $1$ (supplement, Section~S1). We have not found these in the works we read (Section~\ref{sec:prior}).
+
+\begin{proposition}[the run bound]\label{prop:run}
+Let $B$ be a finite set of positive integers, let $A=U(B)$, and let $r\ge1$ be such that $1,2,\dots,r$ all belong to $A$. If $a<b<c$ are consecutive elements of $A$ with $a>r$ and $c>\max B$, then $c-a\ge r+1$. Consequently every set of $r+1$ consecutive integers greater than $\max(\max B,r)$ contains at most two elements of $A$, and the upper Banach density of $A$ is at most $2/(r+1)$.
+\end{proposition}
+
+\begin{proof}
+Put $d=b-a$. If $d\ge r$, then $c-a>d\ge r$. Let $d\le r-1$ and $1\le i\le r-d$. The integer $b+i$ has the representations $b+i=i+b=(d+i)+a$, and $i<d+i\le r<a<b$, so the summands of each pair are distinct elements of $A$ and the two pairs differ. Hence no such $b+i$ with $b+i>\max B$ is an element of $A$; as $c>\max B$ is the next element after $b$, $c\ge b+r-d+1$, that is, $c-a\ge r+1$. If $r+1$ consecutive integers above $\max(\max B,r)$ contained three elements of $A$, the least of them and the next two elements of $A$ would contradict this. Put $y_0=\max(\max B,r)+1$; an interval of $T$ consecutive integers contains at most $y_0$ integers below $y_0$, and the rest is covered by $\lceil T/(r+1)\rceil$ sets of $r+1$ consecutive integers above $\max(\max B,r)$, so it contains at most $2\lceil T/(r+1)\rceil+y_0$ elements of $A$.
+\end{proof}
+
+The hypothesis $a>r$ is where the rule's requirement of distinct summands enters: it keeps $d+i$ and $a$ apart. Without it the bound fails: $4,6,8$ are consecutive terms of $U(1,2)$, which contains $1,2,3,4$, and span only $4$, since $8=2+6=4+4$ and $4+4$ is not a representation. Without $c>\max B$ the initial set itself can hold three consecutive integers, as $\{1,2,3,37,38,39\}$ does. For $U(1,2)$, where $r=4$, the proposition gives density at most $2/5$, weaker than the printed bounds $6/17$ \cite[Theorem~4.3]{HKSS} and $21/83$ \cite{Fun11}. We checked the proposition, with $r$ the longest run $1,\dots,r$, for all $2\,048$ initial sets $B\ni1$ in $[1,12]$ up to $400$, all $B\ni1$ in $[1,14]$ up to $700$, and $218$ further sets containing $1$ up to $6000$; in $U(1,2)$ up to $60\,000$ the least span of three consecutive terms from $6$ on is $5$, reached $652$ times, first at $(6,8,11)$. These computations are not used in the proofs.
+
+\begin{proposition}[equality]\label{prop:equality}
+Let $L\ge6$ and $M=L+1$. The terms of $U(\{1,\dots,L\})$ greater than $L$ are exactly the six terms $2M-4$, $2M-2$, $3M-4$, $3M-2$, $4M-4$, $4M-2$ and the terms $kM-3$ and $kM-2$ for every $k\ge5$. So the sequence has density $2/(L+1)$, and Proposition~\ref{prop:run} is attained for $r=L$.
+\end{proposition}
+
+The period $M=L+1$ is the first integer that the rule leaves out: $L+1=1+L=2+(L-1)$ has two representations. The proof is in the supplement (Section~S1). For $r=2,3,4$ the initial set $\{1,\dots,r\}$ gives $U(1,2)$ itself, and for $r=5$ the list does not hold (on the circle of $M=6$ places a sum of two late terms comes round onto a place of the terms themselves; the proof uses $L\ge6$ for exactly this).
+
+\emph{Between one and $s$ representations.} Let the rule from $\{1,2\}$ admit $n\ge3$ when the number of its representations by earlier terms is between $1$ and $s$. For $s=2,3,4$ these sequences are A060470, A060471 and A060472 of the OEIS (H.~Bottomley, 2001) \cite{OEIS}. For every $s$ from $2$ to $60$ the sequence is eventually periodic: this is certified by a finite check of an explicit certificate for each $s$; the certificates, the lemma that turns them into a proof and the program that checks them are in the repository of Section~\ref{sec:code}. Its density is $1/3$ when $3$ divides the period and slightly more otherwise ($20/59$ at $s=22$). With two or more representations allowed, for $s=2,\dots,60$ (certified), the sequence is eventually periodic, and from some point on its terms are exactly the integers whose phase, at a frequency $k/P$ with $P$ the period, lies in a discrete middle third, an interval of residues of the largest length a sum-free interval can have, $\lfloor(P+1)/3\rfloor$ (not unique when $3\mid P$); `exactly one' is the case of the family that is not known to be.
+
+\section*{Use of AI tools}
+Except as stated below, the results, proofs, programs and text of this note were produced by Anthropic's Claude models (Opus and Fable, 2026 versions) under my direction. The summand torus of Section~\ref{sec:torus} is my representation; so are the idea that runs of consecutive integers in the initial set switch off clusters of possible terms, which the supplement tests (Section~S1), and the rule with between one and $s$ representations. The decrease from thick random initial sets was found, and the run bound stated, by a model. The expansion of the count in Section~\ref{sec:regimes} and the general form of the argument that opens Section~\ref{sec:why} were produced by OpenAI's GPT-6 in my dialogue with it; the computer-assisted proof in the supplement was produced by the same model working as a coding agent (Codex) on a task set to it under my direction. I chose these results for a note, agreed the central claims and their limits before the text was written, and edited the drafts. The checking was done by models: the proved statements and the whole note were read blind by fresh model readers in copies that carried a planted error, a read counting only when the error was found, and the numbers computed for this note were checked against the stored outputs of the programs that produced them. The record of these reads and checks, and of what they changed, is in the repository. I take full responsibility for the content of this note. No AI tool is an author.
+
+\bibliographystyle{amsplain}
+{\small
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\begin{thebibliography}{99}
+
+\bibitem{Be}
+P.~Bennett, \emph{The sum-free process}, arXiv:1502.01644, version~2 (2019).
+
+\bibitem{CE96}
+N.~J. Calkin and P.~Erd\H{o}s, \emph{On a class of aperiodic sum-free sets}, Math. Proc. Cambridge Philos. Soc. \textbf{120} (1996), 1--5.
+
+\bibitem{CF}
+J.~Cassaigne and S.~R. Finch, \emph{A class of $1$-additive sequences and quadratic recurrences}, Experiment. Math. \textbf{4} (1995), no.~1, 49--60.
+
+\bibitem{Ch2}
+P.~Chojecki, \emph{A toral packet for the Ulam sequence $U(1,2)$: sum-free cores, phase laws, and spectral trapping}, preprint, ulam.ai, 20 March 2026.
+
+\bibitem{Finch1991}
+S.~R. Finch, \emph{Conjectures about $s$-additive sequences}, Fibonacci Quart. \textbf{29} (1991), 209--214.
+
+\bibitem{F92a}
+\bysame, \emph{On the regularity of certain $1$-additive sequences}, J. Combin. Theory Ser. A \textbf{60} (1992), 123--130.
+
+\bibitem{F92b}
+\bysame, \emph{Patterns in $1$-additive sequences}, Experiment. Math. \textbf{1} (1992), 57--63.
+
+\bibitem{Fun1}
+S.~Funayama, \emph{A criterion for sign alternation along parent chains in Ulam sequences}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.23864663}.
+
+\bibitem{Fun3}
+\bysame, \emph{Truncated Ulam sequences and the question of eventual periodicity}, preprint, version~2, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24532564}.
+
+\bibitem{Fun11}
+\bysame, \emph{The upper density of the Ulam sequence is at most 21/83}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24475187}.
+
+\bibitem{Fun12}
+\bysame, \emph{An Ulam-type sequence with a quadratic irrational frequency and exactly 21 outliers}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24475235}.
+
+\bibitem{Fun13}
+\bysame, \emph{If the Ulam sequence had finitely many outliers: bounded type, staircase windows, and clock worlds}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24475396}.
+
+\bibitem{Fun15}
+\bysame, \emph{Irregular $(1,2)$-additive sequences with bounded differences}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24475487}.
+
+\bibitem{Fun16}
+\bysame, \emph{The frequency of the Ulam sequence and arc crystals from its initial terms}, preprint, version~2, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24523301}.
+
+\bibitem{Gibbs}
+P.~Gibbs, \emph{A conjecture for Ulam sequences}, viXra:1508.0045, version~2 (2015).
+
+\bibitem{GM}
+P.~Gibbs and J.~McCranie, \emph{The Ulam numbers up to one trillion}, viXra:1711.0134, version~2 (2017).
+
+\bibitem{Guy}
+R.~K. Guy, \emph{Unsolved problems in number theory}, 3rd ed., Springer, New York, 2004.
+
+\bibitem{HKSS}
+J.~Hinman, B.~Kuca, A.~Schlesinger, and A.~Sheydvasser, \emph{Rigidity of Ulam sets and sequences}, Involve \textbf{12} (2019), no.~3, 521--539; the cited bounds appear, as Corollary~4.2 and Theorem~4.3, in the authors' preprint \emph{The unreasonable rigidity of Ulam sets}, arXiv:1711.00145, version~1 (2017), and the counting lemma as Lemma~2.4 of the journal version.
+
+
+\bibitem{Kr}
+N.~Kravitz, \emph{The Ulam sequence grows subexponentially}, arXiv:2611.17584, version~1 (2026).
+
+\bibitem{KS}
+N.~Kravitz and S.~Steinerberger, \emph{Ulam sequences and Ulam sets}, arXiv:1705.01883, version~3 (2018).
+
+\bibitem{Ku}
+B.~Kuca, \emph{Structures in additive sequences}, arXiv:1804.09594, version~1 (2018).
+
+\bibitem{LS}
+T.~{\L}uczak and T.~Schoen, \emph{On the maximal density of sum-free sets}, Acta Arith. \textbf{95} (2000), 225--229.
+
+\bibitem{Muller}
+P.~N. Muller, \emph{On properties of unique summation sequences}, Master's thesis, State University of New York at Buffalo, 1966; not seen by us.
+
+\bibitem{OEIS}
+OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, sequences A060470, A060471 and A060472 (contributed by H.~Bottomley, 2001), \url{https://oeis.org}.
+
+\bibitem{Queneau1972}
+R.~Queneau, \emph{Sur les suites $s$-additives}, J. Combin. Theory Ser. A \textbf{12} (1972), 31--71.
+
+\bibitem{Ross}
+D.~Ross, \emph{The Ulam sequence and related phenomena}, PhD thesis, University of Wisconsin--Madison, 2016.
+
+\bibitem{RossN}
+\bysame, \emph{wip-ulam}, online notes and code (README), GitHub repository \url{daniel3735928559/wip-ulam}.
+
+\bibitem{SS}
+J.~Schmerl and E.~Spiegel, \emph{The regularity of some $1$-additive sequences}, J. Combin. Theory Ser. A \textbf{66} (1994), 172--175.
+
+\bibitem{HF}
+A.~Shostka, \emph{Ulam sequences of positive upper density have a hidden frequency on average}, preprint, 3 December 2026, \url{https://github.com/whyitholds/ulam-hidden-frequency}, doi:10.5281/zenodo.24785295.
+
+\bibitem{St}
+S.~Steinerberger, \emph{A hidden signal in the Ulam sequence}, Experimental Mathematics \textbf{26} (2017), no.~4, 460--467; cited here from arXiv:1507.00267, version~6.
+
+\bibitem{Ulam1964}
+S.~M. Ulam, \emph{Problems in modern mathematics}, Science Editions, Wiley, New York, 1964.
+
+\bibitem{W71a}
+M.~C. Wunderlich, \emph{The improbable behaviour of Ulam's summation sequence}, in: Computers in Number Theory (A.~O.~L. Atkin and B.~J. Birch, eds.), Academic Press, London, 1971, pp.~249--257.
+
+\bibitem{W71b}
+\bysame, \emph{The use of bit and byte manipulation in computing summation sequences}, BIT \textbf{11} (1971), 217--224.
+
+\end{thebibliography}
+}
+
+\end{document}

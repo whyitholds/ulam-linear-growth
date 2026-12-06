@@ -1,0 +1,20 @@
+members to 10000000: 740368; first ten [1, 2, 3, 4, 6, 8, 11, 13, 16, 18]
+FFT rounding max 7.28e-11
+GATE member <=> r = 1 on 3..10^7: violations 0
+RED one member removed: violations 1 (must be > 0)
+decade | w | none / one / several | members | in + out | shortfall without out
+[1e3,1e4) | 0.33300 | 0.5402 / 0.2302 / 0.2296 | 702 | 690 + 12 (identity True) | 1.71%
+[1e4,1e5) | 0.33337 | 0.5512 / 0.2241 / 0.2246 | 6757 | 6725 + 32 (identity True) | 0.47%
+[1e5,1e6) | 0.33333 | 0.5586 / 0.2215 / 0.2199 | 66499 | 66443 + 56 (identity True) | 0.08%
+[1e6,1e7) | 0.33333 | 0.5585 / 0.2221 / 0.2195 | 666285 | 666181 + 104 (identity True) | 0.02%
+members of [1e6,1e7): 666285; outside the open middle third at theta12: 104
+near-boundary members examined exactly: 1221; crossing events in the interval: 403
+over theta12 +- 2e-10: min 95 at theta12-2.060e-11, max 278 at theta12+2.000e-10; at theta12 104
+  theta12 -2.0e-10: outside 181
+  theta12 -1.0e-10: outside 116
+  theta12 -0.5e-10: outside 103
+  theta12 +0.0e-10: outside 104
+  theta12 +0.5e-10: outside 120
+  theta12 +1.0e-10: outside 149
+  theta12 +2.0e-10: outside 278
+at Steinerberger's printed alpha (theta = 2.5714474995/(2 pi) in double): outside 186; theta_St - theta12 = +1.297e-10

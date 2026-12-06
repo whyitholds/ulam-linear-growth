@@ -1,0 +1,43 @@
+world s 3 basis r:2000:0.6 seed 2000000601 L 2000 nbasis 1185 reached 33816575 stopped 1 secs 60.0 members 221963
+oct 0 2
+oct 1 2
+oct 2 1
+oct 3 6
+oct 4 9
+oct 5 17
+oct 6 37
+oct 7 73
+oct 8 146
+oct 9 285
+oct 10 607
+oct 11 13
+oct 12 23
+oct 13 62
+oct 14 114
+oct 15 220
+oct 16 441
+oct 17 846
+oct 18 1719
+oct 19 3437
+oct 20 6872
+oct 21 13703
+oct 22 27342
+oct 23 54711
+oct 24 109564
+partial_upto 33816575
+rep 11 ints 300 174.3 0 174.2 non 299 174.8 0 174.8 mem 13 3 0 4.418 allLL 0.0000 pairsLL 0.0000
+rep 12 ints 300 9.433 0.01 9.378 non 300 9.433 0.01 9.378 mem 23 3 0 7.103 allLL 0.0000 pairsLL 0.0000
+rep 13 ints 300 8.417 0.14 8.503 non 300 8.417 0.14 8.503 mem 62 3 0.01613 7.731 allLL 0.0000 pairsLL 0.0054
+rep 14 ints 300 8.923 0.46 8.789 non 298 8.963 0.4597 8.8 mem 114 3 0.1053 7.662 allLL 0.0000 pairsLL 0.0351
+rep 15 ints 300 9.283 1.117 9.332 non 299 9.304 1.12 9.336 mem 220 3 0.1773 8.072 allLL 0.0000 pairsLL 0.0591
+rep 16 ints 300 9.657 1.863 9.841 non 299 9.679 1.866 9.839 mem 300 3 0.3233 8.811 allLL 0.0000 pairsLL 0.1078
+rep 17 ints 300 12.31 4.503 12.09 non 299 12.34 4.518 12.09 mem 300 3 0.5167 11.69 allLL 0.0000 pairsLL 0.1722
+rep 18 ints 300 16.81 9.09 16.06 non 295 17.05 9.237 16.06 mem 300 3 0.48 16.15 allLL 0.0033 pairsLL 0.1600
+rep 19 ints 300 25.11 17.25 24.42 non 300 25.11 17.25 24.42 mem 300 3 0.4867 24.62 allLL 0.0067 pairsLL 0.1622
+rep 20 ints 300 41.97 34.23 41.62 non 297 42.36 34.58 41.59 mem 300 3 0.5 41.51 allLL 0.0133 pairsLL 0.1667
+rep 21 ints 300 74.1 66.31 74.05 non 297 74.82 66.98 74.11 mem 300 3 0.63 75.13 allLL 0.0233 pairsLL 0.2100
+rep 22 ints 300 148.2 140.5 142.8 non 297 149.7 141.9 142.5 mem 300 3 0.5233 142 allLL 0.0133 pairsLL 0.1744
+rep 23 ints 300 316.9 309 274.1 non 299 318 310 274.4 mem 300 3 0.5433 275.6 allLL 0.0200 pairsLL 0.1811
+rep 24 ints 300 528.4 520.6 543.1 non 295 537.3 529.4 544.1 mem 300 3 0.6133 543.4 allLL 0.0300 pairsLL 0.2044
+window 8388608 16777216 late_members 54711
+fourier count 54711 window 8388608 16777216 | top line 0.8923 at theta 0.0004339 (irrational-looking) | top residue TV 0.0161 at q=63 empty 0 | ARM line 0.0439 TV 0.0155 at q=59

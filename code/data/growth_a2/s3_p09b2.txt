@@ -1,0 +1,44 @@
+world s 3 basis r:2000:0.9 seed 2000000902 L 2000 nbasis 1787 reached 67108864 stopped 0 secs 0.1 members 1789
+oct 0 2
+oct 1 2
+oct 2 3
+oct 3 7
+oct 4 16
+oct 5 28
+oct 6 59
+oct 7 111
+oct 8 227
+oct 9 469
+oct 10 863
+oct 11 2
+oct 12 0
+oct 13 0
+oct 14 0
+oct 15 0
+oct 16 0
+oct 17 0
+oct 18 0
+oct 19 0
+oct 20 0
+oct 21 0
+oct 22 0
+oct 23 0
+oct 24 0
+oct 25 0
+rep 11 ints 300 378.3 0 378.3 non 300 378.3 0 378.3 mem 2 3 0 3.875 allLL 0.0000 pairsLL 0.0000
+rep 12 ints 300 0.8033 0 0.8022 non 300 0.8033 0 0.8022 mem 0 nan nan nan allLL nan pairsLL nan
+rep 13 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 14 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 15 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 16 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 17 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 18 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 19 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 20 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 21 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 22 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 23 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 24 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 25 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+window 8388608 16777216 late_members 0
+fourier count 0 window 8388608 16777216 | top line nan at theta 0.0000010 (irrational-looking) | top residue TV nan at q=2 empty 0 | ARM line nan TV nan at q=2

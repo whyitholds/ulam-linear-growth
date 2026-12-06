@@ -1,0 +1,81 @@
+iter 0  c_eff/(pi/2) at 2^20, 2^28, 2^40: 0.9098 0.9315 0.9520
+iter 1  c_eff/(pi/2) at 2^20, 2^28, 2^40: 0.9073 0.9357 0.9545
+iter 2  c_eff/(pi/2) at 2^20, 2^28, 2^40: 0.9108 0.9365 0.9543
+iter 3  c_eff/(pi/2) at 2^20, 2^28, 2^40: 0.9127 0.9360 0.9542
+floor mode: const
+ j  measured     closure(pi/2)  ratio   refined(c_eff)  ratio   1-2ln2/ln(1.5*2^j)
+20  1.9255e-03   1.8713e-03     1.029   1.9509e-03      0.987   0.9028
+21  1.4019e-03   1.3519e-03     1.037   1.4068e-03      0.997   0.9073
+22  1.0183e-03   9.7573e-04     1.044   1.0137e-03      1.005   0.9114
+23  7.3457e-04   7.0363e-04     1.044   7.2996e-04      1.006   0.9152
+24  5.2655e-04   5.0702e-04     1.039   5.2530e-04      1.002   0.9186
+25  3.8072e-04   3.6508e-04     1.043   3.7778e-04      1.008   0.9218
+26  2.7221e-04   2.6270e-04     1.036   2.7154e-04      1.002   0.9248
+27  1.9526e-04   1.8891e-04     1.034   1.9506e-04      1.001   0.9275
+28  1.4023e-04   1.3578e-04     1.033   1.4005e-04      1.001   0.9300
+29  1.0047e-04   9.7531e-05     1.030   1.0051e-04      1.000   0.9324
+alpha at 2^30: closure 0.5220  refined 0.5207
+alpha at 2^40: closure 0.5167  refined 0.5160
+lam(mid 2^28): closure 11.347 refined 11.313 (measured 11.40, data/growth/r_decay_L2000_p0.6_s2000601.txt, pairs_r)
+
+EXT1  point values at n = 2^j: recursion p, ext p (with corr), ext lead term, closure(pi/2), closure(c_eff);  rel. error vs recursion in %
+ j   p_rec        ext      lead      clos_pi2  clos_ceff
+14  1.618381e-02   -0.219   -15.158    -5.880    -1.476
+15  1.175347e-02   -0.160   -14.495    -5.510    -0.449
+16  8.524115e-03   -0.115   -13.899    -5.189    -0.099
+17  6.174257e-03   -0.082   -13.359    -4.907    -0.011
+18  4.467054e-03   -0.057   -12.867    -4.656    -0.012
+19  3.228515e-03   -0.037   -12.416    -4.430    -0.032
+20  2.331142e-03   -0.021   -12.000    -4.227    -0.048
+21  1.681719e-03   -0.009   -11.615    -4.043    -0.054
+22  1.212237e-03   +0.001   -11.258    -3.875    -0.051
+23  8.731699e-04   +0.009   -10.925    -3.721    -0.044
+24  6.285084e-04   +0.016   -10.613    -3.579    -0.035
+25  4.521123e-04   +0.021   -10.322    -3.448    -0.025
+EXT1b  ext p(n)/closure(c_eff) p(n)  (pure formula vs formula; no recursion) at n = 2^j
+ 20  ext/clos_ceff 1.00026   ext/clos_pi2 1.04392
+ 24  ext/clos_ceff 1.00050   ext/clos_pi2 1.03728
+ 28  ext/clos_ceff 1.00035   ext/clos_pi2 1.03240
+ 30  ext/clos_ceff 1.00032   ext/clos_pi2 1.03041
+ 40  ext/clos_ceff 1.00040   ext/clos_pi2 1.02330
+ 60  ext/clos_ceff nan   ext/clos_pi2 1.01589
+100  ext/clos_ceff nan   ext/clos_pi2 1.00973
+EXT2  octave mean densities (2^j, 2^(j+1)]: recursion, ext p, ext A-difference, closure(pi/2), closure(c_eff); % vs recursion where the recursion exists, else vs closure(c_eff)
+ j   rec          ext_p     extA-diff   clos_pi2   clos_ceff   [ratios in %]
+16  7.1528e-03  7.1460e-03  -0.095   +0.043   -5.034   -0.040   (ref=rec)
+17  5.1778e-03  5.1743e-03  -0.067   +0.039   -4.770   -0.007   (ref=rec)
+18  3.7440e-03  3.7423e-03  -0.045   +0.035   -4.534   -0.021   (ref=rec)
+19  2.7046e-03  2.7038e-03  -0.028   +0.032   -4.321   -0.040   (ref=rec)
+20  1.9519e-03  1.9516e-03  -0.014   +0.029   -4.128   -0.051   (ref=rec)
+21  1.4075e-03  1.4075e-03  -0.003   +0.027   -3.953   -0.053   (ref=rec)
+22  1.0142e-03  1.0142e-03  +0.005   +0.025   -3.792   -0.048   (ref=rec)
+23  7.3025e-04  7.3034e-04  +0.013   +0.023   -3.644   -0.039   (ref=rec)
+24  5.2545e-04  5.2555e-04  +0.018   +0.022   -3.508   -0.029   (ref=rec)
+25     --      3.7795e-04  +0.043   +0.041   -3.363   +0.000   (ref=clos_ceff)
+26     --      2.7164e-04  +0.039   +0.032   -3.254   +0.000   (ref=clos_ceff)
+27     --      1.9513e-04  +0.036   +0.024   -3.151   +0.000   (ref=clos_ceff)
+28     --      1.4010e-04  +0.034   +0.019   -3.054   +0.000   (ref=clos_ceff)
+29     --      1.0054e-04  +0.033   +0.015   -2.962   +0.000   (ref=clos_ceff)
+EXT3  A_N: recursion A(2^j) vs ext A formula
+14  A_rec 481.9536  ext 482.7825  err +0.1720 %  lead 2sqrt(NX/pi) err -6.645 %
+15  A_rec 704.7549  ext 705.7001  err +0.1341 %  lead 2sqrt(NX/pi) err -6.545 %
+16  A_rec 1028.1445  ext 1029.2427  err +0.1068 %  lead 2sqrt(NX/pi) err -6.435 %
+17  A_rec 1496.9077  ext 1498.2061  err +0.0867 %  lead 2sqrt(NX/pi) err -6.319 %
+18  A_rec 2175.5721  ext 2177.1326  err +0.0717 %  lead 2sqrt(NX/pi) err -6.201 %
+19  A_rec 3157.0473  ext 3158.9515  err +0.0603 %  lead 2sqrt(NX/pi) err -6.082 %
+20  A_rec 4575.0224  ext 4577.3793  err +0.0515 %  lead 2sqrt(NX/pi) err -5.965 %
+21  A_rec 6621.7508  ext 6624.7066  err +0.0446 %  lead 2sqrt(NX/pi) err -5.850 %
+22  A_rec 9573.5515  ext 9577.3037  err +0.0392 %  lead 2sqrt(NX/pi) err -5.738 %
+23  A_rec 13827.3604  ext 13832.1775  err +0.0348 %  lead 2sqrt(NX/pi) err -5.629 %
+24  A_rec 19953.1048  ext 19959.3528  err +0.0313 %  lead 2sqrt(NX/pi) err -5.524 %
+25  A_rec 28768.7192  ext 28776.8997  err +0.0284 %  lead 2sqrt(NX/pi) err -5.422 %
+EXT4  ext expansions at 2^28, 2^30 and the ratio A/sqrt(N ln N): ['20: 1.2006', '24: 1.1947', '28: 1.1897', '30: 1.1875', '40: 1.1786']
+EXT5  lambda(n): rec s_n at 2^j vs ext s=(1/2)(x+ln x+ln(pi/4)) vs closure(c_eff)
+18  s_rec 7.4145   ext-asym 7.3795   clos_pi2 7.4695  clos_ceff 7.4146
+19  s_rec 7.7884   ext-asym 7.7531   clos_pi2 7.8403  clos_ceff 7.7887
+20  s_rec 8.1607   ext-asym 8.1253   clos_pi2 8.2099  clos_ceff 8.1613
+21  s_rec 8.5317   ext-asym 8.4963   clos_pi2 8.5785  clos_ceff 8.5323
+22  s_rec 8.9015   ext-asym 8.8661   clos_pi2 8.9460  clos_ceff 8.9021
+23  s_rec 9.2702   ext-asym 9.2349   clos_pi2 9.3127  clos_ceff 9.2707
+24  s_rec 9.6379   ext-asym 9.6028   clos_pi2 9.6785  clos_ceff 9.6382
+25  s_rec 10.0046   ext-asym 9.9697   clos_pi2 10.0436  clos_ceff 10.0049

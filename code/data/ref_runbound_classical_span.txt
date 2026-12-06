@@ -1,0 +1,1 @@
+terms up to 60000: 4625; least span of three consecutive terms from 6 on: 5, reached 652 times, first at (6, 8, 11)

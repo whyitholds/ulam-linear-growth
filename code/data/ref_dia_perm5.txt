@@ -1,0 +1,4 @@
+U(9,17) terms 356394: share in D 0.99278; five permutations [0.78086, 0.78178, 0.78114, 0.78173, 0.78044] mean 0.78119 sd 0.00057 min 0.78044 max 0.78178
+U(13,17) terms 315435: share in D 0.99619; five permutations [0.76921, 0.76883, 0.76904, 0.76831, 0.76932] mean 0.76894 sd 0.00040 min 0.76831 max 0.76932
+U(15,19) terms 307503: share in D 0.99712; five permutations [0.7886, 0.7864, 0.78696, 0.78696, 0.78731] mean 0.78725 sd 0.00082 min 0.78640 max 0.78860
+all fifteen: min 0.76831 max 0.78860 mean 0.77913 sd 0.00790

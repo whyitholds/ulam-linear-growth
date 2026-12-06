@@ -1,0 +1,9 @@
+SEQUENCES READ BOTH WAYS (strongest frequency searched from 1e-3 and from 2^-18): Table 4 27, ten frequencies 60, Table 5 117
+  sequences whose letters (takes theta0 / class / locked) differ: 0 of 204
+  Table 4, tilted opposite zero (12): shuffled controls (mean and max) 0.018 .. 0.031 from 1e-3, 0.035 .. 0.044 from 2^-18
+  ten further frequencies, tilted opposite zero (30): largest shuffled control 0.0328 from 1e-3, 0.0506 from 2^-18
+CUT SEQUENCES: 46 worlds read; the counted set (flat, cut k >= 3, random bases): 32
+  strongest line in [1e-3, 1/2]    on the long line 25 of 32, at m/(k+1) 1, neither 6
+  strongest line in [1e-5, 1e-3]   on the long line 31 of 32, at m/(k+1) 0, neither 1
+  strongest line in [2^-18, 1e-3]  on the long line 30 of 32, at m/(k+1) 0, neither 2
+  LOW BAND p90_b3_k3: [1e-5, 1e-3] strongest 0.00044 (S 20), [2^-18, 1e-3] strongest 6.77e-06 (S 1392)

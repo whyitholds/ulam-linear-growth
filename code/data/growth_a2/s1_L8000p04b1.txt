@@ -1,0 +1,42 @@
+world s 1 basis r:8000:0.4 seed 8000000401 L 8000 nbasis 3159 reached 67108864 stopped 0 secs 3.6 members 45108
+oct 0 0
+oct 1 1
+oct 2 2
+oct 3 3
+oct 4 9
+oct 5 13
+oct 6 24
+oct 7 56
+oct 8 96
+oct 9 204
+oct 10 391
+oct 11 813
+oct 12 1547
+oct 13 13
+oct 14 33
+oct 15 75
+oct 16 141
+oct 17 277
+oct 18 529
+oct 19 979
+oct 20 1688
+oct 21 2724
+oct 22 4156
+oct 23 6101
+oct 24 9195
+oct 25 16038
+rep 13 ints 300 280.3 0 280.3 non 299 281.2 0 281.2 mem 13 1 0 3.085 allLL 0.0000 pairsLL 0.0000
+rep 14 ints 300 7.257 0.006667 7.591 non 298 7.299 0.006711 7.598 mem 33 1 0 6.548 allLL 0.0000 pairsLL 0.0000
+rep 15 ints 300 6.803 0.05667 6.934 non 299 6.823 0.05686 6.932 mem 75 1 0 6.66 allLL 0.0000 pairsLL 0.0000
+rep 16 ints 300 7.127 0.1867 7.085 non 299 7.147 0.1873 7.087 mem 141 1 0.01418 6.877 allLL 0.0142 pairsLL 0.0142
+rep 17 ints 300 6.947 0.3767 7.015 non 300 6.947 0.3767 7.015 mem 277 1 0.05054 6.919 allLL 0.0505 pairsLL 0.0505
+rep 18 ints 300 7.18 0.8533 7.264 non 300 7.18 0.8533 7.264 mem 300 1 0.04 7.179 allLL 0.0400 pairsLL 0.0400
+rep 19 ints 300 7.39 1.503 7.496 non 299 7.411 1.508 7.495 mem 300 1 0.2 7.458 allLL 0.2000 pairsLL 0.2000
+rep 20 ints 300 7.49 2.563 7.777 non 300 7.49 2.563 7.777 mem 300 1 0.26 7.771 allLL 0.2600 pairsLL 0.2600
+rep 21 ints 300 8.333 4.223 8.239 non 300 8.333 4.223 8.239 mem 300 1 0.3367 8.218 allLL 0.3367 pairsLL 0.3367
+rep 22 ints 300 8.83 5.637 8.792 non 299 8.856 5.652 8.793 mem 300 1 0.56 8.779 allLL 0.5600 pairsLL 0.5600
+rep 23 ints 300 9.447 7.11 9.321 non 300 9.447 7.11 9.321 mem 300 1 0.7 9.297 allLL 0.7000 pairsLL 0.7000
+rep 24 ints 300 10.27 8.533 10.03 non 298 10.33 8.584 10.03 mem 300 1 0.8167 10 allLL 0.8167 pairsLL 0.8167
+rep 25 ints 300 11.84 10.27 12.07 non 300 11.84 10.27 12.07 mem 300 1 0.7867 12.07 allLL 0.7867 pairsLL 0.7867
+window 8388608 16777216 late_members 6101
+fourier count 6101 window 8388608 16777216 | top line 0.2473 at theta 0.0001103 (irrational-looking) | top residue TV 0.0428 at q=59 empty 0 | ARM line 0.0547 TV 0.0473 at q=59

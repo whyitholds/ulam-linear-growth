@@ -1,0 +1,30 @@
+world L 500 p 0.6 seed 500000601 basis 296 reached 21037055 stopped 1 secs 70.1 members 159441
+oct 0 2
+oct 1 2
+oct 2 3
+oct 3 5
+oct 4 10
+oct 5 18
+oct 6 37
+oct 7 77
+oct 8 142
+oct 9 5
+oct 10 14
+oct 11 31
+oct 12 62
+oct 13 109
+oct 14 200
+oct 15 323
+oct 16 521
+oct 17 976
+oct 18 1945
+oct 19 3968
+oct 20 7907
+oct 21 15817
+oct 22 31698
+oct 23 63369
+partial 24 32200
+partial_upto 21037055
+anatomy_octave 8388608 16777216 members 63369
+gaps mean 132.4 median 109 max 599 cv 0.736 share_lt_0.1mean 0.0290 share_gt_3mean 0.0151 share_le_L 0.9984 (exp: 0.095 0.050)
+parents sampled 2000 basis_parent 1014 late_late 986 bad 0 share_basis 0.5070 mean_b_over_n 0.9979 basis_parent_with_b_prev_member 404 mean_a_over_n_latelate 0.0043

@@ -1,0 +1,41 @@
+world s 4 basis r:2000:0.6 seed 2000000602 L 2000 nbasis 1242 reached 25231359 stopped 1 secs 60.3 members 128832
+oct 0 2
+oct 1 0
+oct 2 2
+oct 3 6
+oct 4 11
+oct 5 21
+oct 6 31
+oct 7 76
+oct 8 157
+oct 9 325
+oct 10 611
+oct 11 14
+oct 12 25
+oct 13 62
+oct 14 119
+oct 15 225
+oct 16 416
+oct 17 739
+oct 18 1336
+oct 19 2626
+oct 20 5268
+oct 21 10584
+oct 22 21195
+oct 23 42273
+partial_upto 25231359
+rep 11 ints 300 179 0 179 non 298 180.1 0 180.1 mem 14 4 0 5.449 allLL 0.0000 pairsLL 0.0000
+rep 12 ints 300 10.37 0.02667 10.31 non 298 10.41 0.02685 10.32 mem 25 4 0 8.262 allLL 0.0000 pairsLL 0.0000
+rep 13 ints 300 9.37 0.1933 9.326 non 295 9.461 0.1966 9.33 mem 62 4 0.03226 8.836 allLL 0.0000 pairsLL 0.0081
+rep 14 ints 300 9.207 0.4867 9.381 non 298 9.242 0.4899 9.383 mem 119 4 0.1176 9.04 allLL 0.0000 pairsLL 0.0294
+rep 15 ints 300 9.6 1.033 9.702 non 298 9.638 1.037 9.701 mem 225 4 0.2444 9.586 allLL 0.0000 pairsLL 0.0611
+rep 16 ints 300 10.16 2.193 10.09 non 299 10.18 2.201 10.09 mem 300 4 0.4367 10.02 allLL 0.0000 pairsLL 0.1092
+rep 17 ints 300 10.86 3.913 10.87 non 298 10.9 3.936 10.88 mem 300 4 0.8933 10.86 allLL 0.0000 pairsLL 0.2233
+rep 18 ints 300 12.84 6.41 12.76 non 299 12.87 6.425 12.76 mem 300 4 1.447 12.86 allLL 0.0200 pairsLL 0.3617
+rep 19 ints 300 17.47 11.09 17.64 non 300 17.47 11.09 17.64 mem 300 4 1.52 17.62 allLL 0.0300 pairsLL 0.3800
+rep 20 ints 300 29.68 23.46 27.48 non 298 29.85 23.61 27.48 mem 300 4 1.683 27.55 allLL 0.0467 pairsLL 0.4208
+rep 21 ints 300 51.51 45.07 47.83 non 299 51.67 45.22 47.85 mem 300 4 1.75 47.54 allLL 0.0433 pairsLL 0.4375
+rep 22 ints 300 90.37 84.18 87.71 non 298 90.95 84.73 87.82 mem 300 4 1.713 87.66 allLL 0.0200 pairsLL 0.4283
+rep 23 ints 300 161 154.7 165.2 non 298 162.1 155.7 165.1 mem 300 4 1.707 167.5 allLL 0.0300 pairsLL 0.4267
+window 8388608 16777216 late_members 42273
+fourier count 42273 window 8388608 16777216 | top line 0.8956 at theta 0.0004550 (irrational-looking) | top residue TV 0.0153 at q=56 empty 0 | ARM line 0.0438 TV 0.0188 at q=60

@@ -1,0 +1,51 @@
+world s 3 basis k:4 seed 0 L 4 nbasis 4 reached 67108864 stopped 0 secs 0.0 members 4
+oct 0 2
+oct 1 2
+oct 2 0
+oct 3 0
+oct 4 0
+oct 5 0
+oct 6 0
+oct 7 0
+oct 8 0
+oct 9 0
+oct 10 0
+oct 11 0
+oct 12 0
+oct 13 0
+oct 14 0
+oct 15 0
+oct 16 0
+oct 17 0
+oct 18 0
+oct 19 0
+oct 20 0
+oct 21 0
+oct 22 0
+oct 23 0
+oct 24 0
+oct 25 0
+rep 4 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 5 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 6 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 7 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 8 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 9 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 10 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 11 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 12 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 13 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 14 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 15 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 16 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 17 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 18 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 19 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 20 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 21 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 22 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 23 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 24 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+rep 25 ints 300 0 0 0 non 300 0 0 0 mem 0 nan nan nan allLL nan pairsLL nan
+window 8388608 16777216 late_members 0
+fourier count 0 window 8388608 16777216 | top line nan at theta 0.0000010 (irrational-looking) | top residue TV nan at q=2 empty 0 | ARM line nan TV nan at q=2

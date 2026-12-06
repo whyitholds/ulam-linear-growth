@@ -1,0 +1,11 @@
+46,47c46,50
+< static void make_basis(const char*bs){ int K; double p=1; if(bs[0]=='k'){K=atoi(bs+2);L=K;} else if(bs[0]=='a'){L=atoi(bs+2);} else {L=atoi(bs+2); p=atof(strchr(bs+2,':')+1);}
+<   isb=calloc(L+2,1); for(int b=1;b<=L;b++){ int in=(bs[0]!='r'||p>=1.0)?1:(urand()<p); isb[b]=in; } }
+---
+> static void make_basis(const char*bs){ int K; double p=1;
+>   if(bs[0]=='f'){ L=atoi(bs+2); const char*path=strchr(bs+2,':')+1; isb=calloc(L+2,1); FILE*q=fopen(path,"rb"); if(!q||fread(isb+1,1,L,q)!=(size_t)L){perror("basis file");exit(2);} fclose(q); goto dumpb; }  // ADDED: basis b in 1..L from a byte file
+>   if(bs[0]=='k'){K=atoi(bs+2);L=K;} else if(bs[0]=='a'){L=atoi(bs+2);} else {L=atoi(bs+2); p=atof(strchr(bs+2,':')+1);}
+>   isb=calloc(L+2,1); for(int b=1;b<=L;b++){ int in=(bs[0]!='r'||p>=1.0)?1:(urand()<p); isb[b]=in; }
+>   dumpb: if(getenv("DUMPB")){ FILE*q=fopen(getenv("DUMPB"),"wb"); fwrite(isb+1,1,L,q); fclose(q); } }  // ADDED: DUMPB=path writes the basis indicator
+59a63
+>   if(getenv("DUMPF")){ uint64_t lo=strtoull(getenv("DUMPLO"),0,10), hi=strtoull(getenv("DUMPHI"),0,10); FILE*q=fopen(getenv("DUMPF"),"wb"); fwrite(f+lo+1,sizeof(double),hi-lo,q); fclose(q); }  // ADDED: DUMPF=path DUMPLO DUMPHI: p(n) for n in (lo,hi], float64

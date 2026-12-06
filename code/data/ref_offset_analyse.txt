@@ -1,0 +1,20 @@
+coprime starts 3 <= a < b, 31 <= b <= 60: 779; missing 0
+starts a >= 3, 31 <= b <= 60: 779; quasicrystals 280
+
+Class map, 31 <= b <= 60, a >= 3 (quasicrystal / crystal):
+  both odd      : 258 / 0
+  a odd, b even : 22 / 241; quasicrystals: U(3,32), U(5,32), U(3,34), U(5,34), U(5,36), U(3,38), U(5,38), U(3,40), U(5,42), U(3,44), U(5,44), U(3,46), U(5,46), U(5,48), U(3,50), U(3,52), U(5,52), U(5,54), U(3,56), U(5,56), U(3,58), U(5,58)
+  a even, b odd : 0 / 258; quasicrystals: 
+
+NEW (30 < b <= 60): P1: obey 280/280 = 1.000 [0.986, 1.000] -> PASS (needs >= 0.90)
+  q = a: 210; sign rule 210/210; |delta| in band 210/210; |delta| min 0.191 median 0.207 max 0.272
+  q = b: 70; sign rule 70/70; |delta| in band 70/70; |delta| min 0.183 median 0.189 max 0.192
+  q = b: k' is the analogue of k with a and b exchanged (k' a / b mod 1 nearest 1/2) in 70/70
+  failures (0): 
+  null (beta uniform on (0, 1/2), 2000 draws per start): expected obeying 3.7 of 280 (per start median 0.007)
+  new, |S| >= 0.75: obey 96/96
+  new, |S| < 0.75: obey 184/184
+  new, both odd: obey 258/258
+  new, b even: obey 22/22
+  new, by a: a=3: 20/20; a=5: 24/24; a=7: 13/13; a=9: 10/10; a=11: 13/13; a=13: 14/14; a=15: 8/8; a=17: 14/14; a=19: 14/14; a=21: 8/8; a=23: 15/15; a=25: 12/12; a=27: 10/10; a=29: 15/15; a=31: 14/14; a=33: 8/8; a=35: 9/9; a=37: 11/11; a=39: 7/7; a=41: 9/9; a=43: 8/8; a=45: 4/4; a=47: 6/6; a=49: 5/5; a=51: 3/3; a=53: 3/3; a=55: 2/2; a=57: 1/1
+  q = b: smallest a 17

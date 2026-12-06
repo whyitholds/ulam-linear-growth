@@ -1,0 +1,44 @@
+half 32 65536 92682 65 2.394468e-03
+half 33 92682 131072 92 2.396451e-03
+half 34 131072 185364 124 2.283954e-03
+half 35 185364 262144 176 2.292258e-03
+half 36 262144 370728 248 2.283954e-03
+half 37 370728 524288 330 2.148992e-03
+half 38 524288 741455 445 2.049112e-03
+half 39 741455 1048576 602 1.960141e-03
+half 40 1048576 1482910 786 1.809666e-03
+half 41 1482910 2097152 1014 1.650816e-03
+half 42 2097152 2965821 1289 1.483880e-03
+half 43 2965821 4194304 1595 1.298349e-03
+half 44 4194304 5931642 1933 1.112622e-03
+half 45 5931642 8388608 2352 9.572780e-04
+half 46 8388608 11863283 2798 8.052551e-04
+half 47 11863283 16777216 3417 6.953697e-04
+half 48 16777216 23726566 4048 5.825005e-04
+half 49 23726566 33554432 4860 4.945123e-04
+half 50 33554432 47453133 5837 4.199673e-04
+half 51 47453133 67108864 7001 3.561811e-04
+half 52 67108864 94906266 8358 3.006756e-04
+half 53 94906266 134217728 9991 2.541498e-04
+half 54 134217728 189812531 11984 2.155597e-04
+half 55 189812531 268435456 14323 1.821733e-04
+half 56 268435456 379625062 17154 1.542770e-04
+half 57 379625062 536870912 20495 1.303373e-04
+half 58 536870912 759250125 24610 1.106668e-04
+half 59 759250125 1073741824 29478 9.373220e-05
+oct 14 K 42 born_small 42 distinct_a_leL 40 distinct_a_L2L 0 early_set 1789
+oct 15 K 77 born_small 77 distinct_a_leL 72 distinct_a_L2L 0 early_set 1789
+oct 16 K 157 born_small 157 distinct_a_leL 141 distinct_a_L2L 0 early_set 1789
+oct 17 K 300 born_small 293 distinct_a_leL 264 distinct_a_L2L 0 early_set 1789
+oct 18 K 578 born_small 559 distinct_a_leL 459 distinct_a_L2L 0 early_set 1789
+oct 19 K 1047 born_small 979 distinct_a_leL 735 distinct_a_L2L 0 early_set 1789
+oct 20 K 1800 born_small 1570 distinct_a_leL 1028 distinct_a_L2L 0 early_set 1789
+oct 21 K 2884 born_small 2153 distinct_a_leL 1233 distinct_a_L2L 0 early_set 1789
+oct 22 K 4285 born_small 2539 distinct_a_leL 1355 distinct_a_L2L 0 early_set 1789
+oct 23 K 6215 born_small 2301 distinct_a_leL 1312 distinct_a_L2L 0 early_set 1789
+oct 24 K 8908 born_small 2013 distinct_a_leL 1214 distinct_a_L2L 1 early_set 1789
+oct 25 K 12838 born_small 1697 distinct_a_leL 1103 distinct_a_L2L 1 early_set 1789
+oct 26 K 18349 born_small 1341 distinct_a_leL 943 distinct_a_L2L 0 early_set 1789
+oct 27 K 26307 born_small 1163 distinct_a_leL 856 distinct_a_L2L 0 early_set 1789
+oct 28 K 37649 born_small 1053 distinct_a_leL 814 distinct_a_L2L 0 early_set 1789
+oct 29 K 54088 born_small 995 distinct_a_leL 769 distinct_a_L2L 0 early_set 1789

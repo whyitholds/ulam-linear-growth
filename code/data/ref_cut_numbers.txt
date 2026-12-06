@@ -1,0 +1,31 @@
+TABLE 8 (positive density PLATEAU / levels off or leaves the curve MIXED / decreasing THIN; all ten: PLATEAU (+MIXED))
+  uncut  p=0.9 1/0/4   p=0.6 0/1/4   all ten 1 (+1)
+  3      p=0.9 4/0/1   p=0.6 3/0/2   all ten 7
+  4      p=0.9 2/0/3   p=0.6 4/1/0   all ten 6 (+1)
+  5      p=0.9 3/0/2   p=0.6 3/1/1   all ten 6 (+1)
+  6      p=0.9 1/1/3   p=0.6 3/0/2   all ten 4 (+1)
+  8      p=0.9 1/0/4   p=0.6 1/1/3   all ten 2 (+1)
+  12     p=0.9 1/1/3   p=0.6 1/0/4   all ten 2 (+1)
+  20     p=0.9 0/0/5   p=0.6 0/1/4   all ten 0 (+1)
+  positive density by cut k = 3 .. 20: 7, 6, 6, 4, 2, 2, 0; uncut 1
+  longest uncut runs: p = 0.9 51 .. 77, p = 0.6 11 .. 18
+  decreasing: 45; computed to 2^28: 21, density on (2^27, 2^28]: 1.953e-04 .. 1.964e-04 (all but the largest); the largest p90_b5_k20 2.161e-04
+  decreasing with a local exponent >= 0.6 on the last doubling: 3 (p90_b5_k20 0.637, p60_b2_k8 0.687, p90_b5_k12 0.689)
+  decreasing heights computed: 2^26 .. 2^28
+RUNS ACT EARLY (non-terms excluded through one run)
+  the 45 decreasing sequences, on their top doubling: at most 0.0011 (0.11 per cent)
+  the same exactly: at most 22 of the 19998 non-terms among the integers drawn (0.110011 per cent), p90_b5_k12
+  p90_b1_k0  longest run 77: share at 2^12, 2^13: 0.533 0.015
+  p90_b2_k0  longest run 59: share at 2^12, 2^13: 0.907 0.375
+  p90_b3_k0  longest run 56: share at 2^12, 2^13: 0.494 0.107
+  p90_b4_k0  longest run 63: share at 2^12, 2^13: 0.483 0.000
+  p90_b5_k0  longest run 51: share at 2^12, 2^13: 0.866 0.605
+  initial sets with runs of 50 or more (5): 0.000 .. 0.907
+  the same shares to four digits: on (2^12, 2^13] 0.4832 .. 0.9069, on (2^13, 2^14] 0.0000 .. 0.6047
+THE SECOND EXPERIMENT (the escape run's three cut sets, cut at k = 3)
+  w_L2000_p0.6_b2_cut curve(on  27:0.998 28:0.999 29:1.000
+  w_L2000_p0.9_b1_cut other  23:2.749 24:3.841 25:5.395
+  w_L8000_p0.75_b1_cut curve(on  27:1.002 28:1.002 29:1.004
+  the one that does not follow the curve: its line strength 0.8102 at theta 0.2485654354; strength 0.8724 at theta 0.2485654354; strength 0.8775 at theta 0.2485654354
+  follow the curve: 2 of 3; positive density: 1
+TOGETHER, cut at k = 3: positive density in 7 + 1 = 8 of 10 + 3 = 13

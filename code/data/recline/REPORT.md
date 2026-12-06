@@ -1,0 +1,36 @@
+# The line of the stored recursions — Table 3's six random sets, rule 'exactly one' (run of 2026-12-04)
+
+## Headline
+- **Where the sequence levels off (s1_p03b2, s1_p06b1), the recursion from the same set levels off too and carries a line of the same shape (strength 0.89, harmonics 0.63 / 0.35-0.38 at 2θ, 3θ) at θ = 4.27e-4 / 4.25e-4 — the sequence's low line is at 4.41e-4 / 4.36e-4.** Same neighbourhood and same shape, but NOT the same frequency to the reader's resolution: 3.2% / 2.5% apart (1.4e-5 / 1.1e-5, about 100 resolution widths 1/W). Levels: recursion/sequence 0.91 (p03b2), 0.76 (p06b1).
+- **Where the sequence follows the curve (s1_p06b2, s1_p09b1, s1_p09b2), the recursion follows it too and has no line** (0.0385 = its shuffled control 0.0375). Agreement 3/3, level ratio 0.98-0.99.
+- **s1_L8000p04b1: the sequence's low line (0.2473 at 1.10e-4, window (2^23, 2^24]) is NOT in the recursion** — on that same window the recursion is on the curve (ratio 0.731), strength 0.0384 = control. The sequence has left the curve only afterwards (own top j = 25: OTHER, ratio 0.872); the recursion was read only to j = 23, so whether it leaves at j = 24-25 is not known.
+- So: the recursion has a low line exactly when the sequence has a strong one AND the sequence has settled to a flat level (2 of 3 with a line); where the sequence's line is weak (L8000, 0.25) the recursion has none up to j = 23. Where it has one, the frequency is close (2.5-3.2%), not equal.
+
+## Gates
+- KNOWN ANSWER: `model_set` (recfromsets' program, binary byte-identical to the one that job built; = the package's `model.c` + 3 dump lines, `src/model_set.diff`) with `r:2000:0.6`, seed 2000000602, to 2^24 and DUMPF on, equals the stored `growth_a2/model_s1_p06b2.txt` BYTE-EQUAL (`work/g_orig.txt`, `src/run_gate.sh`: GATE_BYTE_EQUAL).
+- RED: the basis dumped (DUMPB), b = 1000 flipped, ce = 20: differs from the stored prefix at oct 9 (324 against 325) and oct 12; the unflipped file-basis run equals the stored prefix (`work/g_red.txt`, `g_f20.txt`).
+- The six runs (ce = 25, to 2^25, p(n) dumped on (2^22, 2^24]): octave sums equal the stored ones (ce = 24; ce = 21 for the extra p03b2 run) on every stored doubling in 6 of 6 (a larger N does not change n < N).
+- READER gate (sequence side): grow2 (the package's, unchanged) regenerated s1_L8000p04b1 and the windows of s1_p03b2, s1_p06b1 that its time cap allowed; same reader gives θ 1.1027e-4 / strength 0.2473 (stored 0.2473 at 0.0001103), θ 4.4060e-4 (stored 4.406e-4), θ 4.3648e-4 (stored 4.365e-4) — and the line θ does not move between doublings (p06b1: j = 22 here, j = 23 stored; p03b2: j = 21 here, j = 23 stored).
+- Reader (as recfromsets): strongest θ in [8/W, 1/2] of |Σ w_n e^{2πiθn}| / Σ w_n, w = p(n) (recursion) or the indicator of the members (sequence), grid 1/(4W); control = weights shuffled over the window (recursion), the same count of integers uniformly (sequence), 5 draws. 'Above 8L' in the question is read as the same '8/W' floor. Fate by the sweep's rule against the curve of `closure/out26.txt` (extended 0.72 per doubling past j = 24). The sequence's top-window line = the stored `fourier` line.
+
+## One line per set  (recursion: to 2^25, doublings j = 22, 23; sequence: stored `growth_a2/<set>.txt`, own top j)
+
+| set | recursion: fate / level at j=23 (ratio to j=22) / strongest line (strength; control) | sequence: fate / level at j=23 / own top / stored line (strength at θ) | the recursion's line, where it levels, the sequence's low line? |
+|---|---|---|---|
+| s1_p03b2 (r:2000:0.3) | FLAT / 8.905e-3 (1.000) / θ 4.266e-4 (0.889; 0.038), 2θ 0.62, 3θ 0.38; same on j = 22 and, in the extra run, j = 21 (4.2665e-4, 0.876) | FLAT / 9.777e-3 (ratio 1.002); own top j = 23 FLAT / 0.9057 at 4.406e-4 (same θ on window j = 21: 4.4060e-4, 0.903) | SAME NEIGHBOURHOOD AND SHAPE, NOT THE SAME θ: gap 1.4e-5 (3.2%); level 0.91 |
+| s1_p06b1 (r:2000:0.6) | FLAT / 2.964e-3 (1.002) / θ 4.254e-4 (0.887; 0.038), 2θ 0.63, 3θ 0.37 | FLAT / 3.918e-3 (1.001); own top j = 25 FLAT / 0.8924 at 4.365e-4 (regenerated window j = 22: 4.3648e-4, 0.867; harmonics 0.63, 0.37) | SAME NEIGHBOURHOOD AND SHAPE, NOT THE SAME θ: gap 1.1e-5 (2.5%); level 0.76 |
+| s1_p06b2 (r:2000:0.6) | CURVE / 7.287e-4 (0.722) / no line (0.0385; 0.0375) | CURVE / 7.377e-4 (0.723); own top j = 25 CURVE / no line (0.0552 at 0.0544) | no line on either side; fate agrees; level 0.99 |
+| s1_p09b1 (r:2000:0.9) | CURVE / 7.270e-4 (0.723) / no line (0.0385; 0.0375) | CURVE / 7.404e-4 (0.723); own top j = 25 CURVE / no line (0.0623 at 0.0014) | no line on either side; level 0.98 |
+| s1_p09b2 (r:2000:0.9) | CURVE / 7.270e-4 (0.723) / no line (0.0385; 0.0375) | CURVE / 7.409e-4 (0.725); own top j = 25 CURVE / no line (0.0522 at 0.214) | no line on either side; level 0.98 |
+| s1_L8000p04b1 (r:8000:0.4) | CURVE / 7.205e-4 (0.731) / no line (0.0384; 0.0375) | CURVE / 7.273e-4 (0.734) at j = 23, but own top j = 25 OTHER / 4.78e-4 (ratio 0.872), line 0.2473 at 1.10e-4 (window j = 23, regenerated: same) | NO: the sequence's weak low line is absent from the recursion on the same window; recursion not read past j = 23 |
+
+(Recursion line at j = 22 equals j = 23 to 1e-7 in θ for every set that has one — the recursion's line does not drift, like the sequence's. The recursion's 'top' for the curve sets is the lowest allowed θ, 8/W, at the control's strength — an edge, not a line.)
+
+## What this does and does not say
+- It says: the stored recursions carry a low line where the flat sequences do (2 of 2 flat), absent where the sequences follow the curve (3 of 3) and absent at L = 8000, p = 0.4 up to j = 23. Counting Table 3's six random sets under 'exactly one': same fate at j = 23 in 6 of 6 (CURVE, CURVE, CURVE, CURVE, FLAT, FLAT), same line present/absent 5 of 6 (L8000 the exception).
+- It does not say the recursion's line IS the sequence's: the two θ's differ by 2.5-3.2% in both flat sets, far beyond the reader's resolution, each stable over doublings on its own side. The recursion's level on the flat sets is also lower (0.91, 0.76 of the sequence's).
+- Cannot say from two flat sets whether the recursion's θ is nearly set-independent (4.266e-4, 4.254e-4) while the sequence's varies (4.41e-4, 4.36e-4; recfromsets' Table 4 sequences 4.2-4.6e-4): that would need more flat sets' recursions (any set whose sequence is flat). Counter-weight from recfromsets (REPORT.md there, window j = 21): in 7 of 15 Table-4 sets with tilt towards zero or untilted the sequence is flat / off the curve with a low line, while the recursion from the same set follows the curve with no line — so a flat sequence does not imply a recursion line; here 2 of 2 Table-3 flat sets have one.
+- Limits: one reader, one grid; 6 sets; the two flat sequences' windows were regenerated at j = 21 / 22 (their time cap under load ~280 stopped grow2 early), the stored lines are at j = 23; the sequences' level at the matching j is from the stored octave counts.
+
+## Files
+The run's working folder (not included): `src/` (model_set.c, run_gate.sh, run_one.sh, run_seq.sh, read_rec.py, read_seq.py, jobs.txt), `rec_read.json` (all numbers, peaks), `work/` (dumps `*.p` float64 p(n) on (2^22, 2^24] — 576 MB; outputs; `seq/` regenerated sequences).

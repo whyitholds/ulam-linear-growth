@@ -1,0 +1,6 @@
+L=500 minus check maxabsdiff 7.945e-15 (n<=20000)
+L=500 plus check maxabsdiff 2.248e-15 (n<=20000)
+L=2000 minus check maxabsdiff 6.550e-15 (n<=20000)
+L=2000 plus check maxabsdiff 5.357e-15 (n<=20000)
+L=8000 minus check maxabsdiff 2.581e-14 (n<=20000)
+L=8000 plus check maxabsdiff 3.206e-14 (n<=20000)

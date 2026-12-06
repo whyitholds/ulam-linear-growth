@@ -1,0 +1,2 @@
+w_L8000_p0.75_b1_cut j=25 K=12644 d=3.768e-04 | basis_parent 0.321 a/n 0.155 b/n 0.845 bad 0 | r_nonmem mean 9.67 var 8.67 P(r=1)~6.12e-04 | TOP 0.0423 @theta 0.0001013577 (1/theta 9866.05)  SHUF 0.0372 @0.042496  ratio 1.14
+w_L8000_p0.75_b1_cut j=29 K=54134 d=1.008e-04 | basis_parent 0.054 a/n 0.194 b/n 0.806 bad 0 | r_nonmem mean 11.73 var 12.20 P(r=1)~9.46e-05 | TOP 0.0193 @theta 0.3349021180 (1/theta 2.99)  SHUF 0.0188 @0.033117  ratio 1.03

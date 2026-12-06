@@ -1,0 +1,6 @@
+U(1,2): rule gate (every n in (2, 2000] a term iff exactly one representation): failures 0
+U(5,7): rule gate (every n in (7, 2000] a term iff exactly one representation): failures 0
+U(1,2) terms 216 | middle third: integers 666, terms inside 194 of 216, terms outside 22 | exactly two representations 169, other integers 1615
+U(1,2) terms outside the middle third: sha256 of the comma-separated list 93825ec5952003d9f5ed42c9e2caaf32efc6b076ce2602117fe3bcd9207f6868
+U(5,7) terms 244 | middle third: integers 668, terms inside 216 of 244, terms outside 28 | exactly two representations 224, other integers 1532
+U(5,7) terms outside the middle third: 12, 17, 19, 22, 26, 27, 32, 33, 37, 70, 71, 74, 81, 132, 179, 181, 233, 268, 351, 432, 568, 632, 670, 681, 881, 926, 1130, 1830

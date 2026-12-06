@@ -1,0 +1,2 @@
+data: n = 6162, strongest theta = 0.052222, strength = 0.0549
+20 shuffled draws: strength mean 0.0527, sd 0.0022, min 0.0495, max 0.0586; data rank among 21: 5 (1 = highest); z = 0.98
