@@ -25,6 +25,10 @@ Andrei Shostka. First version 4 December 2026; second version 6 December 2026; t
   - It runs in a browser and needs no installation.
   - It opens at <https://whyitholds.github.io/ulam-linear-growth/interactive/>
 
+## Other copies
+
+- Zenodo, deposited 7 December 2026: DOI [10.5281/zenodo.24922939](https://doi.org/10.5281/zenodo.24922939) (the third version; every version: [10.5281/zenodo.24922938](https://doi.org/10.5281/zenodo.24922938)). Its `growth.pdf` and `note_supplement.pdf` are byte-identical to the files here.
+
 ## How this note was checked
 
 The note's section 'Use of AI tools' says that models did the checking, and that its record is here.
