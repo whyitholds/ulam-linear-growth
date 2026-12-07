@@ -28,7 +28,7 @@ Andrei Shostka. First version 4 December 2026; second version 6 December 2026; t
 
 ## Other copies
 
-- Zenodo, deposited 7 December 2026: DOI [10.5281/zenodo.24922939](https://doi.org/10.5281/zenodo.24922939) (the third version; every version: [10.5281/zenodo.24922938](https://doi.org/10.5281/zenodo.24922938)). Its `growth.pdf` and `note_supplement.pdf` are byte-identical to the files here.
+- Zenodo, deposited 7 December 2026: DOI [10.5281/zenodo.24953632](https://doi.org/10.5281/zenodo.24953632) (the fourth version; every version: [10.5281/zenodo.24922938](https://doi.org/10.5281/zenodo.24922938)). Its `growth.pdf` and `note_supplement.pdf` are byte-identical to the files here. The third version, DOI [10.5281/zenodo.24922939](https://doi.org/10.5281/zenodo.24922939), is the record before it.
 
 ## How this note was checked
 
