@@ -1,11 +1,11 @@
 # The summand torus and two growth regimes of Ulam-type sequences
 
-Andrei Shostka. First version 4 December 2026; second version 6 December 2026.
+Andrei Shostka. First version 4 December 2026; second version 6 December 2026; third version 7 December 2026.
 
 ## What is in this repository
 
-- **`growth.pdf`: the note, 20 pages.**
-  - Its source is `growth.tex` and the five figure files beside it.
+- **`growth.pdf`: the note, 22 pages.**
+  - Its source is `growth.tex` and the six figure files beside it.
   - The comments of the working source are removed. The PDF built from either source is the same byte for byte.
 - **`code/`: the programs behind the computations, tables and figures of the note.**
   - It also holds the stored outputs from which the note's numbers are read, and the commands that reproduce them.
@@ -20,8 +20,10 @@ Andrei Shostka. First version 4 December 2026; second version 6 December 2026.
     - Section S2: the closure of the model.
     - Section S3: the tilt at ten further frequencies.
 - **`interactive/index.html`: an interactive page.**
-  - It draws a sequence of Ulam's rule from an initial set of your choice, on the circle at a frequency of your choice, with the phase of each term.
+  - It draws a sequence of Ulam's rule from an initial set {a, b} of your choice, or from one of the sets in its menu, up to 12 000.
+  - It shows the phase of each term at a frequency of your choice.
   - It runs in a browser and needs no installation.
+  - It opens at <https://whyitholds.github.io/ulam-linear-growth/interactive/>
 
 ## How this note was checked
 
@@ -109,6 +111,24 @@ On 6 December a second version was made, after two more checks.
   - Section 4.1 had a sentence and a row of Table 8, written for this version, that counted the sign of the initial set's coefficient at the frequency each levelled sequence took. Both were removed before release. The same sign appears at those frequencies for the plain interval from 1 to 2000, and for most sequences that do not level off.
   - A sentence on the profile of the tilt itself was added in their place.
 
+### 7 December 2026: the third version
+
+On 6 December a third version was made. It adds a section 'In plain words' after the abstract, and a plainer abstract. The section has one new figure, which draws the summand torus as a square and as a ring. No new result was added.
+
+- **An outside reader checked the second version.** OpenAI's GPT-6 read the frozen second version. Its copy held one planted error, and it found that error.
+  - On the true text, 85 of the 134 statements it marked hold and three are false. Twelve are wider than their source, twelve are unclear and twenty-one are unsupported, most of them citations whose sources were not in its copy.
+  - Section 1.3 no longer says that all the other sequences keep a positive density. It now excepts two that left the curve and were still slowing at the largest height computed.
+  - Section 5 and Table 8 now say 'before their departure' of the two sequences that were never within 3 per cent of the curve.
+  - Its other findings were checked one by one. Some led to narrower wording. For the rest, the support was in the package, or in a cited work that its copy did not hold.
+- **A cold read of the new text.** A fresh model reader read the new section and the opening pages and marked where it lost the thread. The section was rewritten after that read.
+- **Checks of the changes.** A script checked every number of the new texts against the package. Then a fresh model reader read the changed text blind. Its copy held one planted error, and it found that error. Its other findings are corrected:
+  - The section said that no pair of the sequence from 1 and 2 has both numbers in the middle third. That holds for the pairs drawn in Figure 4, not for the whole sequence: below a million, eight terms have their pair inside the square. The section now says so, and a recount by a new program reproduces the eight. None of the eight is among the terms Figure 4 draws, so its caption stands.
+  - Three sentences now carry the scope of the computation again.
+  - Wunderlich's estimate of about 250 terms up to 5000 is cited at pages 253 to 254, where its sentence runs.
+- **A last blind read.** A fresh model reader then checked every sentence changed after that read. Its copy held one planted error, and it found that error. The wording it questioned was fixed, and three works it found missing from the list of what we read were added.
+- **One sentence narrowed after that read.** Section 4.2 said that with a tilt of strength 0.10 or less no sequence takes the chosen frequency 'at any length'. Table 5 has three lengths, and the sentence now says 'at any of the three lengths'. It was not read blind again.
+- **A new program.** `code/src/fig_torus_views.py` draws the new figure. It reads no data.
+
 ## Reproducing the PDF
 
 Run this command in this folder, with Tectonic 0.17.0:
@@ -118,9 +138,9 @@ Run this command in this folder, with Tectonic 0.17.0:
 - It reproduces `growth.pdf` byte for byte.
 - The same command with `note_supplement.tex`, run in `supplement/`, reproduces `note_supplement.pdf`.
 
-The first version, of 4 December, is the commit e4a098c of this repository. These are the sha256 hashes of the released files of the second version:
+The first version, of 4 December, is the commit e4a098c of this repository, and the second version is the commit 36d3daf. These are the sha256 hashes of the released files of the third version:
 
-    d56dde8774f332c46eba390dec3ba0d28d8c27264c48d45be318b59d8e13e8e7  growth.tex
-    e6237b6a1817286475b74ba2827d574de945318158723c742fa693fcffe1f93a  growth.pdf
+    3edcdc55e9ba6520abd040667c983322435f7e9050d699248747c5eb7863f4c8  growth.tex
+    88d28ed4c36e98f2f302913e23137f0954cf1d3f5aa5fa6da17ef0b97a87eaac  growth.pdf
     008b8dc5db56cd751d909c5cf9fc2db9415f1c3cc0109e43e7dd87423701b8d1  supplement/note_supplement.tex
     300eb6cd908f848aa206c6bef61802e3a45123bb50b765a48a3d16398590f09f  supplement/note_supplement.pdf
