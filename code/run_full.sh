@@ -378,3 +378,23 @@ sed '1s/"diff": *\(-\{0,1\}\)\([0-9]\)/"diff": \19\2/' "$DR/plant/dose/res_L500.
 cmp -s recount_red/data/plant/dose/res_L500.jsonl "$DR/plant/dose/res_L500.jsonl" && { say "FAIL  the RED input was not changed"; exit 1; }
 DR=$W/recount_red/data python3 "$S/recount_1L.py" > recount_1L_red.out
 differs recount_1L_red.out "$DR/ref_recount_1L.txt" "recount_1L.py with one stored distance altered"
+
+say "== G5. The recursion from the first terms: the whole roster of data/prefix/roster.txt (2^22; and 2^24 where the roster says ce = 25), $T processes"
+PW=$W/prefixfull; rm -rf "$PW"; mkdir -p "$PW"; cd "$PW"; R=$DR/prefix; t0=$(date +%s)
+cc -O2 -o prefix_model "$S/prefix_model.c" -lm
+python3 "$S/prefix_gate.py" > gate.out; same gate.out "$R/gate.txt" "" "prefix_gate.py (known answers and the RED)"
+python3 -I "$S/prefix_roster.py" "$R/roster.txt" read_full.jsonl "$T" > roster.out
+python3 "$S/prefix_compare.py" read_full.jsonl "$R/read.jsonl" | tee -a "$LOG" | grep -vc '^PASS' | grep -qx 0 || { say "FAIL  a reading differs from data/prefix/read.jsonl"; exit 1; }
+python3 "$S/prefix_tables.py" "$R/read.jsonl" > tables.md
+say "FULL prefix (G5) PASSED      ($(( $(date +%s) - t0 )) s; $(grep -c . read_full.jsonl) runs)"
+cd "$W"
+
+say "== G6. Section 8: Wunderlich's roster of 172 readings and the bridge to the note's program"
+export ULAM_BIN=$W; G6=$W/sec8_full; rm -rf "$G6"; mkdir -p "$G6"; cd "$G6"; t0=$(date +%s)
+[ -x "$W/wunderlich_wrec" ] || cc -O2 -o "$W/wunderlich_wrec" "$S/wunderlich_wrec.c" -lm
+[ -x "$W/prefix_model" ] || cc -O2 -o "$W/prefix_model" "$S/prefix_model.c" -lm
+mkdir -p wund && cd wund; export ULAM_WORK=$PWD
+python3 -B "$S/wunderlich_roster.py" roster.json > /dev/null; cmp -s roster.json "$DR/wunderlich/roster.json" || { say "FAIL  the roster differs"; exit 1; }
+python3 -B "$S/wunderlich_reader.py" roster.json read_full.jsonl > /dev/null; python3 -B "$S/wunderlich_compare.py" "$DR/wunderlich/read.jsonl" read_full.jsonl | tee -a "$LOG"
+python3 -B "$S/wunderlich_bridge.py" > /dev/null; python3 -B "$S/seating_compare.py" "$DR/wunderlich/bridge.json" wunderlich/bridge.json | tee -a "$LOG"
+cd "$W"; unset ULAM_WORK; say "FULL sec8 (G6) PASSED      ($(( $(date +%s) - t0 )) s)"

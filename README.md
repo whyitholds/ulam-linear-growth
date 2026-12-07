@@ -1,10 +1,10 @@
 # The summand torus and two growth regimes of Ulam-type sequences
 
-Andrei Shostka. First version 4 December 2026; second version 6 December 2026; third version 7 December 2026.
+Andrei Shostka. First version 4 December 2026; second version 6 December 2026; third and fourth versions 7 December 2026.
 
 ## What is in this repository
 
-- **`growth.pdf`: the note, 22 pages.**
+- **`growth.pdf`: the note, 24 pages.**
   - Its source is `growth.tex` and the six figure files beside it.
   - The comments of the working source are removed. The PDF built from either source is the same byte for byte.
 - **`code/`: the programs behind the computations, tables and figures of the note.**
@@ -19,6 +19,7 @@ Andrei Shostka. First version 4 December 2026; second version 6 December 2026; t
     - Section S1: the run cut, a run that does not begin at 1, and the proof of Proposition A.2.
     - Section S2: the closure of the model.
     - Section S3: the tilt at ten further frequencies.
+    - Section S4, new in the fourth version: the computations behind Section 8 of the note.
 - **`interactive/index.html`: an interactive page.**
   - It draws a sequence of Ulam's rule from an initial set {a, b} of your choice, or from one of the sets in its menu, up to 12 000.
   - It shows the phase of each term at a frequency of your choice.
@@ -133,6 +134,31 @@ On 6 December a third version was made. It adds a section 'In plain words' after
 - **One sentence narrowed after that read.** Section 4.2 said that with a tilt of strength 0.10 or less no sequence takes the chosen frequency 'at any length'. Table 5 has three lengths, and the sentence now says 'at any of the three lengths'. It was not read blind again.
 - **A new program.** `code/src/fig_torus_views.py` draws the new figure. It reads no data.
 
+### 7 December 2026: the fourth version
+
+The fourth version, made on 7 December, is a small update. It adds Section 8, 'The first terms'. There Wunderlich's 1971 recursion is started from the first terms of U(1, 2) themselves and from random sets of the same size. It is then compared with the sequences that the rule grows from those sets. The computations are in the new Section S4 of the supplement.
+
+- **What the new section says.**
+  - From the 26 terms of U(1, 2) below 100, the recursion levels off, with its frequency 1.2 × 10⁻⁵ from the sequence's.
+  - From 49 of 60 random sets of 26 numbers, it decreases.
+  - From all 120 random sets of 20 or 26 numbers, the rule's sequences grow linearly, as far as computed.
+  - So the recursion does not explain that growth, and the note does not claim that it does.
+- **Shortened before release.** The new section first grew to seven pages. On the author's decision it was cut to about one page, and the parts that were cut are not in this version.
+- **Reads of the new section.** Every reader below got a copy with one deliberately planted error, to test the read.
+  - The first fresh language-model reader missed its planted error, so its read does not count as a check of the numbers. The other problems it found were fixed in the text.
+  - Five later reads found their planted error: four by fresh language-model readers and one by an outside language model, OpenAI's GPT-6. Each problem they found was either fixed or led to a narrower wording.
+  - After the cut, a fresh language-model reader read every changed place, and found its planted error. Two mechanical checks then compared each later change with the wording that had been approved.
+  - One question from these reads was tested directly. The recursion was started right past the largest number of each random set, as the sequences are. It decreased or levelled off as before in 119 of the 120 sets, and the section says so.
+- **Corrections of the third version.** The outside model's read also found errors in text that stood in the third version. A separate reader, whose copy held two planted errors, checked each point and found both errors. None of the corrections changes a result.
+  - Section S3 of the supplement said that none of sixty sequences is eventually periodic with a period up to 65 536. This was tested on the last doubling computed only, and the sentence now says so.
+  - Section 6 used a statement on U(2, v) without stating its hypothesis, that v > 3 is odd.
+  - Section 3 said that the other sequences keep a positive density. Two of them were still slowing at the largest height computed, and the sentence now names these two exceptions.
+  - In Table 1, a diagonal of the torus can carry several integers at a rational frequency, so the row now speaks of one representation of n. The row of the strips now says 'with exactly one outlier' in place of 'with an outlier'.
+  - The identity of Section 7.1 holds on ranges above the initial set. The printed counts are unaffected.
+  - Gibbs (2015) first stated the middle third in words and named the outliers. He is now cited beside Steinerberger, and beside Gibbs and McCranie.
+  - The OEIS sequences A060470 to A060472 are defined by 's or fewer' representations. From {1, 2} they give the same terms as the rule 'between 1 and s', as far as we checked. Appendix A and the section on the use of AI tools now say so.
+- **New programs.** `code/` gains the programs of Section 8 and Section S4, with their stored outputs and steps 16 and 20 of `code/run_reduced.sh`. The programs of the text that was cut before release are not in this package.
+
 ## Reproducing the PDF
 
 Run this command in this folder, with Tectonic 0.17.0:
@@ -142,9 +168,9 @@ Run this command in this folder, with Tectonic 0.17.0:
 - It reproduces `growth.pdf` byte for byte.
 - The same command with `note_supplement.tex`, run in `supplement/`, reproduces `note_supplement.pdf`.
 
-The first version, of 4 December, is the commit e4a098c of this repository, and the second version is the commit 36d3daf. These are the sha256 hashes of the released files of the third version:
+The first version, of 4 December, is the commit e4a098c of this repository, the second version is the commit 36d3daf, and the third version is the commit be3b46f. These are the sha256 hashes of the released files of the fourth version:
 
-    3edcdc55e9ba6520abd040667c983322435f7e9050d699248747c5eb7863f4c8  growth.tex
-    88d28ed4c36e98f2f302913e23137f0954cf1d3f5aa5fa6da17ef0b97a87eaac  growth.pdf
-    008b8dc5db56cd751d909c5cf9fc2db9415f1c3cc0109e43e7dd87423701b8d1  supplement/note_supplement.tex
-    300eb6cd908f848aa206c6bef61802e3a45123bb50b765a48a3d16398590f09f  supplement/note_supplement.pdf
+    bc8af078982318a04635114f433ca71c8e9e52e2cec821922a3e099c249e61ec  growth.tex
+    c9aa2a26c44db611387a7c6a4584122a3ebe2a6cc490269fcc758c8920c57ccb  growth.pdf
+    46b4aac6b09ef618f0a612781b4562cc13023d9b1de1d24f5c0b2cb178f65261  supplement/note_supplement.tex
+    fa8ce162ae19d5ff812ac3ff107ffe8afe0bf09fa2a64c87989011ccfcddb077  supplement/note_supplement.pdf

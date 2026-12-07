@@ -33,7 +33,7 @@
 \author{Andrei Shostka}
 
 
-\date{5 December 2026}
+\date{5 December 2026; second version, with Section~S4, 7 December 2026}
 
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thetable}{S\arabic{table}}
@@ -43,17 +43,22 @@
 \newlabel{lem:arc}{{2.2}{}}
 \newlabel{prop:equality}{{A.2}{}}
 \newlabel{prop:run}{{A.1}{}}
-\newlabel{sec:code}{{10}{}}
+\newlabel{sec:code}{{11}{}}
 \newlabel{sec:planted}{{4}{}}
 \newlabel{sec:regimes}{{3}{}}
 \newlabel{sec:runs}{{A}{}}
 \newlabel{tab:closure}{{2}{}}
 \newlabel{tab:dose}{{5}{}}
+\newlabel{sec:first}{{8}{}}
+\newlabel{sec:classical}{{7.1}{}}
+\newlabel{sec:recursion}{{4.3}{}}
+\newlabel{sec:torus}{{2}{}}
+\newlabel{lem:cert}{{A.3}{}}
 \makeatother
 \begin{document}
 \maketitle
 
-This supplement holds text moved verbatim from the note, to shorten it: Section~S1 from its Appendix~\ref{sec:runs} and from the appendix that proved Proposition~\ref{prop:equality}, Section~S2 from its Section~\ref{sec:regimes}, and Section~S3 from its Section~\ref{sec:planted}. References to sections, tables, figures, equations and propositions without the prefix S are to the note; the numbers in the moved text were checked in the note before it was moved.
+This supplement holds the longer parts of the note. Sections~S1 to~S3 were moved from its earlier versions, to shorten it: Section~S1 from its Appendix~\ref{sec:runs} and from the appendix that proved Proposition~\ref{prop:equality}, Section~S2 from its Section~\ref{sec:regimes}, and Section~S3 from its Section~\ref{sec:planted}. Section~S4 is new in this version and gives the computations of Section~\ref{sec:first}. References to sections, tables, figures, equations, lemmas and propositions without the prefix S are to the note; the numbers in the moved text were checked against the stored results.
 
 \section{Runs in the initial set: the run cut, a run elsewhere, and the proof of Proposition~\ref{prop:equality}}\label{S:runs}
 
@@ -132,7 +137,7 @@ What this note adds is the rate and the expansion of this recursion, as a heuris
 \[
 A_N=\frac{2}{\sqrt\pi}\sqrt{NX}\Bigl(1+\frac{\ln X+\ln\pi-2}{2X}\Bigr),
 \]
-reproduces the recursion's count to within $0.06$ per cent at $N=2^{20}$, $2^{24}$ and $2^{25}$, where the main term alone is $6.0$, $5.5$ and $5.4$ per cent low; at $2^{30}$ it gives $1.1875\sqrt{N\ln N}$, about $5$ per cent above the limit $2/\sqrt\pi\approx1.128$. This expansion is not proved here; it was checked numerically against the recursion. A computer-assisted proof of this expansion, for the recursion \eqref{eq:wrec} from $p(1)=p(2)=1$, is in the supplement: it was produced by OpenAI's GPT-6 and read blind twice by Claude model readers, each in a copy with a planted error that the reader found. The note does not depend on it.
+reproduces the recursion's count to within $0.06$ per cent at $N=2^{20}$, $2^{24}$ and $2^{25}$, where the main term alone is $6.0$, $5.5$ and $5.4$ per cent low; at $2^{30}$ it gives $1.1875\sqrt{N\ln N}$, about $5$ per cent above the limit $2/\sqrt\pi\approx1.128$. This expansion is not proved in the note; it was checked numerically against the recursion. A computer-assisted proof of this expansion, for the recursion \eqref{eq:wrec} from $p(1)=p(2)=1$, accompanies this supplement (the file model\_expansion\_proof.md): it was produced by OpenAI's GPT-6 and read blind twice by Claude model readers, each in a copy with a planted error that the reader found. The note does not depend on it.
 
 At $n=10^7$ the closure with $\pi/2$ gives $\lambda\approx9.41$ and $d=\lambda e^{-\lambda}\approx7.7\cdot10^{-4}$ (the slowly varying factor raises this by about $4$ per cent), about a hundred times sparser than $U(1,2)$, whose density is near $0.073979$ \cite[Table~1]{GM}: that is the size of the question.
 
@@ -140,9 +145,49 @@ The computer-assisted proof named above is the file \texttt{model\_expansion\_pr
 
 \section{The tilt at ten further frequencies}\label{S:freq}
 
-The same experiment at ten further frequencies, $\theta_0\in\{0.05,\allowbreak\,0.10,\allowbreak\,0.15,\allowbreak\,0.20,\allowbreak\,0.25,\allowbreak\,0.3141,\allowbreak\,0.3333,\allowbreak\,0.40926,\allowbreak\,0.45,\allowbreak\,0.49\}$ ($L=2000$, $p=0.5$, $a=0.6$, the same three draws, both signs, to $2^{22}$), gave the same outcome at each. All thirty sequences from initial sets tilted opposite zero keep a positive density (by the rule of Table~\ref{tab:dose}), and the strongest frequency of each is within $3.4\cdot10^{-5}$ of $\theta_0$ (within $10^{-5}$ for seventeen), with strength $0.90$ to $1.00$ against at most $0.033$ for controls ($0.051$ when the search starts at $2^{-18}$); at $\theta_0=0.3333$ the three sequences settle at $1/3$. Of the thirty tilted towards zero, one takes $\theta_0$ (it levels off, and its strongest frequency, of strength $0.755$, lies $3.7\cdot10^{-4}$, that is $0.74/L$, below $\theta_0$); fourteen follow the decreasing curve, one decreases off it, and fourteen keep a positive density at other frequencies (the strongest frequency in $[10^{-3},\frac12]$ of each is at least $97/L$ from $\theta_0$). None of the sixty sequences is eventually periodic with period up to $65\,536$, although every $\theta_0$ is a decimal fraction and six of them have denominator at most $20$ ($\frac1{20}$, $\frac1{10}$, $\frac3{20}$, $\frac15$, $\frac14$, $\frac9{20}$). This is one size, one strength and one height.
+The same experiment at ten further frequencies, $\theta_0\in\{0.05,\allowbreak\,0.10,\allowbreak\,0.15,\allowbreak\,0.20,\allowbreak\,0.25,\allowbreak\,0.3141,\allowbreak\,0.3333,\allowbreak\,0.40926,\allowbreak\,0.45,\allowbreak\,0.49\}$ ($L=2000$, $p=0.5$, $a=0.6$, the same three draws, both signs, to $2^{22}$), gave the same outcome at each. All thirty sequences from initial sets tilted opposite zero keep a positive density (by the rule of Table~\ref{tab:dose}), and the strongest frequency of each is within $3.4\cdot10^{-5}$ of $\theta_0$ (within $10^{-5}$ for seventeen), with strength $0.90$ to $1.00$ against at most $0.033$ for controls ($0.051$ when the search starts at $2^{-18}$); at $\theta_0=0.3333$ the three sequences settle at $1/3$. Of the thirty tilted towards zero, one takes $\theta_0$ (it levels off, and its strongest frequency, of strength $0.755$, lies $3.7\cdot10^{-4}$, that is $0.74/L$, below $\theta_0$); fourteen follow the decreasing curve, one decreases off it, and fourteen keep a positive density at other frequencies (the strongest frequency in $[10^{-3},\frac12]$ of each is at least $97/L$ from $\theta_0$). None of the sixty sequences repeats on $(2^{21},2^{22}]$ with a period up to $65\,536$, although every $\theta_0$ is a decimal fraction and six of them have denominator at most $20$ ($\frac1{20}$, $\frac1{10}$, $\frac3{20}$, $\frac15$, $\frac14$, $\frac9{20}$). This is one size, one strength and one height.
 
 At the strongest frequency of each of the twelve sequences that take $\theta_0$, $98.7$ to $100$ per cent of the late terms (those of the last doubling) have their phase in the arc of length one third centred at the centre of their phases; in eleven of the twelve, $88.0$ to $99.7$ per cent lie in the middle third and the centre is at $0.455$ to $0.606$; in one, the arc between the $0.5$ and $99.5$ per cent quantiles has width $0.178$, runs from $0.624$ to $0.802$ about the centre $0.698$ of the phases, and reaches beyond the middle third (share $0.214$), which Lemma~\ref{lem:arc} allows. The other sign shows no such concentration ($0.37$ to $0.72$ in that arc), nor does the untilted control ($0.38$ to $0.53$) or the controls ($0.34$ to $0.38$). Read at the $0.5$ and $99.5$ per cent quantiles of the phases about their centre in the last doubling, the twelve have the centre of their phases at distance $\|c\|=0.30$ to $0.50$ from zero and arcs of width $0.178$ to $0.322$; in the last doubling the arc between the $0.5$ and $99.5$ per cent quantiles, taken about its own midpoint, satisfies the condition of Lemma~\ref{lem:arc} in nine of the twelve sequences and exceeds it by at most $0.013$ in width in the other three; in the doubling before, in seven.
+
+\section{The recursion from the first terms}\label{S:first}
+
+\label{sec:prefix}Started from $p(1)=p(2)=1$, the recursion~\eqref{eq:wrec} follows the decreasing curve (Section~\ref{sec:regimes}). We iterated it instead from the first $K$ terms of $U(1,2)$, with $p(n)=1$ on them and $p(n)=0$ elsewhere up to the $K$-th term. The program is the recursion's program of Section~\ref{sec:regimes}, with only its initial profile changed, as in Section~\ref{sec:recursion}(a). For $K=10$, $20$, $40$, $100$, $300$, $1000$ and $3000$ we ran it to $2^{25}$ and read it on $(2^{21},2^{22}]$ and on $(2^{23},2^{24}]$. For the other $K$ from $11$ to $39$ we ran it to $2^{23}$ and read it on $(2^{21},2^{22}]$; for $K=12,\dots,16$ also to $2^{25}$, read on $(2^{23},2^{24}]$. The reading is that of Section~\ref{sec:recursion}(a) (Table~\ref{tab:prefix}). Where both heights were read, the fates agree.
+
+For $K\le13$ the recursion follows the curve, and it levels off at every $K$ from $19$ to $100$ and at $300$, $1000$ and $3000$; from $14$ to $18$ its fate changes with $K$ (Table~\ref{tab:prefix}).
+
+Where it levels off, its strongest frequency is near the sequence's own, $\theta=0.409258580317$ (Section~\ref{sec:classical}). From the first twenty terms the recursion is level, at a frequency $0.0016$ from $\theta$ --- inside this note's tolerance of $1/L$ ($0.11/L$), which at twenty terms is coarse. Given more terms it does not come steadily closer. It is $1.2\cdot10^{-5}$ at twenty-six, the terms below one hundred, the closest of all $K\le100$. Beyond that the distance follows a slow wave: $5.1\cdot10^{-5}$ at forty, $1.4\cdot10^{-5}$ at fifty-seven, $8.4\cdot10^{-5}$ at sixty-one, and $2.4$ to $3.5\cdot10^{-5}$ from ninety-six to a hundred. The lengths from $41$ to $99$ were run one by one with the same program and read on $(2^{21},2^{22}]$; all level off. It is below $10^{-4}$ at every $K$ from $39$ to $100$, below $10^{-5}$ at none of them, and under $10^{-6}$ at three hundred, a thousand and three thousand. From $K=21$ to $100$ the median distance is $6.4\cdot10^{-5}$, about five times the distance at twenty-six. Here $L$ is the span, the $K$-th term, as the length of the initial set is in Section~\ref{sec:planted}. Table~\ref{tab:prefix} gives each distance also in units of $1/L$. The level is $0.0677$ to $0.0686$ at $K=100$, $300$, $1000$ and $3000$, below the sequence's density of about $0.074$ \cite[Table~1]{GM}.
+
+The random sets of $26$ numbers of Section~\ref{sec:first} were run with a second program for the recursion, written separately from Wunderlich's text (Section~\ref{sec:code}). Run in the form~\eqref{eq:wrec} used throughout, it agrees with ours at the $26$ terms of $U(1,2)$ below one hundred: $1.16\cdot10^{-5}$ from $\theta$, against our $1.24\cdot10^{-5}$. The two differ only in whether $p(100)$ is computed or set to $0$. From the $26$ terms both programs level at a density of $0.0974$. In the same program the nearest of the eleven random sets of $26$ numbers that level off is at $0.410025$, $7.7\cdot10^{-4}$ from $\theta$: sixty-six times the terms' own $1.16\cdot10^{-5}$. Of Wunderlich's own starts, all but one follow the curve; the start $p(k)=1/k$, which he found to oscillate, levels off at the low frequency $0.0030$, the humps of his Fig.~3, far from $\theta$.
+
+The control is a set of the same size, drawn from the same range, with nothing of the rule in it. At $K=20$ it has $20$ integers drawn uniformly from $[1,69]$, $69$ being the $20$-th term of $U(1,2)$; the sets of $26$ numbers of Section~\ref{sec:first} are drawn from $[1,100]$. At $K=20$ we drew sixty. Fifty-seven recursions follow the curve, and three level off, at the frequencies $0.366$, $0.430$ and $0.462$. The sequences from the sixty sets of twenty were grown to $2^{22}$, and all level off (Section~\ref{sec:first}). The count of all $120$ sequences of that section is the same whether levelling asks for a fall of less than a tenth or of less than a hundredth over the last doubling.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}ll}
+\toprule
+initial set & recursion & level & strongest frequency (strength) & distance to $\theta$ & times $L$\\
+\midrule
+first $10$ terms of $U(1,2)$ (span $18$) & curve & -- & no peak above the floor ($0.038$) & -- & --\\
+first $11$, $12$, $13$ (spans $26$, $28$, $36$) & curve & -- & none & -- & --\\
+first $14$ (span $38$) & levels off & $0.0267$ & $0.4091849$ ($0.895$) & $7.4\cdot10^{-5}$ & $0.0028$\\
+first $15$, $16$ (spans $47$, $48$) & curve & -- & none & -- & --\\
+first $17$ (span $53$) & levels off & $0.0431$ & $0.4086770$ ($0.881$) & $5.8\cdot10^{-4}$ & $0.031$\\
+first $18$ (span $57$) & curve & -- & none & -- & --\\
+first $19$ (span $62$) & levels off & $0.0232$ & $0.4100128$ ($0.889$) & $7.5\cdot10^{-4}$ & $0.047$\\
+first $20$ (span $69$) & levels off & $0.0512$ & $0.4108428$ ($0.875$) & $1.6\cdot10^{-3}$ & $0.11$\\
+first $26$, the terms below $100$ (span $99$) & levels off & $0.0974$ & $0.4092462$ ($0.852$) & $1.2\cdot10^{-5}$ & $0.0012$\\
+first $40$ (span $189$) & levels off & $0.0796$ & $0.4092071$ ($0.812$) & $5.1\cdot10^{-5}$ & $0.0097$\\
+first $100$ (span $690$) & levels off & $0.0684$ & $0.4092343$ ($0.784$) & $2.4\cdot10^{-5}$ & $0.017$\\
+first $300$ (span $3068$) & levels off & $0.0677$ & $0.4092589$ ($0.777$) & $3.5\cdot10^{-7}$ & $0.0011$\\
+first $1000$ (span $12294$) & levels off & $0.0685$ & $0.4092579$ ($0.778$) & $6.6\cdot10^{-7}$ & $0.0081$\\
+first $3000$ (span $38610$) & levels off & $0.0686$ & $0.4092584$ ($0.779$) & $1.6\cdot10^{-7}$ & $0.0060$\\
+\midrule
+$20$ random integers in $[1,69]$, $60$ draws & curve: $57$; levels off: $3$ & $0.011$ to $0.064$ & $0.366$, $0.430$, $0.462$ ($0.87$ to $0.90$) & $0.020$ and over & over $1.4$\\
+\bottomrule
+\end{tabular}
+\caption{Wunderlich's recursion iterated from the first $K$ terms of $U(1,2)$ and from random sets of the same size, drawn from the same range. The rows $K=10$, $20$, $40$, \dots, $3000$ are read on $(2^{23},2^{24}]$, with the same fates on $(2^{21},2^{22}]$. The rows $K=11$ to $19$ and $26$ and the random sets are read on $(2^{21},2^{22}]$; the rows $K=12$ to $16$ also on $(2^{23},2^{24}]$, with the same fates. A run levels off when it falls by less than a tenth over the last doubling, and its level is its density by doubling there. The last column is the distance times the span $L$, that is, the distance in units of $1/L$; for the random sets, $L$ is the range, $69$. The strength of the shuffled control is $0.037$ to $0.040$. $\theta=0.409258580317$ is the frequency of $U(1,2)$.}\label{tab:prefix}
+\end{table}
 
 {\small
 \enlargethispage{2\baselineskip}

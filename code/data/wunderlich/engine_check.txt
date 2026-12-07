@@ -1,0 +1,10 @@
+brute vs fft ('const', 0.26) max rel diff 0.00e+00 S 249.640973000 249.640973000
+brute vs fft ('inv',) max rel diff 0.00e+00 S 418.405102000 418.405102000
+brute vs fft ('ulam', 1, 2) max rel diff 2.53e-11 S 529.574128000 529.574128000
+brute vs fft ('ulam', 1, 3) max rel diff 1.03e-11 S 531.632769000 531.632769000
+brute vs fft ('ulam', 2, 3) max rel diff 0.00e+00 S 554.680296000 554.680296000
+brute vs fft ('rand', 26, 7) max rel diff 0.00e+00 S 249.867518000 249.867518000
+brute vs fft ('lin', 0.3, -0.0008) max rel diff 0.00e+00 S 249.683103000 249.683103000
+brute vs fft ('log', 1.0) max rel diff 0.00e+00 S 250.220000000 250.220000000
+ENGINE PASS worst 2.53e-11
+k:2 octaves 0..21 equal to 6 decimals: 22 of 22 PASS | d21 = 1.4075e-03, factor 21/20 = 0.7211

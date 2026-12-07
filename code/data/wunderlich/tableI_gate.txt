@@ -1,0 +1,13 @@
+reading: start k<=100, sum to [n/2], IBM-360 short float chopped
+  (a) ours p 0.0279182 s 5.23357 S 249.274 | printed 0.02792 5.23360 249.274 | departure in last-digit units: p -0.18 s -0.28 S -0.30
+  (b) ours p 0.0278407 s 5.23701 S 250.044 | printed 0.02783 5.23750 249.159 | departure in last-digit units: p +1.07 s -4.94 S +884.90
+  (c) ours p 0.0278876 s 5.23492 S 249.574 | printed 0.02789 5.23490 249.575 | departure in last-digit units: p -0.24 s +0.24 S -0.70
+  (d) ours p 0.0279122 s 5.23384 S 249.326 | printed 0.02791 5.23380 249.327 | departure in last-digit units: p +0.22 s +0.35 S -0.80
+  (e) ours p 1.11182e-07 s 18.95412 S 417.735 | printed 1.11e-07 18.95423 417.737 | departure in last-digit units: p +0.18 s -11.30 S -1.90
+  (f) ours p 0.0278732 s 5.23556 S 249.716 | printed 0.02787 5.23550 249.706 | departure in last-digit units: p +0.32 s +0.63 S +10.20
+GATE (a, c, d within one unit on every printed figure): PASS
+RED shifted expected S(c) 249.575 -> 249.578: FAIL (detected)
+RED start (c) 0.26 -> 0.2605: FAIL (detected) ['-0.3', '+0.4', '+2.7']
+printed formula, double: FAIL {'a': ['+0.8', '-4.5', '+65.0'], 'c': ['+0.7', '-3.8', '+66.0'], 'd': ['+1.2', '-3.8', '+66.8']}
+[n/2] form, double (no chopping): FAIL {'a': ['-0.7', '+1.9', '+21.3'], 'c': ['-0.7', '+2.4', '+21.2'], 'd': ['-0.2', '+2.3', '+21.3']}
+printed formula, chopped: FAIL {'a': ['+1.2', '-6.4', '+43.4'], 'c': ['+1.1', '-5.9', '+44.3'], 'd': ['+1.7', '-6.1', '+44.7']}
