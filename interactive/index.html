@@ -8,13 +8,15 @@ html,body{margin:0;height:100%;background:#fbfbf8;font-family:-apple-system,Helv
 select,input,button{font-size:15px;padding:5px 7px;border:1px solid #888;border-radius:7px;background:#fff;color:#111}
 input[type=number]{width:64px}
 button.on{background:#222;color:#fff}
-#panel{position:absolute;left:0;top:48px;width:min(430px,100%);max-height:calc(100% - 110px);overflow:auto;background:rgba(255,255,255,.96);border:1px solid #ccc;border-radius:0 0 10px 0;padding:8px 12px 12px;font-size:14px;line-height:1.35;z-index:2;display:none;box-sizing:border-box}
+#panel{position:absolute;left:0;top:48px;width:min(430px,100%);max-height:calc(100% - 110px);overflow:auto;background:#fff;border:1px solid #ccc;border-radius:0 0 10px 0;padding:8px 12px 12px;font-size:14px;line-height:1.35;z-index:2;display:none;box-sizing:border-box}
 #panel.open{display:block}
 .row{margin:7px 0}.row input[type=range]{width:100%}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle}
 #info{position:absolute;left:0;right:0;bottom:0;padding:7px 10px;background:rgba(255,255,255,.94);border-top:1px solid #ccc;font-size:14px;z-index:3;min-height:20px}
 #sel{font-weight:600}
 small{color:#555}
+#cap{position:absolute;right:0;top:48px;max-width:min(560px,100%);padding:5px 10px;font-size:13px;line-height:1.35;background:rgba(255,255,255,.88);border:1px solid #ddd;border-radius:0 0 0 10px;z-index:1;pointer-events:none;box-sizing:border-box}
+#cap a{pointer-events:auto}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="top">
@@ -25,18 +27,20 @@ small{color:#555}
 <button id="reset">Reset view</button>
 <button id="auto">Rotate</button>
 </div>
+<div id="cap"><span id="capT"></span> <a id="capA" href="https://github.com/whyitholds/ulam-linear-growth" target="_blank" rel="noopener">The note</a></div>
 <div id="panel">
 <div class="row"><b>How to read.</b> The integers run along the axis in order of size, from left to right. The angle about the axis is the phase of the integer at the frequency θ; the view looks at phase 1/2 from above. The radius grows linearly with the integer, so the view is a cone and a fixed phase is a straight line on it.</div>
 <div class="row"><span class="dot" style="background:#d62728"></span>term (exactly one representation)<br>
 <span class="dot" style="background:#ff8c1a"></span>exactly two representations — not a term<br>
 <span class="dot" style="background:#3b7dd8"></span>no representation — not a term<br>
 <span class="dot" style="background:#8f98a3"></span>three or more representations (larger dot — more)<br>
-<span style="color:#1a7f37">green curves</span> — the ends of the arc (1/3, 2/3); <span style="color:#444">dark</span> — phase 0; in the two-frequency mode <span style="color:#7a3fb0">purple</span> — the ends of the arc at the second frequency<br><b>Chords of the representations:</b> <span style="color:#d62728">red</span> — one summand in the arc, the other outside (a strip); <span style="color:#7a1fa2">purple</span> — both summands in the arc (the patch); <span style="color:#1565c0">blue</span> — both summands outside the arc</div>
+<span style="color:#1a7f37">green curves</span> — the ends of the arc (1/3, 2/3); <span style="color:#444">dark</span> — phase 0; in the two-frequency mode <span style="color:#7a3fb0">purple</span> — the outline of the diamond D of the note's Section 8: the points (x, y) with |x − 1/2| + |y − 1/2| &lt; 1/3, where x and y are the phases at the two frequencies (area 2/9)<br><b>Chords of the representations:</b> <span style="color:#d62728">red</span> — one summand in the arc, the other outside (a strip); <span style="color:#7a1fa2">purple</span> — both summands in the arc (the patch); <span style="color:#1565c0">blue</span> — both summands outside the arc</div>
 <div class="row">Integers up to: <b id="vN"></b><input id="sN" type="range" min="200" max="12000" step="100" value="2000"></div>
-<div class="row">Period 1/θ: <b id="vX"></b><br><input id="sX" type="range" min="0.0005" max="0.5" step="0.0001" value="0.4093">
+<div class="row">Frequency θ: <b id="vX"></b><br><input id="sX" type="range" min="0.0005" max="0.5" step="0.0001" value="0.4093">
 <button id="xm2">−−</button><button id="xm">−</button><button id="xp">+</button><button id="xp2">++</button>
 <button id="l1">frequency 1</button><button id="l2">frequency 2</button><button id="sweep">sweep θ</button><button id="unw">glide to frequency 1</button><button id="ka">θ = k/a</button><br>
-<small>Move θ: the terms gather in the middle third of the phases, round phase 1/2, only near their own frequency. θ = k/a: the nearest fraction with denominator a, the first initial term.</small></div>
+<small>Move θ: in a sequence with one frequency the terms gather in the middle third of the phases, round phase 1/2, only near that frequency. θ = k/a: the nearest fraction with denominator a, the first initial term.</small></div>
+<div class="row"><b>The note's question, live.</b> <span id="qtxt"></span></div>
 <div class="row">Show integers up to: <b id="vT"></b><input id="sT" type="range" min="10" max="2000" step="1" value="2000"> <button id="grow">grow</button></div>
 <div class="row">Integers per turn round the hole, M: <input id="iM" type="number" min="0" step="any" placeholder="none" style="width:90px"> <b id="vL"></b><br>
 <span id="states"></span><br><small id="mLine"></small><br>
@@ -67,6 +71,7 @@ const PRESETS=[ // [label,a,b,N,flag,group]; flag 'R': the initial set is the ru
 ['{1, …, 6} — an initial run (proved in the note)',1,6,2000,'R',G_RUN],['{1, …, 8} — an initial run (proved in the note)',1,8,2000,'R',G_RUN],
 ['custom initial set…',0,0,2000,'',G_ANY]];
 const $=id=>document.getElementById(id);
+const NOTE_THETA=0.409258580317; // U(1, 2): the value in the note and in the letter
 const cv=$('c'),ctx=cv.getContext('2d');
 let S={a:1,b:2,run:false,N:2000,x:0.409258580317,lines:[],M:[],cnt:null,par:null,isM:null,per:null};
 let growing=false,unwind=false,perTurn=0,camKind='',STATES=[],panX=0; // perTurn = M, the integers per turn round the hole; 0 = straight
@@ -100,17 +105,36 @@ function findLines(M,N){
       if(!harm){b2=v;i2=i}}}
   if(i2>0&&b2<0.45*best&&b2<-0.15){const x2=refine(i2);out.push([x2,meanCos(M,x2,from)])}
   return out}
-function build(){
-  const g=generate(S.a,S.b,S.N,new Set(),S.run);if(!g){$('stat').textContent='The first element of the initial set must be smaller than the second.';return}
+function startName(){return S.run?'{'+S.a+', …, '+S.b+'}':'{'+S.a+', '+S.b+'}'}
+function startError(a,b,N){
+  if(!Number.isInteger(a)||!Number.isInteger(b))return 'The initial set takes two whole numbers a < b.';
+  if(a<1||a>=b)return 'The initial set needs 1 ≤ a < b.';
+  if(b>=N)return 'The initial set reaches '+N+': raise “Integers up to” (menu ☰) above '+b+'.';
+  return null}
+function tryBuild(a,b,N,run,resetM){ // the candidate start is checked first; on a failure the page keeps the old one whole
+  let err=startError(a,b,N),g=null;
+  if(!err){g=generate(a,b,N,new Set(),run);const above=g.M.length-(run?b-a+1:2);if(above<10)err='Up to '+N+' there are '+above+' terms above the initial set, too few to fit a frequency: raise “Integers up to” (menu ☰).'}
+  if(err){$('stat').textContent=err+(S.cnt?' The picture still shows the initial set '+startName()+' up to '+S.N+'.':'');$('sN').value=S.N;$('vN').textContent=S.N;fitPanel();return false}
+  S.a=a;S.b=b;S.N=N;S.run=run;$('sN').value=N;$('vN').textContent=N;if(resetM){perTurn=0;$('iM').value=''}build(g);return true}
+function build(g){
   LC.clear();S.M=g.M;S.cnt=g.cnt;S.par=g.par;S.isM=g.isM;$('sT').max=S.N;$('sT').value=S.N;$('vT').textContent=S.N;
-  S.lines=findLines(S.M,S.N);S.per=findPeriod(S.isM,S.N);
+  S.lines=findLines(S.M,S.N);S.per=findPeriod(S.isM,S.N);S.fit=S.lines[0][0];S.note='';
+  {const from=Math.min(2,Math.max(0,S.M.length-3));
+   if(!S.run&&S.a===1&&S.b===2){S.lines[0]=[NOTE_THETA,meanCos(S.M,NOTE_THETA,from)];S.note='note'} // {1, 2}: the note's θ, not the page's fit from a few hundred terms
+   else if(S.per){const P=S.per[0];let bk=1,bv=2;for(let k=1;2*k<=P;k++){const v=meanCos(S.M,k/P,from);if(v<bv){bv=v;bk=k}}S.lines[0]=[bk/P,bv];S.note='kP';S.kP=[bk,P]}} // eventually periodic: θ is exactly a k/P
   $('l2').style.display=S.lines.length>1?'':'none';$('twoL').style.display=S.lines.length>1?'':'none';if(S.lines.length<2)$('two').checked=false;
   states();setX(S.lines[0][0]);selN=0;$('sel').textContent='Touch a dot';stat();draw()}
-function stat(){const born=S.M.length;let t='Initial set '+(S.run?'{'+S.a+', …, '+S.b+'}':S.a+', '+S.b)+': up to '+S.N+' there are '+born+' terms. ';
-  t+=S.lines.map((l,i)=>'Frequency '+(i+1)+': period 1/θ = '+(1/l[0]).toFixed(4)+' (minus the mean of cos 2πθm over the terms after the first two: '+(-l[1]).toFixed(2)+')').join('; ');
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+function exactKP(){return S.note==='kP'&&S.kP&&S.x===S.kP[0]/S.kP[1]} // θ is still the page's k/P
+function inArc(n){if(exactKP()){const r=(n*S.kP[0])%S.kP[1];return 3*r>S.kP[1]&&3*r<2*S.kP[1]}const f=(n*S.x)%1;return f>1/3+1e-9&&f<2/3-1e-9} // the open middle third; exact residues at a rational θ
+function stat(){const born=S.M.length;let t='Initial set '+startName()+': up to '+S.N+' there are '+born+' terms. ';
+  t+=S.lines.map((l,i)=>'Frequency '+(i+1)+': θ = '+l[0].toFixed(7)+(i===0&&S.note==='kP'?' = '+(S.kP[0]/gcd(S.kP[0],S.kP[1]))+'/'+(S.kP[1]/gcd(S.kP[0],S.kP[1]))+' exactly':'')+', wavelength 1/θ = '+(1/l[0]).toFixed(4)+
+    (i>0?' (fitted from the terms up to '+S.N+')':S.note==='note'?' (the value in the note, θ = 0.409258580317; the page\'s own fit from the terms up to '+S.N+' gives '+S.fit.toFixed(6)+')':
+     S.note==='kP'?' (the page finds the period P = '+S.kP[1]+' up to '+S.N+'; '+(S.run?'the note gives no frequency for an initial run; ':'')+'of the fractions k/'+S.kP[1]+' the page takes the one with the most negative mean of cos 2πθm; its own fit gives '+S.fit.toFixed(6)+')':' (fitted from the terms up to '+S.N+')')+
+    ' (minus the mean of cos 2πθm over the terms after the first two: '+(-l[1]).toFixed(2)+')').join('; ');
   if(S.lines.length&&S.a>2){const x=S.lines[0][0],k=Math.round(x*S.a),d=x-k/S.a;if(Math.abs(d)>1e-9&&Math.abs(d*S.a*S.b)<0.5)t+='. δ = (θ − k/a)·a·b = '+(d*S.a*S.b).toFixed(3)+' (the δ of Table 7 of the note), with k/a = '+k+'/'+S.a}
   if(S.per)t+='. P = '+S.per[0]+' (what Finch calls the fundamental difference; equivalently, for all large n, n and n + P are both terms or both not); exact test of the page: this holds for every n from '+S.per[1]+' to '+(S.N-S.per[0]);
-  $('stat').textContent=t}
+  $('stat').textContent=t;fitPanel()}
 function findPeriod(isM,N){ // the least P <= N/4 such that n and n + P are both terms or both not for every n from N/2 to N - P; with the least n0 from which this holds
   const lo=Math.ceil(N/2);
   for(let P=1;4*P<=N;P++){let ok=true;for(let n=lo;n+P<=N;n++)if(isM[n]!==isM[n+P]){ok=false;break}
@@ -132,7 +156,21 @@ function setM(m){perTurn=m>0&&isFinite(m)?m:0;$('iM').value=perTurn?String(+perT
 function showM(){$('vL').textContent=perTurn?'N/M = '+(S.N/perTurn).toFixed(1)+' turns':'(straight)';let st=null;
   for(const s of STATES){const on=Math.abs(s.M-perTurn)<1e-9;s.el.className=on?'on':'';if(on&&!st)st=s}
   $('mLine').textContent=st?st.line():(+perTurn.toFixed(6))+' integers per turn.';$('springL').style.display=perTurn?'':'none'}
-function setX(x){S.x=Math.max(0.0005,Math.min(0.5,x));$('sX').value=S.x;$('vX').textContent=(1/S.x).toFixed(5).replace('.','.')+'  (frequency θ, turns per unit: '+S.x.toFixed(6).replace('.','.')+')';$('even').checked=Math.abs(S.x-0.5)<1e-9;showM()}
+function setX(x){S.x=Math.max(0.0005,Math.min(0.5,x));$('sX').value=S.x;$('vX').textContent='θ = '+S.x.toFixed(7)+' turns per integer; α = 2πθ = '+(6.283185307179586*S.x).toFixed(4)+' rad = '+(360*S.x).toFixed(2)+'°; wavelength 1/θ = '+(1/S.x).toFixed(5);$('even').checked=Math.abs(S.x-0.5)<1e-9;showM();caption();question()}
+function caption(){if(!S.cnt)return;
+  $('capT').textContent=two()?'Initial set '+startName()+' on its two-frequency torus: each integer up to '+S.N+' at its phases at the two frequencies; red: terms; the purple outline: the diamond D of the note.':
+    'Initial set '+startName()+': each integer up to '+S.N+' at its phase nθ mod 1, the angle about the axis, at θ = '+S.x.toFixed(7)+'. Red: terms. Between the green lines: the middle third of the phases. Try ☰ → “sweep θ”.'}
+function question(){if(!S.cnt)return;let t='';
+  if(two()){const y=other();let inD=0,tot=0;for(const m of S.M){if(m<=1000)continue;tot++;const px=(m*S.x)%1,py=(m*y)%1;if(Math.abs(px-0.5)+Math.abs(py-0.5)<1/3)inD++}
+    t='At these two frequencies, '+inD+' of the '+tot+' terms in (1000, '+S.N+'] lie in D. The note reads 99.28, 99.62 and 99.71 per cent of the terms in [10⁶, 10⁷] in D for U(9, 17), U(13, 17) and U(15, 19) (Section 8).'}
+  else{let ai=0,at=0,oi=0,ot=0;for(let n=1;n<=S.N;n++){const inA=inArc(n);if(inA){ai++;if(S.isM[n])at++}else{oi++;if(S.isM[n])ot++}}
+    t='At this θ, up to '+S.N+': '+at+' of the '+ai+' integers of the middle third are terms, against '+ot+' of the '+oi+' outside.';
+    if(S.N>=10000){let z=0,o=0,s=0,tin=0,tout=0;for(let n=1000;n<10000;n++){const inA=inArc(n);if(S.isM[n]){if(inA)tin++;else tout++}if(!inA)continue;const c=S.cnt[n];if(c===0)z++;else if(c===1)o++;else s++}const w=z+o+s;
+      t+=' On [1000, 10000) the integers of the middle third have no, one and several representations in the shares '+(z/w).toFixed(4)+', '+(o/w).toFixed(4)+' and '+(s/w).toFixed(4)+'; the terms there are '+(tin+tout)+' = '+tin+' + '+tout+' (inside and outside the middle third).'}
+    else t+=' With “Integers up to” at 10 000 or more the page also splits the integers of the middle third on [1000, 10000) by their number of representations.';
+    t+=' The note, for {1, 2} at its θ: 194 of 666 against 22 of 1334 up to 2000 (Figure 3); the shares 0.5402, 0.2302 and 0.2296, and 702 = 690 + 12 terms, on [1000, 10000) (Section 7.1). In this form its question reads: why does the share ‘one’ stay near 0.22?'}
+  $('qtxt').textContent=t}
+function fitPanel(){const th=$('top').offsetHeight;$('panel').style.top=th+'px';$('cap').style.top=th+'px';$('panel').style.maxHeight=Math.max(120,innerHeight-th-$('info').offsetHeight-6)+'px'}
 function tube(n){return 0.07+0.55*Math.pow(n/S.N,0.7)}
 function other(){if(S.lines.length<2)return 0;return Math.abs(S.x-S.lines[0][0])<=Math.abs(S.x-S.lines[1][0])?S.lines[1][0]:S.lines[0][0]}
 function two(){return $('two').checked&&S.lines.length>1}
@@ -166,8 +204,8 @@ function draw(){if(!S.cnt)return;if(camFor()!==camKind)resetCam();const all=$('s
     if(m===Math.round(m)&&m<=40){for(let c=0;c<m;c++)path(v=>posW(1+(S.N-1)*v,t,c/m),60);return} // integer M <= 40: one line at each of the M angles
     path(v=>{const n=S.N-m+m*v;return posW(n,t,(n%m)/m)},120)} // otherwise: the last turn only
   if(two()){const nm=S.N;function curve(fn,col,wd){ctx.beginPath();for(let i=0;i<=200;i++){const s=scr(rot(fn(i/200)));if(i===0)ctx.moveTo(s[0],s[1]);else ctx.lineTo(s[0],s[1])}ctx.strokeStyle=col;ctx.lineWidth=wd*DPR;ctx.stroke()}
-    curve(u=>pos2(0,u,nm),'#444',1.6);curve(u=>pos2(1/3,u,nm),'#1a7f37',1.2);curve(u=>pos2(2/3,u,nm),'#1a7f37',1.2);
-    curve(u=>pos2(u,1/3,nm),'#7a3fb0',1.2);curve(u=>pos2(u,2/3,nm),'#7a3fb0',1.2);curve(u=>pos2(u,0,nm),'#999',0.8);}
+    curve(u=>pos2(0,u,nm),'#444',1.6);curve(u=>pos2(u,0,nm),'#999',0.8);
+    const V=[[1/6,0.5],[0.5,1/6],[5/6,0.5],[0.5,5/6],[1/6,0.5]];for(let e=0;e<4;e++){const A=V[e],B=V[e+1];curve(u=>pos2(A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u,nm),'#7a3fb0',1.8)}}
   else{line(0,'#444',1.6);line(1/3,'#1a7f37',1.1);line(2/3,'#1a7f37',1.1);line(0.5,'#c8c8c8',0.7);}
   const items=[];
   for(let n=1;n<=S.N&&n<=T;n++){const k=kind(n);if(!all&&k!=='m')continue;
@@ -179,12 +217,12 @@ function draw(){if(!S.cnt)return;if(camFor()!==camKind)resetCam();const all=$('s
   for(const it of items){const k=it[4];if(k!==last){ctx.fillStyle=COL[k];ctx.globalAlpha=k==='g'?0.5:0.95;last=k}
     ctx.beginPath();ctx.arc(it[1],it[2],it[3],0,6.2832);ctx.fill()}
   ctx.globalAlpha=1;ctx.fillStyle='#111';ctx.font=(13*DPR)+'px -apple-system,Helvetica,Arial';
-  if(two()){const s0=scr(rot(pos2(0,0,S.N)));ctx.fillText('phase 0 at both frequencies',s0[0]+8*DPR,s0[1]);const s2=scr(rot(pos2(0.5,0.5,S.N)));ctx.fillText('in the arc at both frequencies',s2[0]+8*DPR,s2[1])}
+  if(two()){const s0=scr(rot(pos2(0,0,S.N)));ctx.fillText('phase 0 at both frequencies',s0[0]+8*DPR,s0[1]);const s2=scr(rot(pos2(0.5,0.5,S.N)));ctx.fillText('the centre of D',s2[0]+8*DPR,s2[1])}
   else{const s0=scr(rot(pos(1,0)));ctx.fillText('start: 1',s0[0]+8*DPR,s0[1]);
   const s1=scr(rot(pos(S.N,0)));ctx.fillText('end: '+S.N,s1[0]+8*DPR,s1[1]+(Math.hypot(s1[0]-s0[0],s1[1]-s0[1])<20*DPR?16*DPR:0));}
   if(selN&&$('mirror').checked&&!two()){const n=selN;ctx.beginPath();for(let i=0;i<=72;i++){const q=scr(rot(pos(n,i/72)));if(i===0)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1])}ctx.strokeStyle='#111';ctx.lineWidth=1.2*DPR;ctx.stroke();
     ctx.beginPath();for(let i=0;i<=24;i++){const q=scr(rot(pos(n,1/3+i/72)));if(i===0)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1])}ctx.strokeStyle='#1a7f37';ctx.lineWidth=3.2*DPR;ctx.stroke();
-    let mix=0,like=0,out=0,drawn=0;const M=S.M;for(let i=0;i<M.length;i++){const p=M[i];if(2*p>=n)break;const q=n-p;if(!S.isM[q])continue;const tp=(p*S.x)%1,tq=(q*S.x)%1,ip=tp>1/3&&tp<2/3,iq=tq>1/3&&tq<2/3;
+    let mix=0,like=0,out=0,drawn=0;const M=S.M;for(let i=0;i<M.length;i++){const p=M[i];if(2*p>=n)break;const q=n-p;if(!S.isM[q])continue;const tp=(p*S.x)%1,tq=(q*S.x)%1,ip=inArc(p),iq=inArc(q);
       let col;if(ip&&iq){like++;col='#7a1fa2'}else if(ip||iq){mix++;col='#d62728'}else{out++;col='#1565c0'}
       if(drawn<400){const A=scr(rot(pos(n,tp))),B=scr(rot(pos(n,tq)));ctx.strokeStyle=col;ctx.globalAlpha=0.8;ctx.lineWidth=1.3*DPR;ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke();ctx.globalAlpha=1;drawn++}}
     $('sel').textContent=label(n)+' · representations: one summand in the arc, one outside — '+mix+'; both in the arc — '+like+'; both outside the arc — '+out+(drawn<mix+like+out?' (drawn: '+drawn+')':'')}
@@ -196,7 +234,7 @@ function draw(){if(!S.cnt)return;if(camFor()!==camKind)resetCam();const all=$('s
 function pick(cx,cy){let best=null,bd=1e18;const mx=cx*DPR,my=cy*DPR;
   for(const it of proj){const d=(it[1]-mx)*(it[1]-mx)+(it[2]-my)*(it[2]-my);if(d<bd-1||(Math.abs(d-bd)<=1&&best&&it[0]>best[0])){bd=d;best=it}}
   if(best&&bd<(16*DPR)*(16*DPR)){selN=best[5];$('sel').textContent=label(selN)}else{selN=0;$('sel').textContent='Touch a dot'}draw()}
-function resize(){DPR=Math.min(window.devicePixelRatio||1,2);cv.width=innerWidth*DPR;cv.height=innerHeight*DPR;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';draw()}
+function resize(){DPR=Math.min(window.devicePixelRatio||1,2);cv.width=innerWidth*DPR;cv.height=innerHeight*DPR;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';fitPanel();draw()}
 // pointer and touch
 let drag=null,moved=false,pinch=null;
 cv.addEventListener('mousedown',e=>{drag=[e.clientX,e.clientY,yaw,pitch];moved=false});
@@ -210,19 +248,18 @@ cv.addEventListener('touchend',e=>{e.preventDefault();if(drag&&!moved&&e.changed
 
 // controls
 {let grp='',og=null;PRESETS.forEach((p,i)=>{if(p[5]!==grp){grp=p[5];og=document.createElement('optgroup');og.label=grp;$('preset').appendChild(og)}const o=document.createElement('option');o.value=i;o.textContent=p[0];og.appendChild(o)})}
-function applyPreset(){const p=PRESETS[+$('preset').value];if(p[1]===0){$('custom').style.display='';return}
-  S.run=p[4]==='R';
-  $('custom').style.display='none';S.a=p[1];S.b=p[2];S.N=p[3];$('sN').value=S.N;$('vN').textContent=S.N;perTurn=0;$('iM').value='';build()}
+function applyPreset(){const p=PRESETS[+$('preset').value];if(p[1]===0){$('custom').style.display='';fitPanel();return}
+  $('custom').style.display='none';fitPanel();tryBuild(p[1],p[2],p[3],p[4]==='R',true)}
 $('preset').onchange=applyPreset;
-$('go').onclick=()=>{const p=PRESETS[+$('preset').value];if(p[1]===0){S.run=false;S.a=parseInt($('ia').value)||1;S.b=parseInt($('ib').value)||2;perTurn=0;$('iM').value=''}
-  S.N=+$('sN').value;build()};
+$('go').onclick=()=>{const p=PRESETS[+$('preset').value],N=+$('sN').value,num=id=>$(id).value.trim()===''?NaN:Number($(id).value);
+  if(p[1]===0)tryBuild(num('ia'),num('ib'),N,false,true);else tryBuild(S.a,S.b,N,S.run,false)};
 $('menu').onclick=()=>$('panel').classList.toggle('open');
 $('reset').onclick=()=>{resetCam();draw()};
 $('auto').onclick=()=>{auto=!auto;$('auto').className=auto?'on':'';if(auto)tick()};
 $('ka').onclick=()=>{if(S.lines.length){const k=Math.max(1,Math.round(S.lines[0][0]*S.a));setX(k/S.a);draw()}};
 $('unw').onclick=()=>{if(S.lines.length){unwind=true;tick()}};
 $('sweep').onclick=()=>{sweep=!sweep;$('sweep').className=sweep?'on':'';sweepT=0;if(sweep)tick()};
-$('sN').oninput=()=>{$('vN').textContent=$('sN').value};$('sN').onchange=()=>{S.N=+$('sN').value;build()};
+$('sN').oninput=()=>{$('vN').textContent=$('sN').value};$('sN').onchange=()=>{tryBuild(S.a,S.b,+$('sN').value,S.run,false)};
 $('sX').oninput=()=>{setX(+$('sX').value);draw()};
 function nudge(d){setX(S.x+d);draw()}
 $('xm').onclick=()=>nudge(-0.00002);$('xp').onclick=()=>nudge(0.00002);$('xm2').onclick=()=>nudge(-0.0005);$('xp2').onclick=()=>nudge(0.0005);
@@ -231,7 +268,7 @@ $('iM').oninput=()=>{const v=parseFloat($('iM').value);perTurn=v>0&&isFinite(v)?
 $('mirror').onchange=draw;
 $('sT').oninput=()=>{$('vT').textContent=$('sT').value;draw()};$('tree').onchange=draw;
 $('grow').onclick=()=>{growing=!growing;$('grow').className=growing?'on':'';if(growing){if(+$('sT').value>=S.N)$('sT').value=10;tick()}};
-$('sP').oninput=draw;$('showAll').onchange=draw;$('spring').onchange=draw;$('two').onchange=draw;
+$('sP').oninput=draw;$('showAll').onchange=draw;$('spring').onchange=draw;$('two').onchange=()=>{caption();question();draw()};
 $('even').onchange=()=>{setX($('even').checked?0.5:S.lines[0][0]);draw()};
 let ticking=false;
 function tick(){if(ticking)return;ticking=true;(function f(){if(!auto&&!sweep&&!growing&&!unwind){ticking=false;return}
