@@ -1,12 +1,15 @@
 # The summand torus and two growth regimes of Ulam-type sequences
 
-Andrei Shostka. First version 4 December 2026; second version 6 December 2026; third and fourth versions 7 December 2026.
+Andrei Shostka. First version 4 December 2026; second version 6 December 2026; third and fourth versions 7 December 2026; fifth version 8 December 2026.
 
 ## What is in this repository
 
 - **`growth.pdf`: the note, 24 pages.**
   - Its source is `growth.tex` and the six figure files beside it.
   - The comments of the working source are removed. The PDF built from either source is the same byte for byte.
+- **`pages_plain.pdf`: the question and the answer of the note in two pages of plain language.**
+  - Its source is `pages_plain.tex`.
+  - Its section and figure numbers are the note's.
 - **`code/`: the programs behind the computations, tables and figures of the note.**
   - It also holds the stored outputs from which the note's numbers are read, and the commands that reproduce them.
   - `code/run_reduced.sh` reproduces from scratch at least one row of every computed table and figure. It compares each result with the stored output.
@@ -16,7 +19,7 @@ Andrei Shostka. First version 4 December 2026; second version 6 December 2026; t
   - Nothing in the note depends on it.
   - Its README says what is computed, what is assumed and how the proof was read.
   - The folder also holds `note_supplement.pdf`, with its source `note_supplement.tex` and its one figure. These are parts moved out of the note to shorten it, verbatim:
-    - Section S1: the run cut, a run that does not begin at 1, and the proof of Proposition A.2.
+    - Section S1: the run cut, a run that does not begin at 1, and the proof of Proposition 10.2, which was A.2 before the fifth version.
     - Section S2: the closure of the model.
     - Section S3: the tilt at ten further frequencies.
     - Section S4, new in the fourth version: the computations behind Section 8 of the note.
@@ -32,7 +35,7 @@ Andrei Shostka. First version 4 December 2026; second version 6 December 2026; t
 
 ## How this note was checked
 
-The note's section 'Use of AI tools' says that models did the checking, and that its record is here.
+The note's section 'How this note was made, and the use of AI tools' says that models did the checking, and that its record is here. Before the fifth version that section was called 'Use of AI tools'.
 
 ### What the drafts said
 
@@ -159,6 +162,40 @@ The fourth version, made on 7 December, is a small update. It adds Section 8, 'T
   - The OEIS sequences A060470 to A060472 are defined by 's or fewer' representations. From {1, 2} they give the same terms as the rule 'between 1 and s', as far as we checked. Appendix A and the section on the use of AI tools now say so.
 - **New programs.** `code/` gains the programs of Section 8 and Section S4, with their stored outputs and steps 16 and 20 of `code/run_reduced.sh`. The programs of the text that was cut before release are not in this package.
 
+### 8 December 2026: the fifth version
+
+The fifth version, made on 8 December, is the final version of this note. It rewrites the front and the ending of the text. No result, proof, table or number of the fourth version changed, apart from the seven corrections listed below.
+
+- **What changed in the text.**
+  - The abstract is rewritten in shorter sentences.
+  - Section 1 is rebuilt. The block 'In plain words' of the third and fourth versions is gone, and Section 1 itself now says what it said. Its picture of the torus now stands in Section 2. Its three parts are the rule and the question, the results, and prior work.
+  - The ending is rebuilt.
+    - The appendix on runs is now Section 10, and its propositions are 10.1 and 10.2.
+    - Section 11 lists what is proved and what is computed.
+    - Section 12 is a conclusion. It has four conclusions, four open questions and a closing paragraph.
+  - The section on the use of AI tools is rewritten. It is now called 'How this note was made, and the use of AI tools'.
+  - The supplement changes only where it refers to the sections of the note.
+  - `pages_plain.pdf` is new.
+- **Seven corrections of the fourth version.** Each is one sentence or one clause, and none changes a result.
+  - The abstract and Section 1 now say 'at the heights computed'. Section 1 says that the model, 'in our runs, also levels off'.
+  - After equation (1.1), the two uses of the letter s are told apart.
+  - Section 4.1 says how the arc of the tilt, opposite zero, relates to the middle third of the lemma.
+  - Section 4.4 says that the factor kappa varies with n and is taken as a constant.
+  - The caption of Table 7 names the band in which the strongest frequency is read. Section 5 names the window in which the strength of a frequency is read.
+  - Section 8 says what 'decreases' means there.
+  - Section 9 said 'keeps growing'. It now says 'is still growing at the heights computed'.
+- **How this version was checked.**
+  - A script compared the fifth version with the fourth. Every theorem, lemma, proposition, proof and table is the same byte for byte, except where one of the corrections or the new numbering touches it.
+  - The four open questions keep their statements word for word, and each gains a plain lead.
+  - So the blind reads of the earlier versions, recorded above, still stand for the proofs.
+  - Language-model readers checked the new text against the record of the work in twenty-two rounds, fifteen of them by fresh readers. The first round read the whole new text sentence by sentence. Each later round read the sentences that had changed, and named the exact file that it read.
+  - Other fresh language-model readers read the front of the note and the two pages cold, without that record. An outside language model, OpenAI's GPT-6, did so twice.
+  - One more fresh reader read only the abstract, Section 1 and the last two sections, as a reader in a hurry would.
+  - The author read and approved the abstract, the introduction, the conclusion and the section on how the note was made.
+- **What was not done for this version.**
+  - No read of the fifth version carried a planted error. The note's own section on how it was made limits its planted reads to the earlier versions.
+  - No reader of the whole text read the new conclusion or the new section on how the note was made. No outside model read them either.
+
 ## Reproducing the PDF
 
 Run this command in this folder, with Tectonic 0.17.0:
@@ -167,10 +204,13 @@ Run this command in this folder, with Tectonic 0.17.0:
 
 - It reproduces `growth.pdf` byte for byte.
 - The same command with `note_supplement.tex`, run in `supplement/`, reproduces `note_supplement.pdf`.
+- The same command with `pages_plain.tex` reproduces `pages_plain.pdf`.
 
-The first version, of 4 December, is the commit e4a098c of this repository, the second version is the commit 36d3daf, and the third version is the commit be3b46f. These are the sha256 hashes of the released files of the fourth version:
+The first version, of 4 December, is the commit e4a098c of this repository. The second version is the commit 36d3daf, the third version is the commit be3b46f, and the fourth version is the commit 894569e. These are the sha256 hashes of the released files of the fifth version:
 
-    bc8af078982318a04635114f433ca71c8e9e52e2cec821922a3e099c249e61ec  growth.tex
-    c9aa2a26c44db611387a7c6a4584122a3ebe2a6cc490269fcc758c8920c57ccb  growth.pdf
-    46b4aac6b09ef618f0a612781b4562cc13023d9b1de1d24f5c0b2cb178f65261  supplement/note_supplement.tex
-    fa8ce162ae19d5ff812ac3ff107ffe8afe0bf09fa2a64c87989011ccfcddb077  supplement/note_supplement.pdf
+    2128471c7c1fd84a30ffa1bdcafaaa3c0694cbd2e0140f1d9f0e2fb64ac5db4d  growth.tex
+    debdb0b464700254737c880c7ea4ae1637d122e9b4fe10a93c84d783f47426f7  growth.pdf
+    8f1aadb30d2432fde8c2fd8f8d34a6ba60ffe2817913cc0db1fa61412c8e6e3b  supplement/note_supplement.tex
+    4b6e44abf6b7fa017ed6f7e9d741cb5ebb99266f5e23db9c7b14d5f9b52f66eb  supplement/note_supplement.pdf
+    d7f447622a2233522f9dc0e59e159f48dbf02edd8565ef5094001ce74e87b95b  pages_plain.tex
+    db6034d474fa945c9f9075245467bba86421d326bb71d496c4d3d6878aa4dcc1  pages_plain.pdf

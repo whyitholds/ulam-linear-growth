@@ -33,7 +33,7 @@
 \author{Andrei Shostka}
 
 
-\date{5 December 2026; second version, with Section~S4, 7 December 2026}
+\date{5 December 2026; second version, with Section~S4, 7 December 2026; third version, with the numbering of the note's fifth version, 8 December 2026}
 
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thetable}{S\arabic{table}}
@@ -41,24 +41,23 @@
 \makeatletter
 \newlabel{eq:wrec}{{1.1}{}}
 \newlabel{lem:arc}{{2.2}{}}
-\newlabel{prop:equality}{{A.2}{}}
-\newlabel{prop:run}{{A.1}{}}
-\newlabel{sec:code}{{11}{}}
+\newlabel{prop:equality}{{10.2}{}}
+\newlabel{prop:run}{{10.1}{}}
 \newlabel{sec:planted}{{4}{}}
 \newlabel{sec:regimes}{{3}{}}
-\newlabel{sec:runs}{{A}{}}
+\newlabel{sec:runs}{{10}{}}
 \newlabel{tab:closure}{{2}{}}
 \newlabel{tab:dose}{{5}{}}
 \newlabel{sec:first}{{8}{}}
 \newlabel{sec:classical}{{7.1}{}}
 \newlabel{sec:recursion}{{4.3}{}}
 \newlabel{sec:torus}{{2}{}}
-\newlabel{lem:cert}{{A.3}{}}
+\newlabel{lem:cert}{{10.3}{}}
 \makeatother
 \begin{document}
 \maketitle
 
-This supplement holds the longer parts of the note. Sections~S1 to~S3 were moved from its earlier versions, to shorten it: Section~S1 from its Appendix~\ref{sec:runs} and from the appendix that proved Proposition~\ref{prop:equality}, Section~S2 from its Section~\ref{sec:regimes}, and Section~S3 from its Section~\ref{sec:planted}. Section~S4 is new in this version and gives the computations of Section~\ref{sec:first}. References to sections, tables, figures, equations, lemmas and propositions without the prefix S are to the note; the numbers in the moved text were checked against the stored results.
+This supplement holds the longer parts of the note. Sections~S1 to~S3 were moved from its earlier versions, to shorten it: Section~S1 from what is now its Section~\ref{sec:runs} and from the appendix that proved Proposition~\ref{prop:equality}, Section~S2 from its Section~\ref{sec:regimes}, and Section~S3 from its Section~\ref{sec:planted}. Section~S4 was added in the second version and gives the computations of Section~\ref{sec:first}. References to sections, tables, figures, equations, lemmas and propositions without the prefix S are to the note; the numbers in the moved text were checked against the stored results.
 
 \section{Runs in the initial set: the run cut, a run elsewhere, and the proof of Proposition~\ref{prop:equality}}\label{S:runs}
 
@@ -119,7 +118,7 @@ With $M=L+1$ these terms are $2M-4$, $2M-2$, $3M-4$, $3M-2$, $4M-4$, $4M-2$, $5M
 
 \emph{The induction.} Suppose that for some $k\ge5$ the late terms up to $kM-2$ are those listed, all $\equiv-4,-3$ or $-2\pmod M$, and that $kM-3$, $kM-2$ are the only ones in $[(k-1)M-1,\,kM-2]$. For $kM-1\le n\le(k+1)M-4$ the interval $[n-L,\,n-1]$ contains both $kM-3$ and $kM-2$, so $n$ has two representations and is not a term, as in the proof of Proposition~\ref{prop:run}. The integer $(k+1)M-3$ has exactly one late term at distance at most $L$ below it, namely $kM-2$, and $(k+1)M-2$ has exactly one, $(k+1)M-3$; each such term gives one representation with an element of $\{1,\dots,L\}$. Neither is a sum of two late terms, since such a sum is $\equiv-8,\dots,-4\pmod M$, and none of these is $\equiv-3$ or $-2$ when $M\ge7$. So both are terms, and the hypothesis holds for $k+1$. \qed
 
-The list is also checked against the sequence computed from the definition for $L=6,\dots,40$ (Section~\ref{sec:code}).
+The list is also checked against the sequence computed from the definition for $L=6,\dots,40$ (the note's `Code and data').
 
 \section{A closure of the model}\label{S:closure}
 
@@ -157,7 +156,7 @@ For $K\le13$ the recursion follows the curve, and it levels off at every $K$ fro
 
 Where it levels off, its strongest frequency is near the sequence's own, $\theta=0.409258580317$ (Section~\ref{sec:classical}). From the first twenty terms the recursion is level, at a frequency $0.0016$ from $\theta$ --- inside this note's tolerance of $1/L$ ($0.11/L$), which at twenty terms is coarse. Given more terms it does not come steadily closer. It is $1.2\cdot10^{-5}$ at twenty-six, the terms below one hundred, the closest of all $K\le100$. Beyond that the distance follows a slow wave: $5.1\cdot10^{-5}$ at forty, $1.4\cdot10^{-5}$ at fifty-seven, $8.4\cdot10^{-5}$ at sixty-one, and $2.4$ to $3.5\cdot10^{-5}$ from ninety-six to a hundred. The lengths from $41$ to $99$ were run one by one with the same program and read on $(2^{21},2^{22}]$; all level off. It is below $10^{-4}$ at every $K$ from $39$ to $100$, below $10^{-5}$ at none of them, and under $10^{-6}$ at three hundred, a thousand and three thousand. From $K=21$ to $100$ the median distance is $6.4\cdot10^{-5}$, about five times the distance at twenty-six. Here $L$ is the span, the $K$-th term, as the length of the initial set is in Section~\ref{sec:planted}. Table~\ref{tab:prefix} gives each distance also in units of $1/L$. The level is $0.0677$ to $0.0686$ at $K=100$, $300$, $1000$ and $3000$, below the sequence's density of about $0.074$ \cite[Table~1]{GM}.
 
-The random sets of $26$ numbers of Section~\ref{sec:first} were run with a second program for the recursion, written separately from Wunderlich's text (Section~\ref{sec:code}). Run in the form~\eqref{eq:wrec} used throughout, it agrees with ours at the $26$ terms of $U(1,2)$ below one hundred: $1.16\cdot10^{-5}$ from $\theta$, against our $1.24\cdot10^{-5}$. The two differ only in whether $p(100)$ is computed or set to $0$. From the $26$ terms both programs level at a density of $0.0974$. In the same program the nearest of the eleven random sets of $26$ numbers that level off is at $0.410025$, $7.7\cdot10^{-4}$ from $\theta$: sixty-six times the terms' own $1.16\cdot10^{-5}$. Of Wunderlich's own starts, all but one follow the curve; the start $p(k)=1/k$, which he found to oscillate, levels off at the low frequency $0.0030$, the humps of his Fig.~3, far from $\theta$.
+The random sets of $26$ numbers of Section~\ref{sec:first} were run with a second program for the recursion, written separately from Wunderlich's text (the note's `Code and data'). Run in the form~\eqref{eq:wrec} used throughout, it agrees with ours at the $26$ terms of $U(1,2)$ below one hundred: $1.16\cdot10^{-5}$ from $\theta$, against our $1.24\cdot10^{-5}$. The two differ only in whether $p(100)$ is computed or set to $0$. From the $26$ terms both programs level at a density of $0.0974$. In the same program the nearest of the eleven random sets of $26$ numbers that level off is at $0.410025$, $7.7\cdot10^{-4}$ from $\theta$: sixty-six times the terms' own $1.16\cdot10^{-5}$. Of Wunderlich's own starts, all but one follow the curve; the start $p(k)=1/k$, which he found to oscillate, levels off at the low frequency $0.0030$, the humps of his Fig.~3, far from $\theta$.
 
 The control is a set of the same size, drawn from the same range, with nothing of the rule in it. At $K=20$ it has $20$ integers drawn uniformly from $[1,69]$, $69$ being the $20$-th term of $U(1,2)$; the sets of $26$ numbers of Section~\ref{sec:first} are drawn from $[1,100]$. At $K=20$ we drew sixty. Fifty-seven recursions follow the curve, and three level off, at the frequencies $0.366$, $0.430$ and $0.462$. The sequences from the sixty sets of twenty were grown to $2^{22}$, and all level off (Section~\ref{sec:first}). The count of all $120$ sequences of that section is the same whether levelling asks for a fall of less than a tenth or of less than a hundredth over the last doubling.
 

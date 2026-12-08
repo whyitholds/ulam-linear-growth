@@ -1,0 +1,61 @@
+\documentclass[10.5pt]{article}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\newtheorem*{proposition}{Proposition}
+\newcommand{\T}{\mathbb{T}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{plain}
+\begin{document}
+\noindent{\small\sloppy Two pages in plain language on the note \emph{The summand torus and two growth regimes of Ulam-type sequences} (\url{github.com/whyitholds/ulam-linear-growth}). Section and figure numbers are the note's.\par}
+\medskip
+\noindent\textbf{Andrei Shostka}
+
+\textbf{The question.} If $U(1,2)$ grows linearly, many strange things must happen. But why should it grow linearly?
+
+\textbf{The answer in short.} Why, we do not know. But this implication can be run backwards: we put one strange thing into the initial set on purpose. Take a thick random initial set: each integer of $[1,L]$ is kept with a fixed probability. With no tilt, 23 of 64 such sequences lose density. Now tilt the set at a frequency $\theta_0$ chosen in advance: keep more of the integers $n$ whose phase $\{n\theta_0\}$ is near $\frac12$, and fewer of those near $0$. After a strong tilt all 42 sequences kept a positive density, and the strongest frequency of each lay within $1/L$ of $\theta_0$. Tilted the other way, 1 of 42 did that, 23 decreased, and 18 kept a positive density at other frequencies. All of this is computed, at the sizes and heights the note gives; none of it is proved. We read the hidden frequency of $U(1,2)$ and its linear growth as one phenomenon. What is proved is in 3 below.
+
+\textbf{1. Running it backwards (computed; Sections 3 and 4).} Thick random initial sets were drawn at $L=500$, $2000$ and $8000$. With no tilt the density often decreases: in 23 of 64 sequences. All 23 follow one curve, falling by a factor of about $0.72$ at each doubling. Most of the other 41 keep a positive density.
+
+The tilt keeps $n$ with probability $p\,(1-a\cos2\pi\theta_0n)$, at $L=2000$ and $p=0.5$. We used strength $a=0.6$ or $0.9$ at two frequencies and $a=0.6$ at ten more, with three random draws each: 42 sequences. All 42 keep a positive density and take $\theta_0$: their strongest frequency on the last doubling lies within $1/L$ of it, with a strength more than three times that of shuffled controls. With the sign reversed the set leans towards zero. Then 1 of 42 takes $\theta_0$, 23 decrease, and 18 keep a positive density at frequencies other than $\theta_0$. So, but for that one, the direction of a strong tilt decides whether the sequence takes $\theta_0$.
+
+\textbf{2. A reading of it (Sections 2 and 7).} The usual count says that the density must fall. It is a heuristic: it treats the terms as if they were scattered at random. A set of density $d$ up to $n$ then offers $n$ about $d^2n/2$ representations as a sum of two of its elements. Exactly one representation, which is what the rule asks for, is then rare.
+
+The arrangement observed by Steinerberger and in Gibbs's computations is a way out of that count. Take the frequency fitted from the terms, $\theta=0.409258580317$; it agrees with Steinerberger's $\alpha/2\pi$ to nine digits. All but 104 of the $666\,285$ terms of $U(1,2)$ in $[10^6,10^7)$ then have their phase in the middle third $W=(\frac13,\frac23)$ of the circle. (Within $\pm2\cdot10^{-10}$ of this $\theta$ the number ranges from 95 to 278.) No sum of two points of $W$ lies in $W$, since $x+y\in(\frac23,\frac43)$. So every representation of an integer of $W$ uses a term outside $W$. If such terms are few, so are its representations. The tilt of item 1 leans the initial set the same way: the point $\frac12$ is the centre of $W$.
+
+This is a heuristic too. It shows how the obstruction can be removed. It does not prove linear growth, and it does not say why the sequence comes into this arrangement and stays in it.
+
+On the summand torus a representation $n=p+q$, with $p<q$ terms, is the point $(\{p\theta\},\{q\theta\})$. The patch $W\times W$ holds no representation of an integer of $W$.
+
+\begin{center}
+\includegraphics[width=0.70\textwidth]{fig_torus_5.pdf}
+
+\parbox{0.93\textwidth}{\small Figure 4. Left: $U(1,2)$ at its fitted frequency; the representation of each of $20\,000$ terms in $[10^5,10^6]$, at (smaller phase, larger phase). None of them lies in the patch, the square $W\times W$. Right: one decreasing sequence, from a thick random initial set, all $6\,162$ terms in $(2^{23},2^{24}]$; its representations fill the picture, the patch included.}
+\end{center}
+
+\textbf{3. What is proved (Section 6).} One case bears on the question.
+\begin{proposition}
+Let $B$ have at least two elements, and suppose that, for some $n_0\ge\max B$, every term $n>n_0$ of $U(B)$ has its smaller summand in a finite set $E$; let $K=\max E$. Then consecutive terms above $n_0$ differ by at most $K$, and the lower density of $U(B)$ is at least $1/K$.
+\end{proposition}
+\begin{proof}
+If $n>n_0$ is a term, $n=x+y$ with $x<y$, then $x\in E$, so $y=n-x\ge n-K$ is a term.
+\end{proof}
+The hypothesis holds when only finitely many terms have their phase outside $W$. A large term then has its phase in $W$, and so does its larger summand, so the smaller summand is one of the finitely many. For $U(1,2)$ and an irrational frequency this conditional statement is already in print (Funayama; the reference is in the note's section on prior work). Whether its hypothesis holds for $U(1,2)$ is not known. The terms outside $W$ are rare, but they were still appearing in $[10^6,10^7)$: 104 of them at this $\theta$.
+
+\textbf{4. The 1971 model and the first terms (Sections 3, 4 and 8).} Wunderlich's model is the count of item 2 made a recursion. Let $p(n)$ be the probability that $n$ is a term and $s(n)$ the expected number of its representations. Then
+\[
+s(n)=\sum_{k=1}^{\lfloor (n-1)/2\rfloor}p(k)\,p(n-k),\qquad p(n)=s(n)\,e^{-s(n)}.
+\]
+Run from $\{1,2\}$, it follows the decreasing curve of item 1, to within two per cent where we stored it. Run from 24 of the tilted initial sets of item 1, it switches too. It levels off and takes $\theta_0$ from all 12 tilted opposite zero, and decreases from all 12 tilted towards zero. The sequences switch at weaker tilts than it does. So the model is not simply wrong: in our runs it too has both regimes.
+
+$U(1,2)$ starts from two integers and has 26 terms below one hundred. In 1971 Wunderlich started the model not from the terms but from smooth profiles of $p(n)$ below one hundred. Two of them, one constant and one linear, were matched to that number, 26. From both the model decreased. Started instead from those 26 terms themselves, it levels off, with its strongest frequency $1.2\cdot10^{-5}$ from that of $U(1,2)$.
+
+We then took 60 random sets of 26 numbers from 1 to 100, and 60 of 20 numbers from 1 to 69. The numbers are terms by declaration, and the rule acts past the largest. The model decreases from 49 of the first 60 and from 57 of the second. The sequences grown from all 120 sets grow linearly, as far as computed. Why they do we do not know; the model does not explain it.
+
+In these runs, with a start of only twenty to twenty-six numbers, where they stand decides whether the model follows the sequence, not whether the sequence grows linearly.
+
+\textbf{What follows.} \emph{Linear growth is not automatic for Ulam's rule, and it can be switched on:} a strong tilt did it in all 42 sequences, at the heights computed, and the 1971 model switches too (items 1 and 4). \emph{There is an elementary reason to expect this} (item 2); it is proved when only finitely many terms lie outside the arc (item 3), and a heuristic when they are merely rare. \emph{Without a tilt the density often falls}, in 23 sequences of 64, along the curve of the 1971 model; no density is proved to tend to zero. \emph{On short initial sets the model's failure is not the sequence's} (item 4).
+
+So the question turns round. One of the strange things is proved to follow: a positive density forces a frequency (Section 1.1). In these computations it runs the other way: the strange thing, a frequency, is put in first, by a strong tilt, and the density levels off. We read the hidden frequency of $U(1,2)$ and its linear growth as one phenomenon. This is a reading of computations, not a theorem. On this reading the problem is no longer only why $U(1,2)$ grows linearly. It is why $\{1,2\}$ and other small initial sets lean towards such an arc, why the terms outside it stay rare, and whether they ever stop appearing; as far as computed they do not. A strong tilt built a sequence that levels off at a chosen frequency, 42 times out of 42. The one that builds itself from $1$ and $2$ we cannot explain -- yet.
+\end{document}
